@@ -1,0 +1,18 @@
+{
+  "name": "study-chat",
+  "version": "1.0.0",
+  "description": "تطبيق مراسلة للدراسة: رسايل خاصة، صور، وملفات واجبات",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.7.0",
+    "express": "^4.21.2",
+    "multer": "^2.0.0"
+  }
+}
