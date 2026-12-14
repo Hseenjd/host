@@ -1,0 +1,1228 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>دفتر الصف</title>
+  <meta name="theme-color" content="#1f4d45">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="دفتر الصف">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAEZElEQVR4nO3cPW7dRhiG0blC4CpV2hReQCovwKWbAAZcewdeUXaQOoAANyqzgFRegIq0qVKpsSsatqwfcjjkcPieU9sUi+/hN5Rw76UcyMu3bz73vgf2cXt9c+l9D6WU0vUmDDyTXkHs+kMNPHPtFcQuP8TgU2vrEDa9uMGnla1C2OSiBp+ttA6h6cUMPntpFcJVi4uUYvjZV6t5axKA4aeHFnO3ao0YfI6i9khUvQEMP0dSO49VARh+jqhmLhcHYPg5sqXzuSgAw88Ilszp7AAMPyOZO6+zAjD8jGjO3Db7QxiM6NkAPP0Z2XPz+2QAhp8zeGqOHw3A8HMmj82zdwCiPRiApz9n9NBc2wBE+yEAT3/O7P582wBE+y4AT38SfDvnNgDRvgbg6U+Sad5tAKIJgGgCINqlFOd/ctkARBMA0QRAtCvnf5L91PsGWvr04W7Wv7t7/XHjOzm/V+/f9b6FJi5n2ABzB/8+Iaw3eghDB1A7+PcJYb1RQxj2JbjV8JdSyou/f292rVT//PlX71uoMmwA0MKQAbR8+k9sgfVG3AJDBgCtDBfAFk//iS2w3mhbYLgAoCUBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAEQTQBEEwDRBEC0U3057p7+/e//3rewuV9/+bn3LWzOBiCaAIjmCFQp4XiQwAYgmgCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiCYAogmAaAIgmgCIJgCiCYBoAiCaT4RV8qH4c7ABiCYAojkCVUo4HiSwAYgmAKIJgGgCIJoAiCYAogmAaAIgmgCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiOYTYZV8KP4cbACiCYBojkCVEo4HCWwAogmAaAIgmgCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiCYAogmAaAIgmgCIJgCi+URYpaN+KN4n1ZaxAYgmAKI5AlVy1DgHG4BoAiCaAIgmAKIJgGgCIJoAiCYAogmAaAIgmgCIJgCiCYBoAiCaAIgmAKIJgGgCINpwAfz2x4vNrn33+uNm107x6v273rewyHABQEtDBrDFFvD0X2+0p38pgwYArQwbQMst4Om/3ohP/1IG/16gKYJPH+6q/r/BX2/UwZ8MHcBkaQgGf73RB39yefn2zefeNwG9XN1e31x63wT0MuxLMLQgAKIJgGhXpZTiPYBEt9c3FxuAaAIgmgCI9jUA7wEkmebdBiDadwHYAiT4ds5tAKL9EIAtwJndn28bgGgPBmALcEYPzbUNQLRHA7AFOJPH5vnJDSACzuCpOX72CCQCRvbc/HoHINqsAGwBRjRnbmdvABEwkrnzuugIJAJGsGROF78DiIAjWzqfVS/BIuCIauay+rdAIuBIauexyRD7ekV6WfsgbvJ3ANuAHlrMXbM/hImAPbWat02G1pGIrbR+0G761BYCrWx1wtjl2CIEam19tN713C4E5trrnbLri6sgmPT6JcoXQxADaD6wr3IAAAAASUVORK5CYII=">
+  <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACl0lEQVR4nO3dIW4bURRAUbuqgopKC7KAoiwgMKRSpODsICvqDoqLsoEuoChLKC0qMioICfBVbcfTP5M5B9qy5oE7b8AfydvL25sN7PNu9ADMlzhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQO0vvRAxzh6WG39/Pd9eN/nuSVru7vRo9wkO0i/lKjsnhJIme3gMfKIWVsNpuLH1+mnuS8fn77PnqEf5h7HAeW8Uwf5zX3OBho1nEctTaeWR5nNOs4GEscJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEFa0tvnJ/v1+8/Aq3/6+GHg1V/D5iCtYnMs994dy+YgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SKs4eHNkfxqbg7SKzbHce3csm4MkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgreLgzZH9aWwO0io2x3Lv3bFsDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDtIqTmUnep/jzR/22hykVWyON3+LT8TmIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIM06js9fL479ye76cYpJpnN1fzd6hDTrOBhr7nEctTysjfOaexybg/tQxtkt402w5z6eHnZ7v5XFRLaXtzejZ2CmFvBYYRRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgfpL0OxOzkmjLjQAAAAAElFTkSuQmCC">
+  <script>
+// manifest يتولّد من داخل الملف (حتى يبقى كل شي بملف واحد)
+(function () {
+  try {
+    var base = location.origin + location.pathname;
+    var m = {
+      id: base, name: "دفتر الصف", short_name: "دفتر الصف", description: "مراسلة مشفّرة وواجبات للدراسة",
+      lang: "ar", dir: "rtl", start_url: base, scope: base.replace(/[^/]*$/, ""), display: "standalone",
+      orientation: "portrait", background_color: "#1f4d45", theme_color: "#1f4d45",
+      icons: [
+        { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAEZElEQVR4nO3cPW7dRhiG0blC4CpV2hReQCovwKWbAAZcewdeUXaQOoAANyqzgFRegIq0qVKpsSsatqwfcjjkcPieU9sUi+/hN5Rw76UcyMu3bz73vgf2cXt9c+l9D6WU0vUmDDyTXkHs+kMNPHPtFcQuP8TgU2vrEDa9uMGnla1C2OSiBp+ttA6h6cUMPntpFcJVi4uUYvjZV6t5axKA4aeHFnO3ao0YfI6i9khUvQEMP0dSO49VARh+jqhmLhcHYPg5sqXzuSgAw88Ilszp7AAMPyOZO6+zAjD8jGjO3Db7QxiM6NkAPP0Z2XPz+2QAhp8zeGqOHw3A8HMmj82zdwCiPRiApz9n9NBc2wBE+yEAT3/O7P582wBE+y4AT38SfDvnNgDRvgbg6U+Sad5tAKIJgGgCINqlFOd/ctkARBMA0QRAtCvnf5L91PsGWvr04W7Wv7t7/XHjOzm/V+/f9b6FJi5n2ABzB/8+Iaw3eghDB1A7+PcJYb1RQxj2JbjV8JdSyou/f292rVT//PlX71uoMmwA0MKQAbR8+k9sgfVG3AJDBgCtDBfAFk//iS2w3mhbYLgAoCUBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAEQTQBEEwDRBEC0U3057p7+/e//3rewuV9/+bn3LWzOBiCaAIjmCFQp4XiQwAYgmgCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiCYAogmAaAIgmgCIJgCiCYBoAiCaT4RV8qH4c7ABiCYAojkCVUo4HiSwAYgmAKIJgGgCIJoAiCYAogmAaAIgmgCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiOYTYZV8KP4cbACiCYBojkCVEo4HCWwAogmAaAIgmgCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiCYAogmAaAIgmgCIJgCi+URYpaN+KN4n1ZaxAYgmAKI5AlVy1DgHG4BoAiCaAIgmAKIJgGgCIJoAiCYAogmAaAIgmgCIJgCiCYBoAiCaAIgmAKIJgGgCINpwAfz2x4vNrn33+uNm107x6v273rewyHABQEtDBrDFFvD0X2+0p38pgwYArQwbQMst4Om/3ohP/1IG/16gKYJPH+6q/r/BX2/UwZ8MHcBkaQgGf73RB39yefn2zefeNwG9XN1e31x63wT0MuxLMLQgAKIJgGhXpZTiPYBEt9c3FxuAaAIgmgCI9jUA7wEkmebdBiDadwHYAiT4ds5tAKL9EIAtwJndn28bgGgPBmALcEYPzbUNQLRHA7AFOJPH5vnJDSACzuCpOX72CCQCRvbc/HoHINqsAGwBRjRnbmdvABEwkrnzuugIJAJGsGROF78DiIAjWzqfVS/BIuCIauay+rdAIuBIauexyRD7ekV6WfsgbvJ3ANuAHlrMXbM/hImAPbWat02G1pGIrbR+0G761BYCrWx1wtjl2CIEam19tN713C4E5trrnbLri6sgmPT6JcoXQxADaD6wr3IAAAAASUVORK5CYII=", sizes: "192x192", type: "image/png", purpose: "any" },
+        { src: "data:image/png;base64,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", sizes: "512x512", type: "image/png", purpose: "any" },
+        { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAIAAAB7GkOtAAAIi0lEQVR4nO3ZMW5USRRA0W/UInLk1IEXQMQCCJ0gWSJmB6xodjAxERtgAUQswakjR44I2gLU9GAP9O+q1j0nttwvqluv/tnVzfUCQM+L0QMAMIYAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARG1GD8AJ+Prh4Tl/9vDm09qT8L+8fv9u9AhM7ezq5nr0DEzqmef+r5RgNkrAXgLAHn989P9MBmYjA+zwDYBdBzn9l2V5+fntQf4Ph/Ll34+jR2AuNgB+ONTRv8MqMBurAFs2AB6tdPovVoH5WAXYEgCAKAFgWda8/m9ZAmZjCWARAJb1T/8tDZiNBiAAAFECUHec6/+WJWA2loA4AQCIEgCAKAFIO+b7z5ZXoNl4BSoTAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiNqMHgCednt3P3qESV1enI8egRNmAwCIEgCAKAEAiPINgBPgpRvWYAMAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAqM3oAeBpt3f3o0eY1OXF+egROGE2AIAoAQCIEgCAKN8AOAFeumENNgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAICozegB4Gm3d/ejR5jU5cX56BE4YTYAgCgBAIgSAIAo3wA4AV66YQ02AIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIjajB4AnnZ7dz96hD93eXE+egTYzwYAECUAAFECABDlGwAnwDM6rMEGABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAaa/+eXnkX3x48+nIv8jvvX7/bvQIDCMAAFECABAlAHXHfAXy/jMb7z9xAgAQJQAcaQlw/Z+N6z8CwLKs3wCn/2yc/iwCAJAlADxabwlw/Z+N6z9bm9EDMJFtA75+eDjUP3T0z8bRz89sAOw61Crg9J+N058dNgD2+MtVwNE/G0c/ewkA/+n7KvDMEjj3Z+Pc5/fOrm6uR88AwAC+AQBECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAER9A7SVb8WPSbOZAAAAAElFTkSuQmCC", sizes: "512x512", type: "image/png", purpose: "maskable" }
+      ]
+    };
+    var l = document.createElement("link");
+    l.rel = "manifest";
+    l.href = URL.createObjectURL(new Blob([JSON.stringify(m)], { type: "application/manifest+json" }));
+    document.head.appendChild(l);
+  } catch (e) {}
+})();
+</script>
+  <style>
+:root {
+  --board: #1f4d45;
+  --board-dark: #163a34;
+  --pencil: #f4b63f;
+  --paper: #eef3f5;
+  --rule: #d3e1e9;
+  --margin: #e9a8a8;
+  --ink: #17232b;
+  --muted: #5d6e78;
+  --line: #d9e2e7;
+  --white: #fff;
+  --sent: #fff1c2;
+  --danger: #a82d2d;
+  --font: "IBM Plex Sans Arabic", Tahoma, "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 16px;
+  line-height: 1.6;
+}
+[hidden] { display: none !important; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--pencil); outline-offset: 2px; }
+
+/* ---------- أزرار وحقول ---------- */
+.primary {
+  background: var(--board); color: #fff; border: 0; border-radius: 10px;
+  padding: 10px 20px; font-weight: 700; min-height: 44px;
+}
+.primary:hover { background: var(--board-dark); }
+.primary:disabled { opacity: .5; cursor: default; }
+.ghost {
+  background: transparent; border: 1px solid transparent; border-radius: 8px;
+  padding: 6px 12px; min-height: 40px; color: inherit;
+}
+.ghost:hover { background: rgba(0,0,0,.06); }
+.danger { color: var(--danger); }
+.error { color: var(--danger); margin: 0; font-size: 14px; }
+.hint { color: var(--muted); margin: 0; font-size: 14px; }
+
+input, textarea {
+  width: 100%; border: 1px solid #b9c7cf; border-radius: 10px; background: #fff;
+  padding: 10px 12px; min-height: 44px;
+}
+
+/* ---------- الدخول ---------- */
+.auth {
+  min-height: 100%; display: grid; place-items: center; padding: 20px;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 31px, rgba(255,255,255,.08) 31px 32px),
+    var(--board);
+}
+.auth-card {
+  width: min(420px, 100%); background: var(--paper); border-radius: 16px;
+  padding: 28px 24px; box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+.brand { margin: 0 0 4px; font-size: 32px; line-height: 1.2; color: var(--board); }
+.lead { margin: 0 0 20px; color: var(--muted); }
+.tabs { display: flex; gap: 4px; background: #dfe8ec; padding: 4px; border-radius: 12px; margin-bottom: 16px; }
+.tabs button {
+  flex: 1; border: 0; background: transparent; padding: 8px; border-radius: 9px; min-height: 40px; font-weight: 500;
+}
+.tabs button[aria-selected="true"] { background: #fff; font-weight: 700; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+#auth-form { display: grid; gap: 12px; }
+#auth-form label { display: grid; gap: 4px; font-weight: 500; font-size: 15px; }
+
+/* ---------- التطبيق ---------- */
+.app { height: 100dvh; display: grid; grid-template-columns: 340px 1fr; }
+.side {
+  background: #fff; border-inline-end: 1px solid var(--line);
+  display: flex; flex-direction: column; min-height: 0;
+}
+.side-head {
+  background: var(--board); color: #fff; padding: 14px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding-top: calc(14px + env(safe-area-inset-top, 0px));
+}
+.side-head small { display: block; opacity: .75; font-size: 13px; text-align: right; }
+.side-head .ghost:hover { background: rgba(255,255,255,.14); }
+.search { padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.list { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; }
+.empty { padding: 20px; color: var(--muted); margin: 0; }
+
+.row {
+  display: flex; align-items: center; gap: 12px; width: 100%; text-align: right;
+  background: none; border: 0; border-bottom: 1px solid var(--line); padding: 12px 16px; min-height: 64px;
+}
+.row:hover, .row[aria-current="true"] { background: #eef5f2; }
+.avatar {
+  flex: none; width: 42px; height: 42px; border-radius: 50%; background: var(--pencil); color: var(--board-dark);
+  display: grid; place-items: center; font-weight: 700; font-size: 18px;
+}
+.row .meta { flex: 1; min-width: 0; }
+.row .top { display: flex; justify-content: space-between; gap: 8px; }
+.row .name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .time { color: var(--muted); font-size: 12px; flex: none; }
+.row .preview { color: var(--muted); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.badge {
+  flex: none; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px;
+  background: var(--board); color: #fff; font-size: 13px; display: grid; place-items: center;
+}
+.section-title { padding: 8px 16px; font-size: 13px; color: var(--muted); background: #f3f7f8; }
+
+/* ---------- المحادثة ---------- */
+.chat { min-width: 0; min-height: 0; display: flex; flex-direction: column; background: var(--paper); }
+.placeholder { flex: 1; display: grid; place-items: center; color: var(--muted); padding: 20px; text-align: center; }
+.chat-view { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.chat-head {
+  display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #fff; border-bottom: 1px solid var(--line);
+  padding-top: calc(10px + env(safe-area-inset-top, 0px));
+}
+.chat-head .who { flex: 1; min-width: 0; }
+.chat-head small { display: block; color: var(--muted); font-size: 13px; text-align: right; }
+.back { display: none; }
+
+/* صفحة الدفتر: خطوط وهامش */
+.msgs {
+  flex: 1; overflow-y: auto; padding: 16px 18px 12px;
+  display: flex; flex-direction: column; gap: 8px;
+  background:
+    linear-gradient(to left, transparent 54px, var(--margin) 54px 55px, transparent 55px),
+    repeating-linear-gradient(0deg, transparent 0 31px, var(--rule) 31px 32px);
+  background-attachment: local;
+}
+.msg {
+  max-width: min(78%, 520px); background: var(--white); border: 1px solid var(--line);
+  border-radius: 14px 14px 14px 4px; padding: 8px 12px; align-self: flex-start;
+  overflow-wrap: anywhere; white-space: pre-wrap;
+}
+.msg.mine { align-self: flex-end; background: var(--sent); border-color: #ecd68c; border-radius: 14px 14px 4px 14px; }
+.msg .t { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; text-align: left; white-space: normal; }
+.msg img { display: block; max-width: 100%; max-height: 320px; border-radius: 8px; margin-bottom: 6px; background: #e6edf0; }
+.file {
+  display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit;
+  background: rgba(31,77,69,.08); border-radius: 10px; padding: 8px 10px; margin-bottom: 4px; white-space: normal;
+}
+.file:hover { background: rgba(31,77,69,.16); }
+.file .ext {
+  flex: none; background: var(--board); color: #fff; border-radius: 6px; padding: 2px 8px; font-size: 12px; font-weight: 700;
+  font-family: ui-monospace, Menlo, monospace; text-transform: uppercase;
+}
+.file .fn { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file .dl { flex: none; font-size: 13px; color: var(--board); font-weight: 700; }
+.day { align-self: center; font-size: 12px; color: var(--muted); background: rgba(255,255,255,.85); border-radius: 10px; padding: 0 10px; }
+
+.send-error { padding: 6px 16px; background: #fff; }
+.chip {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 14px; background: #fff7dc; border-top: 1px solid #ecd68c; font-size: 14px;
+}
+.chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.composer {
+  display: flex; align-items: flex-end; gap: 8px; padding: 10px 12px; background: #fff; border-top: 1px solid var(--line);
+  padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+}
+.composer textarea { resize: none; max-height: 140px; flex: 1; }
+.attach { border-color: #b9c7cf; }
+
+@media (max-width: 760px) {
+  .app { grid-template-columns: 1fr; }
+  .chat { display: none; }
+  .app.in-chat .side { display: none; }
+  .app.in-chat .chat { display: flex; }
+  .back { display: inline-block; }
+  .msg { max-width: 86%; }
+  .msgs { background:
+    linear-gradient(to left, transparent 34px, var(--margin) 34px 35px, transparent 35px),
+    repeating-linear-gradient(0deg, transparent 0 31px, var(--rule) 31px 32px);
+    background-attachment: local; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ---------- نافذة رمز الأمان ---------- */
+.dialog { border: 0; border-radius: 16px; padding: 22px; width: min(400px, 92vw); background: var(--paper); color: var(--ink); box-shadow: 0 10px 40px rgba(0,0,0,.35); }
+.dialog::backdrop { background: rgba(10, 30, 26, .55); }
+.dialog h2 { margin: 0 0 8px; color: var(--board); }
+.code { font-family: ui-monospace, Menlo, monospace; font-size: 20px; letter-spacing: 1px; background: #fff; border: 1px dashed #b9c7cf; border-radius: 10px; padding: 12px; text-align: center; }
+.msg.bad { color: var(--muted); font-style: italic; }
+.msg .file[aria-busy="true"] { opacity: .6; pointer-events: none; }
+
+/* ---------- تثبيت التطبيق ---------- */
+.install-box { margin-top: 14px; display: grid; gap: 8px; justify-items: start; }
+.install { border: 1px solid #b9c7cf; width: 100%; }
+.head-actions { display: flex; gap: 4px; }
+
+  </style>
+</head>
+<body>
+
+<!-- شاشة الدخول -->
+<main id="auth" class="auth" hidden>
+  <div class="auth-card">
+    <h1 class="brand">دفتر الصف</h1>
+    <p class="lead">راسل زملائك وانزل واجباتك وصورك بمكان واحد. الرسايل والملفات مشفّرة طرف لطرف.</p>
+
+    <div class="tabs" role="tablist">
+      <button id="tab-login" role="tab" aria-selected="true" type="button">تسجيل الدخول</button>
+      <button id="tab-register" role="tab" aria-selected="false" type="button">حساب جديد</button>
+    </div>
+
+    <form id="auth-form" autocomplete="on">
+      <label id="name-wrap" hidden>الاسم الظاهر
+        <input id="f-name" maxlength="40" autocomplete="name" placeholder="مثال: زهراء علي">
+      </label>
+      <label>اسم المستخدم
+        <input id="f-user" dir="ltr" maxlength="20" autocomplete="username" autocapitalize="none" placeholder="zahraa_ali" required>
+      </label>
+      <label>كلمة المرور
+        <input id="f-pass" type="password" dir="ltr" maxlength="100" autocomplete="current-password" required>
+      </label>
+      <p id="auth-hint" class="hint" hidden>8 أحرف أو أكثر. <strong>انتبه:</strong> رسايلك مشفّرة بباسوردك، وإذا نسيته ما كدر أحد يسترجعها (ولا حتى صاحب التطبيق).</p>
+      <p id="auth-error" class="error" role="alert" hidden></p>
+      <button id="auth-submit" class="primary" type="submit">دخول</button>
+    </form>
+
+    <div class="install-box">
+      <button id="install-auth" class="ghost install" type="button" hidden>تثبيت التطبيق على جهازك</button>
+      <p id="ios-hint" class="hint" hidden>لتثبيته على الآيفون: افتح الرابط بمتصفح <strong>Safari</strong>، اضغط زر المشاركة، ثم <strong>إضافة إلى الشاشة الرئيسية</strong>.</p>
+    </div>
+  </div>
+</main>
+
+<!-- التطبيق -->
+<div id="app" class="app" hidden>
+  <aside class="side" id="side">
+    <header class="side-head">
+      <div>
+        <strong id="me-name"></strong>
+        <small id="me-user" dir="ltr"></small>
+      </div>
+      <div class="head-actions">
+        <button id="install-app" class="ghost" type="button" hidden>تثبيت</button>
+        <button id="logout" class="ghost" type="button">خروج</button>
+      </div>
+    </header>
+    <div class="search">
+      <input id="search" type="search" dir="ltr" placeholder="دوّر على زميل باسم المستخدم" aria-label="بحث عن مستخدم">
+    </div>
+    <ul id="list" class="list"></ul>
+    <p id="list-empty" class="empty" hidden>ماكو محادثات بعد. دوّر على زميلك باسم المستخدم من خانة البحث وابدأ.</p>
+  </aside>
+
+  <section class="chat" id="chat">
+    <div id="chat-placeholder" class="placeholder">
+      <p>اختار محادثة من القائمة أو دوّر على زميل جديد.</p>
+    </div>
+
+    <div id="chat-view" class="chat-view" hidden>
+      <header class="chat-head">
+        <button id="back" class="ghost back" type="button" aria-label="رجوع">رجوع</button>
+        <div class="avatar" id="chat-avatar"></div>
+        <div class="who">
+          <strong id="chat-name"></strong>
+          <small id="chat-user" dir="ltr"></small>
+        </div>
+        <button id="verify" class="ghost" type="button">رمز الأمان</button>
+        <button id="block" class="ghost danger" type="button">حظر</button>
+      </header>
+
+      <div id="msgs" class="msgs" aria-live="polite"></div>
+
+      <p id="send-error" class="error send-error" role="alert" hidden></p>
+      <div id="chip" class="chip" hidden>
+        <span id="chip-name"></span>
+        <button id="chip-x" type="button" class="ghost" aria-label="إلغاء الملف">إلغاء</button>
+      </div>
+      <form id="composer" class="composer">
+        <input id="file" type="file" hidden
+          accept=".jpg,.jpeg,.png,.gif,.webp,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.zip">
+        <button id="attach" class="ghost attach" type="button">إرفاق</button>
+        <textarea id="text" rows="1" maxlength="2000" placeholder="اكتب رسالة..." aria-label="الرسالة"></textarea>
+        <button class="primary send" type="submit">إرسال</button>
+      </form>
+    </div>
+  </section>
+</div>
+
+<dialog id="verify-dialog" class="dialog">
+  <h2>رمز الأمان</h2>
+  <p>هذا الرمز لازم يكون <strong>نفسه</strong> عندك وعند <span id="verify-name"></span>. قارنوه وجهاً لوجه أو بمكالمة. إذا اختلف، فيه احتمال أحد يتجسس على المحادثة.</p>
+  <p id="verify-code" class="code" dir="ltr"></p>
+  <form method="dialog"><button class="primary">تمام</button></form>
+</dialog>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js"></script>
+<script>
+/* ============================================================================
+   الشي الوحيد اللي تعدّله بهذا الملف: الصق إعدادات Firebase هنا
+   (Firebase Console ← Project settings ← Your apps ← Web app ← Config)
+   ============================================================================ */
+const firebaseConfig = {
+  apiKey: "PASTE_API_KEY_HERE",
+  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
+  projectId: "PASTE_PROJECT_ID",
+  storageBucket: "PASTE_PROJECT_ID.firebasestorage.app",
+  messagingSenderId: "PASTE_SENDER_ID",
+  appId: "PASTE_APP_ID"
+};
+// اختياري: مفتاح reCAPTCHA v3 لـ Firebase App Check (يقلل التسجيل الوهمي). اتركه فارغاً لحد ما تفعّله.
+window.APPCHECK_SITE_KEY = "";
+</script>
+<script>
+/*
+  التشفير طرف لطرف (E2EE) باستخدام Web Crypto المدمج بالمتصفح.
+
+  - من الباسورد نشتق بالمتصفح (PBKDF2) مفتاحين مختلفين: واحد للدخول (يروح للسيرفر)
+    وواحد لفك مفتاحك الخاص (ما يطلع من جهازك أبداً).
+  - كل مستخدم عنده زوج مفاتيح ECDH P-256. المفتاح الخاص يُخزّن على السيرفر مشفّراً بباسوردك.
+  - بين كل شخصين يتولّد مفتاح مشترك (ECDH + HKDF) يُستخدم لتشفير الرسايل والملفات بـ AES-256-GCM.
+*/
+(function (root) {
+  const enc = new TextEncoder();
+  const dec = new TextDecoder();
+  const subtle = root.crypto && root.crypto.subtle;
+  const ITERATIONS = 600000;
+  const EMPTY = new Uint8Array(0);
+
+  const b64 = (buf) => {
+    const u = new Uint8Array(buf);
+    let s = '';
+    for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
+    return btoa(s);
+  };
+  const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const hex = (buf) => Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, '0')).join('');
+  const concat = (a, b) => { const o = new Uint8Array(a.length + b.length); o.set(a, 0); o.set(b, a.length); return o; };
+  const rand = (n) => root.crypto.getRandomValues(new Uint8Array(n));
+
+  async function deriveSecrets(username, password) {
+    const base = await subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
+    const master = await subtle.deriveBits(
+      { name: 'PBKDF2', hash: 'SHA-256', iterations: ITERATIONS, salt: enc.encode('dafter-v1:' + username.toLowerCase()) },
+      base, 256);
+    const hk = await subtle.importKey('raw', master, 'HKDF', false, ['deriveBits', 'deriveKey']);
+    const authBits = await subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt: EMPTY, info: enc.encode('auth') }, hk, 256);
+    const wrapKey = await subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: EMPTY, info: enc.encode('wrap') },
+      hk, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+    return { auth: hex(authBits), wrapKey };
+  }
+
+  const importPrivate = (pkcs8) =>
+    subtle.importKey('pkcs8', pkcs8, { name: 'ECDH', namedCurve: 'P-256' }, false, ['deriveBits']);
+
+  async function createIdentity(wrapKey) {
+    const kp = await subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
+    const publicKey = b64(await subtle.exportKey('spki', kp.publicKey));
+    const pkcs8 = await subtle.exportKey('pkcs8', kp.privateKey);
+    const iv = rand(12);
+    const ct = await subtle.encrypt({ name: 'AES-GCM', iv }, wrapKey, pkcs8);
+    return {
+      publicKey,
+      encPrivateKey: b64(concat(iv, new Uint8Array(ct))),
+      privateKey: await importPrivate(pkcs8), // غير قابل للتصدير
+    };
+  }
+
+  async function openIdentity(wrapKey, encPrivateKey) {
+    const raw = unb64(encPrivateKey);
+    const pkcs8 = await subtle.decrypt({ name: 'AES-GCM', iv: raw.subarray(0, 12) }, wrapKey, raw.subarray(12));
+    return importPrivate(pkcs8);
+  }
+
+  async function sharedKey(privateKey, peerPublicB64) {
+    const pub = await subtle.importKey('spki', unb64(peerPublicB64), { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+    const bits = await subtle.deriveBits({ name: 'ECDH', public: pub }, privateKey, 256);
+    const hk = await subtle.importKey('raw', bits, 'HKDF', false, ['deriveKey']);
+    return subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: EMPTY, info: enc.encode('dafter-chat-v1') },
+      hk, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  }
+
+  async function encryptBytes(key, bytes, aad) {
+    const iv = rand(12);
+    const ct = await subtle.encrypt({ name: 'AES-GCM', iv, additionalData: enc.encode(aad) }, key, bytes);
+    return concat(iv, new Uint8Array(ct));
+  }
+  async function decryptBytes(key, data, aad) {
+    const u = new Uint8Array(data);
+    return subtle.decrypt({ name: 'AES-GCM', iv: u.subarray(0, 12), additionalData: enc.encode(aad) }, key, u.subarray(12));
+  }
+  async function encryptJSON(key, obj, aad) {
+    return b64(await encryptBytes(key, enc.encode(JSON.stringify(obj)), aad));
+  }
+  async function decryptJSON(key, str, aad) {
+    return JSON.parse(dec.decode(await decryptBytes(key, unb64(str), aad)));
+  }
+
+  // رمز الأمان: يتأكد الطرفين انهم يشوفون نفس المفاتيح (قارنوه وجهاً لوجه أو بمكالمة)
+  async function fingerprint(pubA, pubB) {
+    const [x, y] = [pubA, pubB].sort();
+    const h = new Uint8Array(await subtle.digest('SHA-256', enc.encode(x + '|' + y)));
+    const groups = [];
+    for (let i = 0; i < 24; i += 4) {
+      const n = ((h[i] << 24) | (h[i + 1] << 16) | (h[i + 2] << 8) | h[i + 3]) >>> 0;
+      groups.push(String(n % 100000).padStart(5, '0'));
+    }
+    return groups.join(' ');
+  }
+
+  root.E2E = {
+    available: !!subtle,
+    deriveSecrets, createIdentity, openIdentity, sharedKey,
+    encryptBytes, decryptBytes, encryptJSON, decryptJSON, fingerprint,
+    b64, unb64,
+  };
+})(typeof self !== 'undefined' ? self : globalThis);
+
+</script>
+<script>
+(() => {
+  'use strict';
+  const $ = (s) => document.querySelector(s);
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+
+  const IMAGE_MIME = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', webp: 'image/webp' };
+  const ALLOWED_EXT = new Set([...Object.keys(IMAGE_MIME), 'pdf', 'doc', 'docx', 'ppt', 'pptx', 'xls', 'xlsx', 'txt', 'zip']);
+  const MAX_FILE = 5 * 1024 * 1024;   // 5 ميجا (الملفات تتخزن بـ Firestore مقسّمة، فنحافظ على الحصة المجانية)
+  const CHUNK = 800000;               // حجم الجزء (حروف base64)، لازم أقل من حد Firestore
+  const EMAIL_DOMAIN = 'dafter.invalid'; // Firebase Auth يحتاج إيميل، فنحوّل اسم المستخدم لإيميل وهمي ما يتراسل
+
+  const state = { me: null, current: null, convs: [], blocked: new Set(), file: null, mode: 'login', sending: false, search: [] };
+  let privKey = null;                  // المفتاح الخاص (غير قابل للتصدير، ما يطلع من الجهاز)
+  let busy = false;                    // أثناء التسجيل/الدخول نتجاهل onAuthStateChanged
+  const keyCache = new Map();
+  const profiles = new Map();
+  const blobCache = new Map();
+  let unsubChats = null, unsubMsgs = null, unsubBlocks = null;
+  let rendered = new Set();
+  let lastTime = 0;
+  let convSeq = 0;
+  let chain = Promise.resolve();
+
+  /* ---------- التحقق من الإعدادات ---------- */
+  const cfgOk = typeof firebaseConfig !== 'undefined' && firebaseConfig.apiKey && !/PASTE/i.test(firebaseConfig.apiKey + firebaseConfig.projectId);
+  let auth = null, db = null, FV = null;
+  if (cfgOk) {
+    firebase.initializeApp(firebaseConfig);
+    if (window.APPCHECK_SITE_KEY) {
+      try { firebase.appCheck().activate(window.APPCHECK_SITE_KEY, true); } catch (e) { console.warn('AppCheck', e); }
+    }
+    auth = firebase.auth();
+    db = firebase.firestore();
+    FV = firebase.firestore.FieldValue;
+  }
+
+  /* ---------- تخزين المفتاح الخاص بالجهاز (IndexedDB) حتى ما تحتاج تدخل الباسورد كل مرة ---------- */
+  const idb = {
+    open: () => new Promise((res, rej) => {
+      const r = indexedDB.open('dafter', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('keys');
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+    }),
+    async run(mode, fn) {
+      const d = await this.open();
+      return new Promise((res, rej) => {
+        const q = fn(d.transaction('keys', mode).objectStore('keys'));
+        q.onsuccess = () => res(q.result);
+        q.onerror = () => rej(q.error);
+      });
+    },
+    get: (k) => idb.run('readonly', (s) => s.get(k)),
+    put: (k, v) => idb.run('readwrite', (s) => s.put(v, k)),
+    del: (k) => idb.run('readwrite', (s) => s.delete(k)),
+  };
+
+  /* ---------- أدوات ---------- */
+  const fmtTime = (t) => new Date(t).toLocaleTimeString('ar-IQ', { hour: 'numeric', minute: '2-digit' });
+  const fmtDay = (t) => new Date(t).toLocaleDateString('ar-IQ', { weekday: 'long', day: 'numeric', month: 'long' });
+  const sameDay = (a, b) => new Date(a).toDateString() === new Date(b).toDateString();
+  const fmtSize = (n) => (n > 1048576 ? (n / 1048576).toFixed(1) + ' ميجا' : Math.max(1, Math.round(n / 1024)) + ' كيلو');
+  const initial = (name) => (name || '?').trim().charAt(0).toUpperCase();
+  const extOf = (name) => (String(name).split('.').pop() || '').toLowerCase().slice(0, 5);
+  const safeName = (n) => String(n || 'ملف').replace(/[\\/\u0000-\u001f]/g, '_').slice(0, 120);
+  const emailOf = (u) => u.toLowerCase() + '@' + EMAIL_DOMAIN;
+  const chatIdOf = (a, b) => [a, b].sort().join('_');
+  const millis = (t) => (t && t.toMillis ? t.toMillis() : Date.now());
+
+  function errText(e) {
+    const m = {
+      'auth/email-already-in-use': 'اسم المستخدم محجوز، اختار غيره',
+      'auth/invalid-credential': 'اسم المستخدم أو كلمة المرور غلط',
+      'auth/invalid-login-credentials': 'اسم المستخدم أو كلمة المرور غلط',
+      'auth/wrong-password': 'اسم المستخدم أو كلمة المرور غلط',
+      'auth/user-not-found': 'اسم المستخدم أو كلمة المرور غلط',
+      'auth/too-many-requests': 'محاولات كثيرة، جرّب بعد شوية',
+      'auth/network-request-failed': 'ماكو اتصال بالإنترنت',
+      'auth/operation-not-allowed': 'لازم تفعّل تسجيل الدخول بالإيميل/الباسورد من Firebase Console',
+      'auth/invalid-email': 'اسم المستخدم غير صالح',
+      'permission-denied': 'ما تكدر تسوي هذا الإجراء (ممكن الشخص حاظرك أو انتهت الجلسة)',
+      'unavailable': 'ماكو اتصال بالسيرفر',
+    };
+    const code = (e && e.code) || '';
+    const key = code.replace(/^firestore\//, '');
+    return m[code] || m[key] || (e && e.message && /[\u0600-\u06FF]/.test(e.message) ? e.message : 'صار خطأ، جرّب مرة ثانية');
+  }
+
+  /* ---------- التشفير ---------- */
+  // AAD يربط الرسالة بالمرسل والمستلم: السيرفر ما يكدر يقلب اتجاه الرسالة أو ينقلها لمحادثة ثانية
+  const aad = (s, r, file) => `${s}>${r}${file ? ':file' : ''}`;
+  const ends = (mine, peerId) => (mine ? [state.me.id, peerId] : [peerId, state.me.id]);
+  async function keyFor(peer) {
+    const id = peer.id + ':' + peer.publicKey;
+    if (!keyCache.has(id)) keyCache.set(id, E2E.sharedKey(privKey, peer.publicKey));
+    return keyCache.get(id);
+  }
+
+  async function getProfile(uid, fresh) {
+    if (!fresh && profiles.has(uid)) return profiles.get(uid);
+    const s = await db.collection('users').doc(uid).get();
+    if (!s.exists) return null;
+    const d = s.data();
+    const p = { id: uid, username: d.username, displayName: d.displayName, publicKey: d.publicKey };
+    profiles.set(uid, p);
+    return p;
+  }
+
+  /* ---------- شاشة الدخول ---------- */
+  function showAuth(err) {
+    $('#app').hidden = true;
+    $('#auth').hidden = false;
+    authError(err || '');
+  }
+  function authError(t) {
+    const e = $('#auth-error');
+    e.textContent = t || '';
+    e.hidden = !t;
+  }
+  function setMode(mode) {
+    state.mode = mode;
+    const reg = mode === 'register';
+    $('#tab-login').setAttribute('aria-selected', String(!reg));
+    $('#tab-register').setAttribute('aria-selected', String(reg));
+    $('#name-wrap').hidden = !reg;
+    $('#auth-hint').hidden = !reg;
+    $('#auth-submit').textContent = reg ? 'إنشاء الحساب' : 'دخول';
+    $('#f-pass').autocomplete = reg ? 'new-password' : 'current-password';
+    authError('');
+  }
+  $('#tab-login').onclick = () => setMode('login');
+  $('#tab-register').onclick = () => setMode('register');
+
+  $('#auth-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    authError('');
+    const btn = $('#auth-submit');
+    const label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'جاري التشفير...';
+    busy = true;
+    try {
+      const username = $('#f-user').value.trim();
+      const password = $('#f-pass').value;
+      const reg = state.mode === 'register';
+      if (!/^[A-Za-z0-9_]{3,20}$/.test(username)) throw new Error('اسم المستخدم 3 إلى 20 حرف إنكليزي أو أرقام أو _');
+      const displayName = $('#f-name').value.trim();
+      if (reg && (displayName.length < 2 || displayName.length > 40)) throw new Error('الاسم الظاهر من 2 إلى 40 حرف');
+      if (reg && password.length < 8) throw new Error('كلمة المرور لازم تكون 8 أحرف أو أكثر');
+      const sec = await E2E.deriveSecrets(username, password);
+      let uid;
+      if (reg) {
+        const idn = await E2E.createIdentity(sec.wrapKey);
+        const cred = await auth.createUserWithEmailAndPassword(emailOf(username), sec.auth);
+        uid = cred.user.uid;
+        const lower = username.toLowerCase();
+        const batch = db.batch();
+        batch.set(db.collection('usernames').doc(lower), { uid });
+        batch.set(db.collection('users').doc(uid), {
+          username, usernameLower: lower, displayName, publicKey: idn.publicKey, createdAt: FV.serverTimestamp(),
+        });
+        batch.set(db.collection('keys').doc(uid), { encPrivateKey: idn.encPrivateKey });
+        try { await batch.commit(); } catch (ex) { await cred.user.delete().catch(() => {}); throw ex; }
+        privKey = idn.privateKey;
+      } else {
+        const cred = await auth.signInWithEmailAndPassword(emailOf(username), sec.auth);
+        uid = cred.user.uid;
+        const ks = await db.collection('keys').doc(uid).get();
+        if (!ks.exists) { await auth.signOut(); throw new Error('الحساب غير مكتمل'); }
+        privKey = await E2E.openIdentity(sec.wrapKey, ks.data().encPrivateKey);
+      }
+      await idb.put('priv', { userId: uid, privateKey: privKey }).catch(() => {});
+      $('#f-pass').value = '';
+      busy = false;
+      await start(auth.currentUser);
+    } catch (ex) {
+      busy = false;
+      authError(errText(ex));
+    } finally { busy = false; btn.disabled = false; btn.textContent = label; }
+  });
+
+  $('#logout').onclick = async () => {
+    stopListeners();
+    try { await idb.del('priv').catch(() => {}); await auth.signOut(); } finally { location.reload(); }
+  };
+
+  function stopListeners() {
+    [unsubChats, unsubMsgs, unsubBlocks].forEach((u) => u && u());
+    unsubChats = unsubMsgs = unsubBlocks = null;
+  }
+
+  /* ---------- قائمة المحادثات + البحث ---------- */
+  function rowFor(u, extra) {
+    const b = el('button', 'row');
+    b.type = 'button';
+    if (state.current && state.current.id === u.id) b.setAttribute('aria-current', 'true');
+    b.append(el('div', 'avatar', initial(u.displayName)));
+    const meta = el('div', 'meta');
+    const top = el('div', 'top');
+    top.append(el('span', 'name', u.displayName));
+    if (extra && extra.time) top.append(el('span', 'time', extra.time));
+    meta.append(top, el('div', 'preview', extra ? extra.preview : '@' + u.username));
+    b.append(meta);
+    if (extra && extra.unread) b.append(el('span', 'badge', 'جديد'));
+    b.onclick = () => openChat(u);
+    return b;
+  }
+
+  function isSearching() { return $('#search').value.trim().length >= 2; }
+
+  function renderList() {
+    const ul = $('#list');
+    ul.replaceChildren();
+    if (isSearching()) {
+      ul.append(el('li', 'section-title', state.search.length ? 'نتائج البحث' : 'ماكو أحد بهذا الاسم'));
+      state.search.forEach((u) => { const li = el('li'); li.append(rowFor(u)); ul.append(li); });
+      $('#list-empty').hidden = true;
+      return;
+    }
+    const convs = state.convs.filter((c) => !state.blocked.has(c.id)).sort((a, b) => b.lastAt - a.lastAt);
+    convs.forEach((c) => {
+      const li = el('li');
+      li.append(rowFor(c, { preview: c.preview, time: fmtTime(c.lastAt), unread: c.unread }));
+      ul.append(li);
+    });
+    $('#list-empty').hidden = convs.length > 0;
+  }
+
+  async function previewOf(peer, cipher, mine) {
+    try {
+      const [s, r] = ends(mine, peer.id);
+      const o = await E2E.decryptJSON(await keyFor(peer), cipher, aad(s, r));
+      if (o.f) return 'ملف: ' + safeName(o.f.n) + (o.t ? ' — ' + o.t : '');
+      return o.t || '';
+    } catch (e) { return 'رسالة مشفّرة'; }
+  }
+
+  function listenChats() {
+    unsubChats = db.collection('chats').where('members', 'array-contains', state.me.id).onSnapshot(async (snap) => {
+      const seq = ++convSeq;
+      const items = await Promise.all(snap.docs.map(async (d) => {
+        try {
+          const c = d.data({ serverTimestamps: 'estimate' });
+          const peerId = c.members.find((m) => m !== state.me.id);
+          const p = await getProfile(peerId);
+          if (!p) return null;
+          const lastAt = millis(c.lastAt);
+          const mine = c.lastSender === state.me.id;
+          const readAt = c.readAt && c.readAt[state.me.id] ? millis(c.readAt[state.me.id]) : 0;
+          return { ...p, lastAt, preview: await previewOf(p, c.lastBody, mine), unread: !mine && readAt < lastAt };
+        } catch (e) { return null; }
+      }));
+      if (seq !== convSeq) return; // نتيجة قديمة
+      state.convs = items.filter(Boolean);
+      renderList();
+      // إذا المحادثة المفتوحة وصلتها رسالة جديدة ونحن نشوفها، نعلّمها مقروءة
+      const cur = state.current && state.convs.find((c) => c.id === state.current.id);
+      if (cur && cur.unread && !document.hidden) markRead();
+    }, (err) => console.error('chats', err));
+  }
+
+  function listenBlocks() {
+    unsubBlocks = db.collection('blocks').where('blocker', '==', state.me.id).onSnapshot((snap) => {
+      state.blocked = new Set(snap.docs.map((d) => d.data().blocked));
+      renderList();
+    }, (err) => console.error('blocks', err));
+  }
+
+  let searchT;
+  $('#search').addEventListener('input', () => {
+    clearTimeout(searchT);
+    const q = $('#search').value.trim().toLowerCase();
+    if (q.length < 2) { state.search = []; renderList(); return; }
+    searchT = setTimeout(async () => {
+      try {
+        const snap = await db.collection('users').where('usernameLower', '>=', q).where('usernameLower', '<=', q + '\uf8ff').limit(20).get();
+        if ($('#search').value.trim().toLowerCase() !== q) return;
+        state.search = snap.docs
+          .filter((d) => d.id !== state.me.id && !state.blocked.has(d.id))
+          .map((d) => { const x = d.data(); const p = { id: d.id, username: x.username, displayName: x.displayName, publicKey: x.publicKey }; profiles.set(d.id, p); return p; });
+        renderList();
+      } catch (e) { /* نتجاهل */ }
+    }, 250);
+  });
+
+  /* ---------- المحادثة ---------- */
+  function openChat(u) {
+    if (unsubMsgs) { unsubMsgs(); unsubMsgs = null; }
+    state.current = u;
+    rendered = new Set();
+    lastTime = 0;
+    $('#search').value = '';
+    state.search = [];
+    $('#msgs').replaceChildren();
+    $('#chat-placeholder').hidden = true;
+    $('#chat-view').hidden = false;
+    $('#chat-avatar').textContent = initial(u.displayName);
+    $('#chat-name').textContent = u.displayName;
+    $('#chat-user').textContent = '@' + u.username;
+    showSendError('');
+    clearFile();
+    $('#app').classList.add('in-chat');
+    renderList();
+    const chatId = chatIdOf(state.me.id, u.id);
+    unsubMsgs = db.collection('chats').doc(chatId).collection('messages').orderBy('t', 'desc').limit(100)
+      .onSnapshot((snap) => { chain = chain.then(() => renderSnap(u, snap)).catch((e) => console.error(e)); },
+        (err) => { if (state.current && state.current.id === u.id) showSendError(errText(err)); });
+    $('#text').focus({ preventScroll: true });
+  }
+
+  $('#back').onclick = () => {
+    if (unsubMsgs) { unsubMsgs(); unsubMsgs = null; }
+    $('#app').classList.remove('in-chat');
+    state.current = null;
+    $('#chat-view').hidden = true;
+    $('#chat-placeholder').hidden = false;
+    renderList();
+  };
+
+  function markRead() {
+    const u = state.current;
+    if (!u) return;
+    db.collection('chats').doc(chatIdOf(state.me.id, u.id))
+      .update({ ['readAt.' + state.me.id]: FV.serverTimestamp() }).catch(() => {});
+  }
+
+  async function decryptMsg(peer, d) {
+    const x = d.data({ serverTimestamps: 'estimate' });
+    const mine = x.from === state.me.id;
+    let obj = null;
+    try {
+      const [s, r] = ends(mine, peer.id);
+      obj = await E2E.decryptJSON(await keyFor(peer), x.body, aad(s, r));
+    } catch (e) { /* يبقى null */ }
+    return { id: d.id, mine, createdAt: millis(x.t), chunks: x.chunks || 0, pending: d.metadata.hasPendingWrites, obj };
+  }
+
+  async function fetchPlainFile(peer, m) {
+    if (blobCache.has(m.id)) return blobCache.get(m.id);
+    const snap = await db.collection('chats').doc(chatIdOf(state.me.id, peer.id))
+      .collection('messages').doc(m.id).collection('chunks').get();
+    const b64 = snap.docs.map((d) => d.data().d).join('');
+    const [s, r] = ends(m.mine, peer.id);
+    const plain = await E2E.decryptBytes(await keyFor(peer), E2E.unb64(b64), aad(s, r, true));
+    blobCache.set(m.id, plain);
+    return plain;
+  }
+
+  async function downloadFile(peer, m, name, a) {
+    a.setAttribute('aria-busy', 'true');
+    try {
+      const plain = await fetchPlainFile(peer, m);
+      const url = URL.createObjectURL(new Blob([plain], { type: 'application/octet-stream' }));
+      const dl = el('a');
+      dl.href = url; dl.download = name;
+      document.body.append(dl); dl.click(); dl.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 15000);
+    } catch (e) { showSendError('تعذّر فك تشفير الملف'); }
+    finally { a.removeAttribute('aria-busy'); }
+  }
+
+  function msgNode(peer, m) {
+    const d = el('div', 'msg' + (m.mine ? ' mine' : ''));
+    d.dataset.id = m.id;
+    if (!m.obj) {
+      d.classList.add('bad');
+      d.append('تعذّر فك تشفير هذه الرسالة');
+      d.append(el('span', 't', fmtTime(m.createdAt)));
+      return d;
+    }
+    const o = m.obj;
+    if (o.f && m.chunks) {
+      const name = safeName(o.f.n);
+      const ext = extOf(name);
+      if (IMAGE_MIME[ext]) {
+        const img = el('img');
+        img.alt = name;
+        d.append(img);
+        fetchPlainFile(peer, m).then((plain) => {
+          img.src = URL.createObjectURL(new Blob([plain], { type: IMAGE_MIME[ext] }));
+        }).catch(() => { img.replaceWith(el('span', 'hint', 'تعذّر عرض الصورة')); });
+      }
+      const a = el('a', 'file');
+      a.href = '#';
+      a.append(el('span', 'ext', ext.slice(0, 4)), el('span', 'fn', name),
+        el('span', 'dl', 'تنزيل ' + (Number.isFinite(o.f.s) ? fmtSize(o.f.s) : '')));
+      a.onclick = (e) => { e.preventDefault(); downloadFile(peer, m, name, a); };
+      d.append(a);
+    }
+    if (o.t) d.append(document.createTextNode(String(o.t)));
+    d.append(el('span', 't', fmtTime(m.createdAt)));
+    if (m.pending) d.dataset.pending = '1';
+    return d;
+  }
+
+  async function renderSnap(peer, snap) {
+    if (!state.current || state.current.id !== peer.id) return;
+    const box = $('#msgs');
+    const docs = snap.docs.slice().reverse();
+    // رسايل كانت "قيد الإرسال" واختفت (انرفضت بالقواعد) نشيلها، والمؤكدة نشيل علامة الانتظار
+    const present = new Map(docs.map((d) => [d.id, d]));
+    box.querySelectorAll('.msg[data-pending="1"]').forEach((n) => {
+      const d = present.get(n.dataset.id);
+      if (!d) { rendered.delete(n.dataset.id); n.remove(); }
+      else if (!d.metadata.hasPendingWrites) delete n.dataset.pending;
+    });
+    const fresh = docs.filter((d) => !rendered.has(d.id));
+    if (!fresh.length) return;
+    const msgs = await Promise.all(fresh.map((d) => decryptMsg(peer, d)));
+    if (!state.current || state.current.id !== peer.id) return;
+    const nearBottom = !box.children.length || box.scrollHeight - box.scrollTop - box.clientHeight < 140;
+    msgs.forEach((m) => {
+      if (rendered.has(m.id)) return;
+      if (!lastTime || !sameDay(lastTime, m.createdAt)) box.append(el('div', 'day', fmtDay(m.createdAt)));
+      box.append(msgNode(peer, m));
+      rendered.add(m.id);
+      lastTime = m.createdAt;
+    });
+    if (nearBottom) box.scrollTop = box.scrollHeight;
+    if (msgs.some((m) => !m.mine) && !document.hidden) markRead();
+  }
+
+  function showSendError(t) {
+    const e = $('#send-error');
+    e.textContent = t || '';
+    e.hidden = !t;
+  }
+
+  /* ---------- الإرسال والملفات ---------- */
+  function clearFile() {
+    state.file = null;
+    $('#file').value = '';
+    $('#chip').hidden = true;
+  }
+
+  // الصور الكبيرة نصغّرها قبل التشفير (توفير حصة Firebase المجانية وأسرع للطلاب)
+  async function prepareFile(file) {
+    const ext = extOf(file.name);
+    if (['jpg', 'jpeg', 'png', 'webp'].includes(ext) && file.size > 700 * 1024 && window.createImageBitmap) {
+      try {
+        const bmp = await createImageBitmap(file);
+        const sc = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+        const c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(bmp.width * sc));
+        c.height = Math.max(1, Math.round(bmp.height * sc));
+        c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+        const blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.82));
+        if (blob && blob.size < file.size) return { blob, name: file.name.replace(/\.[^.]+$/, '') + '.jpg' };
+      } catch (e) { /* نرسل الأصلي */ }
+    }
+    return { blob: file, name: file.name };
+  }
+
+  $('#attach').onclick = () => $('#file').click();
+  $('#file').onchange = async () => {
+    const f = $('#file').files[0];
+    if (!f) return;
+    if (!ALLOWED_EXT.has(extOf(f.name))) { showSendError('نوع الملف مو مدعوم (صور، PDF، Word، PowerPoint، Excel، txt، zip)'); clearFile(); return; }
+    showSendError('');
+    $('#chip-name').textContent = 'جاري تجهيز الملف...';
+    $('#chip').hidden = false;
+    const p = await prepareFile(f);
+    if (p.blob.size > MAX_FILE) { showSendError('حجم الملف أكبر من 5 ميجا'); clearFile(); return; }
+    state.file = p;
+    $('#chip-name').textContent = p.name + ' (' + fmtSize(p.blob.size) + ')';
+  };
+  $('#chip-x').onclick = clearFile;
+
+  const ta = $('#text');
+  ta.addEventListener('input', () => {
+    ta.style.height = 'auto';
+    ta.style.height = Math.min(ta.scrollHeight, 140) + 'px';
+  });
+  ta.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && window.matchMedia('(hover: hover)').matches) {
+      e.preventDefault();
+      $('#composer').requestSubmit();
+    }
+  });
+
+  $('#composer').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (state.sending || !state.current) return;
+    const text = ta.value.trim();
+    const file = state.file;
+    if (!text && !file) return;
+    const peer = state.current;
+    const me = state.me.id;
+    state.sending = true;
+    showSendError('');
+    try {
+      const key = await keyFor(peer);
+      const cipher = await E2E.encryptJSON(key, { v: 1, t: text, f: file ? { n: file.name, s: file.blob.size } : null }, aad(me, peer.id));
+      let parts = [];
+      if (file) {
+        const enc = await E2E.encryptBytes(key, await file.blob.arrayBuffer(), aad(me, peer.id, true));
+        const s = E2E.b64(enc);
+        for (let i = 0; i < s.length; i += CHUNK) parts.push(s.slice(i, i + CHUNK));
+        if (parts.length > 12) throw new Error('الملف كبير');
+      }
+      const chatRef = db.collection('chats').doc(chatIdOf(me, peer.id));
+      const msgRef = chatRef.collection('messages').doc();
+      const ts = FV.serverTimestamp();
+      const batch = db.batch();
+      batch.set(chatRef, {
+        members: [me, peer.id].sort(), lastAt: ts, lastBody: cipher, lastSender: me, lastHasFile: !!file, readAt: { [me]: ts },
+      }, { merge: true });
+      const msg = { from: me, body: cipher, t: ts };
+      if (parts.length) msg.chunks = parts.length;
+      batch.set(msgRef, msg);
+      parts.forEach((d, i) => batch.set(msgRef.collection('chunks').doc(String(i).padStart(3, '0')), { d }));
+      // ما ننتظر تأكيد السيرفر: الرسالة تظهر فوراً، وإذا انرفضت (مثلاً حظر) تختفي ويطلع خطأ
+      batch.commit().catch((ex) => showSendError(errText(ex)));
+      ta.value = '';
+      ta.style.height = 'auto';
+      clearFile();
+    } catch (ex) {
+      showSendError(errText(ex));
+    } finally { state.sending = false; }
+  });
+
+  /* ---------- رمز الأمان ---------- */
+  $('#verify').onclick = async () => {
+    const u = state.current;
+    if (!u) return;
+    $('#verify-name').textContent = u.displayName;
+    $('#verify-code').textContent = await E2E.fingerprint(state.me.publicKey, u.publicKey);
+    $('#verify-dialog').showModal();
+  };
+
+  /* ---------- حظر ---------- */
+  $('#block').onclick = async () => {
+    const u = state.current;
+    if (!u) return;
+    if (!confirm(`تريد تحظر ${u.displayName}؟ ما راح يكدر يراسلك، وراح تختفي المحادثة من قائمتك.`)) return;
+    try {
+      await db.collection('blocks').doc(state.me.id + '_' + u.id).set({ blocker: state.me.id, blocked: u.id });
+      $('#back').click();
+    } catch (ex) { showSendError(errText(ex)); }
+  };
+
+  /* ---------- تثبيت التطبيق (مثل أي تطبيق على الشاشة الرئيسية) ---------- */
+  let deferredInstall = null;
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstall = e;
+    $('#install-auth').hidden = false;
+    $('#install-app').hidden = false;
+  });
+  window.addEventListener('appinstalled', () => { $('#install-auth').hidden = true; $('#install-app').hidden = true; });
+  const doInstall = async () => {
+    if (!deferredInstall) return;
+    deferredInstall.prompt();
+    try { await deferredInstall.userChoice; } catch (e) { /* */ }
+    deferredInstall = null;
+    $('#install-auth').hidden = true;
+    $('#install-app').hidden = true;
+  };
+  $('#install-auth').onclick = doInstall;
+  $('#install-app').onclick = doInstall;
+  if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !standalone) $('#ios-hint').hidden = false;
+
+  /* ---------- البداية ---------- */
+  async function start(user) {
+    const prof = await getProfile(user.uid, true);
+    if (!prof) { await auth.signOut(); return showAuth('الحساب غير مكتمل، سوّي حساب جديد.'); }
+    if (!privKey) {
+      const rec = await idb.get('priv').catch(() => null);
+      if (rec && rec.userId === user.uid) privKey = rec.privateKey;
+      else { await auth.signOut(); return showAuth('سجّل دخولك من جديد حتى يتفعّل التشفير على هذا الجهاز.'); }
+    }
+    state.me = prof;
+    $('#auth').hidden = true;
+    $('#app').hidden = false;
+    $('#me-name').textContent = prof.displayName;
+    $('#me-user').textContent = '@' + prof.username;
+    stopListeners();
+    listenBlocks();
+    listenChats();
+  }
+
+  (() => {
+    if (!cfgOk) {
+      $('#auth').hidden = false;
+      $('#auth-submit').disabled = true;
+      authError('لازم تحط إعدادات Firebase بملف config.js أول (شوف SETUP.md).');
+      return;
+    }
+    if (!window.E2E || !E2E.available) {
+      $('#auth').hidden = false;
+      $('#auth-submit').disabled = true;
+      authError('التشفير ما يشتغل على هذا الرابط. لازم تفتح الموقع عبر HTTPS (أو localhost).');
+      return;
+    }
+    auth.onAuthStateChanged(async (user) => {
+      if (busy) return;
+      if (!user) { stopListeners(); return showAuth(); }
+      try { await start(user); } catch (e) { showAuth(errText(e)); }
+    });
+  })();
+})();
+
+</script>
+</body>
+</html>
+
+<!--
+=====================================================================================
+ دفتر الصف: ملف واحد فيه كل شي. هذي خطوات التشغيل وقواعد الأمان (ما تأثر على الصفحة)
+=====================================================================================
+1) مشروع Firebase جديد (لا تستخدم مشروع المتجر!)
+2) Authentication ← Sign-in method ← Email/Password ← Enable
+3) Firestore Database ← Create database ← Production mode
+4) Firestore ← Rules ← امسح اللي موجود والصق القواعد اللي تحت ← Publish
+5) Project settings ← Your apps ← Web (</>) ← انسخ firebaseConfig والصقه بأعلى هذا الملف مكان PASTE
+6) ارفع هذا الملف على GitHub باسم index.html، وفعّل Settings ← Pages
+7) Authentication ← Settings ← Authorized domains ← ضيف USERNAME.github.io
+الشرح الكامل بملف SETUP.md (بمشروع dafter-firebase.zip)
+
+======================= Firestore rules (الصقها كما هي) =======================
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ========== دوال مساعدة ==========
+    function signedIn() { return request.auth != null; }
+    function isB64(s) { return s is string && s.matches('^[A-Za-z0-9+/]+={0,2}$'); }
+
+    // معرّف المحادثة = معرّف الشخصين مرتبين: "uidA_uidB". منه نعرف الطرفين بدون قراءة أي مستند.
+    function pair(chatId) { return chatId.split('_'); }
+    function inChat(chatId) {
+      return pair(chatId).size() == 2
+        && (request.auth.uid == pair(chatId)[0] || request.auth.uid == pair(chatId)[1]);
+    }
+    function otherInChat(chatId) {
+      return pair(chatId)[0] == request.auth.uid ? pair(chatId)[1] : pair(chatId)[0];
+    }
+    function blockedBetween(me, other) {
+      return exists(/databases/$(database)/documents/blocks/$(other + '_' + me))
+          || exists(/databases/$(database)/documents/blocks/$(me + '_' + other));
+    }
+
+    // ========== الملف العام للمستخدم (اسم + مفتاح عام فقط) ==========
+    match /users/{uid} {
+      allow get: if signedIn();
+      allow list: if signedIn() && request.query.limit <= 20;
+
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['username', 'usernameLower', 'displayName', 'publicKey', 'createdAt'])
+        && request.resource.data.username is string
+        && request.resource.data.username.matches('^[A-Za-z0-9_]{3,20}$')
+        && request.resource.data.usernameLower == request.resource.data.username.lower()
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() >= 2 && request.resource.data.displayName.size() <= 40
+        && isB64(request.resource.data.publicKey) && request.resource.data.publicKey.size() <= 200
+        && request.resource.data.createdAt == request.time
+        && getAfter(/databases/$(database)/documents/usernames/$(request.resource.data.usernameLower)).data.uid == uid;
+
+      // الاسم الظاهر بس يتغيّر. المفتاح العام ثابت (حتى ما أحد يبدّله).
+      allow update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName'])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() >= 2 && request.resource.data.displayName.size() <= 40;
+
+      allow delete: if false;
+    }
+
+    // حجز اسم المستخدم (يضمن ما يتكرر)
+    match /usernames/{name} {
+      allow create: if signedIn()
+        && name.matches('^[a-z0-9_]{3,20}$')
+        && request.resource.data.keys().hasOnly(['uid'])
+        && request.resource.data.uid == request.auth.uid;
+      allow read, update, delete: if false;
+    }
+
+    // المفتاح الخاص المشفّر بباسورد صاحبه: لا أحد غيره يقرأه
+    match /keys/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['encPrivateKey'])
+        && isB64(request.resource.data.encPrivateKey) && request.resource.data.encPrivateKey.size() <= 600;
+      allow list, update, delete: if false;
+    }
+
+    // ========== الحظر ==========
+    match /blocks/{id} {
+      allow read: if signedIn() && resource.data.blocker == request.auth.uid;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['blocker', 'blocked'])
+        && request.resource.data.blocker == request.auth.uid
+        && request.resource.data.blocked is string
+        && id == request.auth.uid + '_' + request.resource.data.blocked;
+      allow delete: if signedIn() && resource.data.blocker == request.auth.uid;
+      allow update: if false;
+    }
+
+    // ========== المحادثات (كل المحتوى مشفّر) ==========
+    match /chats/{chatId} {
+      allow get: if signedIn() && inChat(chatId);
+      allow list: if signedIn() && request.auth.uid in resource.data.members;
+
+      allow create: if signedIn() && inChat(chatId)
+        && request.resource.data.keys().hasOnly(['members', 'lastAt', 'lastBody', 'lastSender', 'lastHasFile', 'readAt'])
+        && request.resource.data.members is list && request.resource.data.members.size() == 2
+        && request.resource.data.members[0] < request.resource.data.members[1]
+        && chatId == request.resource.data.members[0] + '_' + request.resource.data.members[1]
+        && request.resource.data.lastSender == request.auth.uid
+        && request.resource.data.lastAt == request.time
+        && isB64(request.resource.data.lastBody) && request.resource.data.lastBody.size() <= 16000
+        && request.resource.data.lastHasFile is bool
+        && request.resource.data.readAt is map
+        && request.resource.data.readAt.keys().hasOnly([request.auth.uid])
+        && !blockedBetween(request.auth.uid, otherInChat(chatId));
+
+      // تحديث: إما "قراءة" (يغيّر readAt الخاص بي بس)، أو رسالة جديدة (آخر رسالة + readAt الخاص بي)
+      allow update: if signedIn() && inChat(chatId)
+        && request.resource.data.members == resource.data.members
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['lastAt', 'lastBody', 'lastSender', 'lastHasFile', 'readAt'])
+        && request.resource.data.readAt.diff(resource.data.readAt).affectedKeys().hasOnly([request.auth.uid])
+        && (request.resource.data.lastAt == resource.data.lastAt
+            || (request.resource.data.lastAt == request.time
+                && request.resource.data.lastSender == request.auth.uid
+                && isB64(request.resource.data.lastBody) && request.resource.data.lastBody.size() <= 16000
+                && !blockedBetween(request.auth.uid, otherInChat(chatId))));
+
+      allow delete: if false;
+
+      match /messages/{msgId} {
+        allow read: if signedIn() && inChat(chatId);
+        allow create: if signedIn() && inChat(chatId)
+          && request.resource.data.keys().hasOnly(['from', 'body', 'chunks', 't'])
+          && request.resource.data.keys().hasAll(['from', 'body', 't'])
+          && request.resource.data.from == request.auth.uid
+          && isB64(request.resource.data.body)
+          && request.resource.data.body.size() >= 24 && request.resource.data.body.size() <= 16000
+          && request.resource.data.t == request.time
+          && (!('chunks' in request.resource.data)
+              || (request.resource.data.chunks is int
+                  && request.resource.data.chunks >= 1 && request.resource.data.chunks <= 12))
+          && !blockedBetween(request.auth.uid, otherInChat(chatId));
+        allow update, delete: if false;
+
+        // أجزاء الملف المشفّر (كل جزء أقل من 1 ميجا حد Firestore)
+        match /chunks/{i} {
+          allow read: if signedIn() && inChat(chatId);
+          allow create: if signedIn() && inChat(chatId)
+            && request.resource.data.keys().hasOnly(['d'])
+            && request.resource.data.d is string
+            && request.resource.data.d.size() <= 900000;
+          allow update, delete: if false;
+        }
+      }
+    }
+
+    // أي شي ثاني ممنوع
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+
+=====================================================================================
+-->

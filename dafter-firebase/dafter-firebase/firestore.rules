@@ -1,0 +1,142 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- دوال مساعدة ----------
+    function signedIn() { return request.auth != null; }
+    function isB64(s) { return s is string && s.matches('^[A-Za-z0-9+/]+={0,2}$'); }
+
+    // معرّف المحادثة = معرّف الشخصين مرتبين: "uidA_uidB". منه نعرف الطرفين بدون قراءة أي مستند.
+    function pair(chatId) { return chatId.split('_'); }
+    function inChat(chatId) {
+      return pair(chatId).size() == 2
+        && (request.auth.uid == pair(chatId)[0] || request.auth.uid == pair(chatId)[1]);
+    }
+    function otherInChat(chatId) {
+      return pair(chatId)[0] == request.auth.uid ? pair(chatId)[1] : pair(chatId)[0];
+    }
+    function blockedBetween(me, other) {
+      return exists(/databases/$(database)/documents/blocks/$(other + '_' + me))
+          || exists(/databases/$(database)/documents/blocks/$(me + '_' + other));
+    }
+
+    // ---------- الملف العام للمستخدم (اسم + مفتاح عام فقط) ----------
+    match /users/{uid} {
+      allow get: if signedIn();
+      allow list: if signedIn() && request.query.limit <= 20;
+
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['username', 'usernameLower', 'displayName', 'publicKey', 'createdAt'])
+        && request.resource.data.username is string
+        && request.resource.data.username.matches('^[A-Za-z0-9_]{3,20}$')
+        && request.resource.data.usernameLower == request.resource.data.username.lower()
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() >= 2 && request.resource.data.displayName.size() <= 40
+        && isB64(request.resource.data.publicKey) && request.resource.data.publicKey.size() <= 200
+        && request.resource.data.createdAt == request.time
+        && getAfter(/databases/$(database)/documents/usernames/$(request.resource.data.usernameLower)).data.uid == uid;
+
+      // الاسم الظاهر بس يتغيّر. المفتاح العام ثابت (حتى ما أحد يبدّله).
+      allow update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName'])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() >= 2 && request.resource.data.displayName.size() <= 40;
+
+      allow delete: if false;
+    }
+
+    // حجز اسم المستخدم (يضمن ما يتكرر)
+    match /usernames/{name} {
+      allow create: if signedIn()
+        && name.matches('^[a-z0-9_]{3,20}$')
+        && request.resource.data.keys().hasOnly(['uid'])
+        && request.resource.data.uid == request.auth.uid;
+      allow read, update, delete: if false;
+    }
+
+    // المفتاح الخاص المشفّر بباسورد صاحبه: لا أحد غيره يقرأه
+    match /keys/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['encPrivateKey'])
+        && isB64(request.resource.data.encPrivateKey) && request.resource.data.encPrivateKey.size() <= 600;
+      allow list, update, delete: if false;
+    }
+
+    // ---------- الحظر ----------
+    match /blocks/{id} {
+      allow read: if signedIn() && resource.data.blocker == request.auth.uid;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['blocker', 'blocked'])
+        && request.resource.data.blocker == request.auth.uid
+        && request.resource.data.blocked is string
+        && id == request.auth.uid + '_' + request.resource.data.blocked;
+      allow delete: if signedIn() && resource.data.blocker == request.auth.uid;
+      allow update: if false;
+    }
+
+    // ---------- المحادثات (كل المحتوى مشفّر) ----------
+    match /chats/{chatId} {
+      allow get: if signedIn() && inChat(chatId);
+      allow list: if signedIn() && request.auth.uid in resource.data.members;
+
+      allow create: if signedIn() && inChat(chatId)
+        && request.resource.data.keys().hasOnly(['members', 'lastAt', 'lastBody', 'lastSender', 'lastHasFile', 'readAt'])
+        && request.resource.data.members is list && request.resource.data.members.size() == 2
+        && request.resource.data.members[0] < request.resource.data.members[1]
+        && chatId == request.resource.data.members[0] + '_' + request.resource.data.members[1]
+        && request.resource.data.lastSender == request.auth.uid
+        && request.resource.data.lastAt == request.time
+        && isB64(request.resource.data.lastBody) && request.resource.data.lastBody.size() <= 16000
+        && request.resource.data.lastHasFile is bool
+        && request.resource.data.readAt is map
+        && request.resource.data.readAt.keys().hasOnly([request.auth.uid])
+        && !blockedBetween(request.auth.uid, otherInChat(chatId));
+
+      // تحديث: إما "قراءة" (يغيّر readAt الخاص بي بس)، أو رسالة جديدة (آخر رسالة + readAt الخاص بي)
+      allow update: if signedIn() && inChat(chatId)
+        && request.resource.data.members == resource.data.members
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['lastAt', 'lastBody', 'lastSender', 'lastHasFile', 'readAt'])
+        && request.resource.data.readAt.diff(resource.data.readAt).affectedKeys().hasOnly([request.auth.uid])
+        && (request.resource.data.lastAt == resource.data.lastAt
+            || (request.resource.data.lastAt == request.time
+                && request.resource.data.lastSender == request.auth.uid
+                && isB64(request.resource.data.lastBody) && request.resource.data.lastBody.size() <= 16000
+                && !blockedBetween(request.auth.uid, otherInChat(chatId))));
+
+      allow delete: if false;
+
+      match /messages/{msgId} {
+        allow read: if signedIn() && inChat(chatId);
+        allow create: if signedIn() && inChat(chatId)
+          && request.resource.data.keys().hasOnly(['from', 'body', 'chunks', 't'])
+          && request.resource.data.keys().hasAll(['from', 'body', 't'])
+          && request.resource.data.from == request.auth.uid
+          && isB64(request.resource.data.body)
+          && request.resource.data.body.size() >= 24 && request.resource.data.body.size() <= 16000
+          && request.resource.data.t == request.time
+          && (!('chunks' in request.resource.data)
+              || (request.resource.data.chunks is int
+                  && request.resource.data.chunks >= 1 && request.resource.data.chunks <= 12))
+          && !blockedBetween(request.auth.uid, otherInChat(chatId));
+        allow update, delete: if false;
+
+        // أجزاء الملف المشفّر (كل جزء أقل من 1 ميجا حد Firestore)
+        match /chunks/{i} {
+          allow read: if signedIn() && inChat(chatId);
+          allow create: if signedIn() && inChat(chatId)
+            && request.resource.data.keys().hasOnly(['d'])
+            && request.resource.data.d is string
+            && request.resource.data.d.size() <= 900000;
+          allow update, delete: if false;
+        }
+      }
+    }
+
+    // أي شي ثاني ممنوع
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
