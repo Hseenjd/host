@@ -1,7 +1,7 @@
 {
-  "name": "Friends — تواصل مع أصدقائك",
-  "short_name": "Friends",
-  "description": "تطبيق Friends الاجتماعي للمراسلة والتواصل",
+  "name": "Code — تواصل بذكاء",
+  "short_name": "Code",
+  "description": "تطبيق Code للتواصل للمراسلة والتواصل",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
