@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090713"><meta name="description" content="Friends — تواصل مع أصدقائك"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><link rel="stylesheet" href="styles.css"><title>Friends | تواصل بلا حدود</title>
+</head>
+<body>
+<div class="ambient a1"></div><div class="ambient a2"></div>
+<div class="app">
+<aside class="sidebar">
+  <a class="brand" href="#home"><span class="brand-mark">♟</span><span>Friends</span></a>
+  <div class="nav-label">القائمة الرئيسية</div>
+  <nav class="nav">
+    <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span>الرئيسية</button>
+    <button class="nav-item" data-page="chats"><span class="nav-icon">●</span>المحادثات <b class="pill">3</b></button>
+    <button class="nav-item" data-page="friends"><span class="nav-icon">♧</span>الأصدقاء</button>
+    <button class="nav-item" data-page="discover"><span class="nav-icon">◈</span>الاستكشاف</button>
+    <button class="nav-item" data-page="posts"><span class="nav-icon">▣</span>المنشورات</button>
+    <button class="nav-item" data-page="groups"><span class="nav-icon">♧</span>المجموعات</button>
+    <button class="nav-item" data-page="calls"><span class="nav-icon">⌕</span>المكالمات</button>
+    <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span>الإعدادات</button>
+  </nav>
+  <div class="premium"><div class="crown">♛</div><strong>كن مميزاً</strong><p>احصل على مزايا رائعة مع حساب Premium</p><button id="premiumBtn">ترقية الآن ✨</button></div>
+  <div class="side-user"><div class="avatar av-me">ح</div><div><b>حساب تجريبي</b><small>@friends_user</small></div><i class="online"></i></div>
+  <div class="socials"><span>◉</span><span>▶</span><span>➤</span><span>𝕏</span></div>
+</aside>
+<main class="main-area">
+  <header class="topbar"><div class="search"><span>⌕</span><input id="globalSearch" placeholder="البحث عن أصدقائك أو محادثاتك..."></div><div class="top-tools"><button class="icon-btn" id="notifyBtn" title="الإشعارات">♧<i class="notification-dot">5</i></button><button class="icon-btn" id="themeBtn" title="تغيير المظهر">☾</button><div class="avatar av-me small">ح</div></div></header>
+  <section class="stories" aria-label="القصص"><button class="story add-story" id="addStory"><span class="story-ring plus">＋</span><small>إضافة قصة</small></button><button class="story"><span class="story-ring"><i class="face f1">أ</i></span><small>أحمد</small></button><button class="story"><span class="story-ring"><i class="face f2">س</i></span><small>سارة</small></button><button class="story"><span class="story-ring"><i class="face f3">ع</i></span><small>علي</small></button><button class="story"><span class="story-ring"><i class="face f4">ر</i></span><small>روان</small></button><button class="story"><span class="story-ring"><i class="face f5">م</i></span><small>محمد</small></button><button class="story"><span class="story-ring"><i class="face f6">د</i></span><small>دانا</small></button><button class="story"><span class="story-ring"><i class="face f7">ي</i></span><small>يوسف</small></button></section>
+  <section class="workspace" id="homePage">
+    <section class="chat-list panel"><div class="panel-heading"><h2>محادثاتك</h2><button class="plain-icon" id="newChatBtn" title="محادثة جديدة">✎</button></div>
+      <div class="chat-rows" id="chatRows">
+      <button class="chat-row selected" data-name="سارة 💜" data-initial="س"><span class="avatar av-sara">س<i class="online"></i></span><span class="chat-info"><b>سارة 💜</b><small>ممتاز! 😍</small></span><span class="chat-side"><small>10:24 م</small><i class="unread">2</i></span></button>
+      <button class="chat-row" data-name="أصدقاء الجامعة" data-initial="ج"><span class="avatar av-group">♟</span><span class="chat-info"><b>أصدقاء الجامعة</b><small>علي: نلتقي غداً؟</small></span><span class="chat-side"><small>9:50 م</small><i class="unread">1</i></span></button>
+      <button class="chat-row" data-name="محمد" data-initial="م"><span class="avatar av-moh">م<i class="online"></i></span><span class="chat-info"><b>محمد</b><small>أرسل لك صورة</small></span><span class="chat-side"><small>9:32 م</small></span></button>
+      <button class="chat-row" data-name="روان ✨" data-initial="ر"><span class="avatar av-rawan">ر</span><span class="chat-info"><b>روان ✨</b><small>حلو جداً ❤️</small></span><span class="chat-side"><small>8:15 م</small></span></button>
+      <button class="chat-row" data-name="أحمد" data-initial="أ"><span class="avatar av-ahmad">أ<i class="online"></i></span><span class="chat-info"><b>أحمد</b><small>تمام، أشوفك لاحقاً</small></span><span class="chat-side"><small>7:40 م</small></span></button>
+      <button class="chat-row" data-name="المجموعة العامة" data-initial="ع"><span class="avatar av-group">♟</span><span class="chat-info"><b>المجموعة العامة</b><small>👋 مرحباً بالجميع</small></span><span class="chat-side"><small>6:12 م</small><i class="unread">15</i></span></button>
+      </div>
+    </section>
+    <section class="conversation panel"><header class="conversation-head"><span class="avatar av-sara" id="activeAvatar">س<i class="online"></i></span><div class="contact"><b id="activeName">سارة 💜</b><small><i class="online"></i> متصلة الآن</small></div><div class="conversation-actions"><button class="plain-icon" id="videoBtn" title="مكالمة فيديو">▣</button><button class="plain-icon" id="callBtn" title="مكالمة صوتية">☎</button><button class="plain-icon" id="moreBtn" title="المزيد">⋮</button></div></header>
+      <div class="messages" id="messages"><div class="day-label">اليوم</div><div class="bubble incoming"><span>😊 كيف حالك؟</span><small>10:20 م</small></div><div class="bubble outgoing"><span>بخير والحمد لله ❤️ وأنتِ؟</span><small>10:21 م ✓✓</small></div><div class="bubble incoming"><span>😍 ممتاز!</span><small>10:22 م</small></div><div class="photo-message"><div class="sunset"><span>غروب جميل 🌅</span></div><small>10:23 م ✓</small></div><div class="bubble outgoing"><span>❤️ واو.. صورة جميلة</span><small>10:24 م ✓✓</small></div></div>
+      <form class="composer" id="messageForm"><button type="button" class="tool-btn" id="attachBtn" title="إرفاق">＋</button><button type="button" class="tool-btn image-tool" id="imageBtn" title="صورة">▧</button><button type="button" class="tool-btn gif-tool" id="gifBtn">GIF</button><button type="button" class="tool-btn" id="emojiBtn" title="رموز تعبيرية">☻</button><input id="messageInput" autocomplete="off" placeholder="اكتب رسالتك هنا..."><button class="send-btn" type="submit" aria-label="إرسال">➤</button><input id="fileInput" type="file" accept="image/*,video/*,.pdf,.doc,.docx" hidden></form>
+    </section>
+  </section>
+  <section class="subpage panel hidden" id="subPage"><h2 id="subTitle">الأصدقاء</h2><p id="subDescription">اكتشف أصدقاء جدد وتواصل معهم.</p><div class="feature-grid"><div class="feature-card"><span>♧</span><b>طلبات الصداقة</b><small>ستظهر طلباتك هنا</small></div><div class="feature-card"><span>✦</span><b>اكتشف أشخاصاً</b><small>ابحث عن أصدقاء جدد</small></div><div class="feature-card"><span>◈</span><b>مجتمع Friends</b><small>شارك اهتماماتك</small></div></div></section>
+  <footer class="disclaimer">نسخة معاينة تجريبية — الرسائل والحسابات غير متصلة بمستخدمين حقيقيين بعد.</footer>
+</main>
+<aside class="profile-panel panel"><div class="cover"><div class="moon">☾</div></div><div class="profile-avatar av-sara">س<i class="online"></i></div><h2>سارة 💜</h2><p class="handle">@sara_94</p><p class="bio">❤️✨ أحب الحياة والأصدقاء</p><div class="stats"><div><b>128</b><small>منشور</small></div><div><b>2.5K</b><small>متابع</small></div><div><b>1.8K</b><small>متابعة</small></div></div><button class="follow-btn" id="followBtn">متابعة　♙＋</button><div class="profile-menu"><button data-action="الملف الشخصي">♟ <span>الملف الشخصي</span></button><button data-action="الخصوصية والأمان">▣ <span>الخصوصية والأمان</span></button><button data-action="الإشعارات">♧ <span>الإشعارات</span></button><button data-action="الإعدادات">⚙ <span>الإعدادات</span></button><button class="logout" id="logoutBtn">⇥ <span>تسجيل الخروج</span></button></div></aside>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
