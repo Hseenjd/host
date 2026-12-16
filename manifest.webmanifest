@@ -1,0 +1,12 @@
+{
+  "name": "CODE Messenger",
+  "short_name": "CODE",
+  "description": "تواصل مع أصدقائك",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07142f",
+  "theme_color": "#07142f",
+  "icons": [
+    {"src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
+}
