@@ -99,9 +99,9 @@ let P=[],DELIVERY=5000,WHATSAPP="9647771928004",cart={},view="home",cat=0,db=nul
 for(const[k,f]of[["fav",v=>fav=v],["rec",v=>rec=v],["hist",v=>hist=v]])try{const a=JSON.parse(localStorage.getItem(k)||"[]");if(Array.isArray(a))f(a);}catch(e){}
 try{cart=JSON.parse(localStorage.getItem("cart")||"{}")}catch(e){}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const CI={"حاسبات":"🖥️","كيبوردات":"⌨️","كيبوردات ألعاب":"🎮","موسات":"🖱️"},TINT={kbred:"#fb923c",kbblue:"#2dd4bf",kbgreen:"#34d399",kbrgb:"#fbbf24"};
-const EM=e=>/^kb/.test(e)?"⌨️":/^mouse/.test(e)?"🖱️":e==="laptop"?"💻":"🖥️",cats=()=>[...new Set(P.map(p=>p.c))],ci=c=>CI[c]||"📦";
-const art=p=>p.img?`<img src="${esc(p.img)}" alt="" loading="lazy" decoding="async">`:`<span>${EM(p.e)}</span>`;
+const CI={"ببجي موبايل":"🪖","فري فاير":"🔥","كول أوف ديوتي":"🎯","روبلوكس":"🧱","بطاقات هدايا":"🎁"},TINT={pubg:"#f59e0b",ff:"#fb923c",cod:"#34d399",rb:"#2dd4bf",gift:"#fbbf24"};
+const EM=(e,c)=>({pubg:"🪖",ff:"🔥",cod:"🎯",rb:"🧱",gift:"🎁"}[e])||ci(c),cats=()=>[...new Set(P.map(p=>p.c))],ci=c=>CI[c]||"📦";
+const art=p=>p.img?`<img src="${esc(p.img)}" alt="" loading="lazy" decoding="async">`:`<span>${EM(p.e,p.c)}</span>`;
 const oos=p=>p.out||p.st===0,disc=p=>p.o>p.p?Math.round((1-p.p/p.o)*100):0;
 const norm=s=>String(s).toLowerCase().replace(/[\u064B-\u0652]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه");
 const srt=l=>[...l].sort((a,b)=>sort==="lo"?a.p-b.p:sort==="hi"?b.p-a.p:b.id-a.id);
@@ -127,7 +127,7 @@ function render(){
  const A=$("#ann");A.hidden=!ANN||annOff;A.innerHTML=`📢 ${esc(ANN)} <button data-annx aria-label="إغلاق">✕</button>`;$("#bdot").hidden=!ANN;$("#cartp").style.display=view==="cart"?"none":"flex";
  let h="";
  if(view==="home"){const cs=cats(),latest=[...P].sort((a,b)=>b.id-a.id).slice(0,8);
-  h=`<section class="bn"><div><small>${BRAND}</small><h1>تسوّق أحدث الحاسبات والإكسسوارات</h1><p>توصيل لكل المحافظات بسعر ثابت ${nf(DELIVERY)} د.ع</p><button class="bb" data-v="cats">تسوّق الآن</button></div><svg class="bl" viewBox="0 0 9 9"><use href="#lg"/></svg></section>
+  h=`<section class="bn"><div><small>${BRAND}</small><h1>شحن ألعاب الموبايل بسرعة وأمان</h1><p>ببجي، فري فاير، كول أوف ديوتي وأكثر — شحن مباشر على ID حسابك</p><button class="bb" data-v="cats">تسوّق الآن</button></div><svg class="bl" viewBox="0 0 9 9"><use href="#lg"/></svg></section>
   <div class="chips"><button data-list="fav">❤️ المفضلة${fav.length?` (${fav.length})`:""}</button><button data-list="off">🔥 العروض</button><button data-list="rec">🕒 شاهدته مؤخراً</button></div>
   <div class="hs cr">${cs.map((c,i)=>`<button class="ct" data-cat="${i}"><i>${ci(c)}</i>${esc(c)}</button>`).join("")}</div>
   ${sec("أحدث المنتجات",`<div class="hs">${latest.map(card).join("")}</div>`)}${cs.map(c=>sec(esc(c),`<div class="hs">${P.filter(p=>p.c===c).slice(0,8).map(card).join("")}</div>`)).join("")}`;}
@@ -138,9 +138,9 @@ function render(){
  else if(view==="search"){const q=norm(sq),l=P.filter(p=>norm(p.n+" "+p.c).includes(q));h=sortBar()+(l.length?`<div class="pg">${srt(l).map(card).join("")}</div>`:`<div class="emp"><b>🔍</b>ما لقينا نتيجة لـ «${esc(sq)}»</div>`);}
  else if(view==="orders"){h=`<h2 class="st" style="margin-top:8px">طلباتي</h2>`+(hist.length?hist.map((o,i)=>`<div class="row"><div class="in"><b>#${esc(o.id)} · ${nf(o.total)} د.ع</b><small>${new Date(o.t).toLocaleDateString("ar-IQ")} · ${o.items.length} منتج</small></div><button class="ad" data-re="${i}" style="width:auto;padding:0 14px;font-size:.9rem;border-radius:999px">🔁 إعادة</button></div>`).join(""):`<div class="emp"><b>🧾</b>ما كو طلبات سابقة للحين</div>`);}
  else if(view==="services"){h=`<h2 class="st" style="margin-top:8px">شنو نقدّم لك؟</h2>
-  <div class="svc"><div class="im">🚚</div><b>توصيل لجميع المحافظات</b><small>بسعر ثابت ${nf(DELIVERY)} د.ع${FREEDEL?` ومجاناً فوق ${nf(FREEDEL)} د.ع`:""}</small></div>
+  <div class="svc"><div class="im">⚡</div><b>شحن سريع على ID حسابك</b><small>بدون ما تعطينا كلمة سر حسابك أبداً</small></div>
   <a class="cl" href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener"><i>💬</i><div><b>اطلب أو استفسر عبر واتساب</b><small dir="ltr">+${WHATSAPP}</small></div></a>
-  <div class="row"><div class="in"><b>١ اختر منتجاتك وأضفها للسلة</b><b>٢ عبّي اسمك وعنوانك في السلة</b><b>٣ أرسل الطلب عبر واتساب وننسّق معك التوصيل</b></div></div>`;}
+  <div class="row"><div class="in"><b>١ اختر اللعبة والباقة وأضفها للسلة</b><b>٢ اكتب اسمك وID اللاعب في السلة</b><b>٣ أرسل الطلب عبر واتساب وندفع ونشحن لك</b></div></div>`;}
  else if(view==="settings"){const tm=(()=>{try{return localStorage.getItem("theme")||"auto"}catch(e){return"auto"}})();
   h=`<section class="acc"><div class="av"><svg viewBox="0 0 9 9"><use href="#lg"/></svg></div><h2>أهلاً بك في ${BRAND}</h2><p>تابع طلباتك وتسوّق بسهولة من جهازك.</p><a class="gb" href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">تواصل عبر واتساب</a>${STANDALONE?"":`<button class="gb" data-inst>📲 ثبّت التطبيق</button>`}</section>
   <h2 style="font-size:1.4rem;font-weight:800;margin:0 0 14px">الإعدادات</h2>
@@ -150,17 +150,17 @@ function render(){
  else if(view==="cart")h=`<button class="bkl" data-v="home">→ متابعة التسوق</button>`+cartView();
  $("#v").innerHTML=`<div class="v">${h}</div>`;Object.keys(fv).forEach(i=>{const e=document.getElementById(i);if(e)e.value=fv[i];});
 }
-const PROV=["بغداد","البصرة","نينوى","أربيل","النجف","كربلاء","السليمانية","الأنبار","ديالى","كركوك","ذي قار","بابل","صلاح الدين","واسط","ميسان","القادسية","المثنى","دهوك","حلبجة"];
+const PROV=["PUBG Mobile","Free Fire","Call of Duty Mobile","Roblox","بطاقة هدايا","لعبة أخرى"];
 const cpPct=()=>cp&&CH[cp]?Math.min(90,Math.max(0,+CH[cp]||0)):0;
 const csha=async t=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode("pixel|"+String(t).trim().toUpperCase())))].map(b=>b.toString(16).padStart(2,"0")).join("");
 const tot=()=>{const it=Object.keys(cart).map(id=>({x:P.find(p=>p.id==id),q:cart[id]})).filter(i=>i.x),sub=it.reduce((a,i)=>a+i.x.p*i.q,0),disc=Math.round(sub*cpPct()/100),del=it.length&&!(FREEDEL&&sub-disc>=FREEDEL)?DELIVERY:0;return{it,sub,disc,del,total:sub-disc+del};};
 const freeMsg=()=>{if(!FREEDEL)return"";const r=FREEDEL-(tot().sub-tot().disc);return r>0?`<p class="fm">أضف بـ ${nf(r)} د.ع وياخذ طلبك توصيل مجاني 🚚</p>`:`<p class="fm ok">توصيل مجاني لطلبك 🎉</p>`;};
-const totHTML=()=>{const t=tot();return freeMsg()+`<div><span>المجموع</span><span>${nf(t.sub)} د.ع</span></div>${t.disc?`<div><span>خصم ${cpPct()}%</span><span>-${nf(t.disc)} د.ع</span></div>`:""}<div><span>التوصيل</span><span>${nf(t.del)} د.ع</span></div><div class="t"><span>الإجمالي</span><span>${nf(t.total)} د.ع</span></div>`;};
+const totHTML=()=>{const t=tot();return freeMsg()+`<div><span>المجموع</span><span>${nf(t.sub)} د.ع</span></div>${t.disc?`<div><span>خصم ${cpPct()}%</span><span>-${nf(t.disc)} د.ع</span></div>`:""}${t.del?`<div><span>رسوم الخدمة</span><span>${nf(t.del)} د.ع</span></div>`:""}<div class="t"><span>الإجمالي</span><span>${nf(t.total)} د.ع</span></div>`;};
 async function applyCp(){const c=$("#cpn").value.trim().toUpperCase(),h=c?await csha(c):"",k=h&&CH[h]?h:"";cp=k;$("#tt").innerHTML=totHTML();const m=$("#cpm");m.textContent=!c?"":k?"✓ تم تطبيق الكود":"الكود غير صحيح";m.style.color=k?"#16a34a":"";}
 function cartView(){const t=tot();if(!t.it.length)return`<div class="emp"><b>🛒</b>السلة فارغة<br><br><button class="send" data-v="cats" style="display:inline-block;padding:12px 28px">تصفّح المنتجات</button></div>`;
  return t.it.map(({x,q})=>`<div class="row"><div class="th">${x.img?`<img src="${esc(x.img)}" alt="">`:EM(x.e)}</div><div class="in"><b>${esc(x.n)}</b><small>${nf(x.p*q)} د.ع</small></div><div class="q"><button data-q="${x.id}" data-d="-1">−</button><b>${q}</b><button data-q="${x.id}" data-d="1">+</button></div></div>`).join("")+
  `<button class="clr" data-clr>🗑️ تفريغ السلة</button><div class="tot" id="tt">${totHTML()}</div><div style="display:flex;gap:8px"><input id="cpn" placeholder="كود الخصم (إن وجد)" value="" style="margin:0"><button class="ad" data-cp style="width:auto;padding:0 18px;font-size:1rem;height:46px">تطبيق</button></div><div class="err" id="cpm" style="margin-top:6px"></div>
- <input id="name" placeholder="الاسم" autocomplete="name"><input id="phone" placeholder="رقم الهاتف" inputmode="tel" autocomplete="tel"><select id="prov">${PROV.map(p=>`<option>${p}</option>`).join("")}</select><input id="addr" placeholder="المنطقة / العنوان"><textarea id="note" rows="2" placeholder="ملاحظات (اختياري)"></textarea><input class="hp" id="hp" tabindex="-1" autocomplete="off"><div class="err" id="err"></div><a class="send" id="send" target="_blank" rel="noopener">إرسال الطلب عبر واتساب 💬</a>`;}
+ <input id="name" placeholder="الاسم" autocomplete="name"><input id="phone" placeholder="رقم الهاتف" inputmode="tel" autocomplete="tel"><select id="prov">${PROV.map(p=>`<option>${p}</option>`).join("")}</select><input id="addr" placeholder="ID اللاعب (Player ID)" inputmode="text" autocomplete="off"><textarea id="note" rows="2" placeholder="ملاحظات (اختياري)"></textarea><input class="hp" id="hp" tabindex="-1" autocomplete="off"><div class="err" id="err"></div><a class="send" id="send" target="_blank" rel="noopener">إرسال الطلب عبر واتساب 💬</a>`;}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-add],[data-q],[data-v],[data-cat],[data-inst],[data-pd],[data-cp],[data-fav],[data-list],[data-re],[data-clr],[data-annx],[data-th],[data-sr],[data-bell],[data-shs],#bk,#send");if(!t)return;
  if(t.dataset.add)addC(t.dataset.add);
  else if(t.dataset.q){const id=t.dataset.q,n=(cart[id]||0)+ +t.dataset.d;{const x=P.find(p=>p.id==id);if(+t.dataset.d>0&&x&&typeof x.st==="number"&&n>x.st){toast("وصلت لأقصى كمية متوفرة");return;}}n>0?cart[id]=n:delete cart[id];save();render();}
@@ -178,13 +178,13 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-add],[data
 function render0(){$("#cn").textContent=count();}
 function send(e,a){if($("#hp").value){e.preventDefault();return;}const t=tot(),ph=$("#phone").value.replace(/\s/g,"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));let err="";
  const last=+(localStorage.getItem("last")||0);
- if(Date.now()-last<30000)err="انتظر قليلاً قبل إرسال طلب ثاني.";else if(MINORD&&t.sub-t.disc<MINORD)err="أقل مبلغ للطلب "+nf(MINORD)+" د.ع.";else if(!$("#name").value.trim())err="اكتب اسمك.";else if(!$("#addr").value.trim())err="اكتب المنطقة أو العنوان.";else if(!/^[0-9]{10,11}$/.test(ph))err="اكتب رقم هاتف صحيح (10 أو 11 رقم).";
+ if(Date.now()-last<30000)err="انتظر قليلاً قبل إرسال طلب ثاني.";else if(MINORD&&t.sub-t.disc<MINORD)err="أقل مبلغ للطلب "+nf(MINORD)+" د.ع.";else if(!$("#name").value.trim())err="اكتب اسمك.";else if(!$("#addr").value.trim())err="اكتب ID اللاعب.";else if(!/^[0-9]{10,11}$/.test(ph))err="اكتب رقم هاتف صحيح (10 أو 11 رقم).";
  $("#err").textContent=err;if(err){e.preventDefault();return;}
  try{localStorage.setItem("last",Date.now())}catch(x){}
  const id="R"+[...crypto.getRandomValues(new Uint8Array(6))].map(b=>"23456789ABCDEFGHJKLMNPQRSTUVWXYZ"[b%32]).join(""),o={id,t:Date.now(),name:$("#name").value.trim(),phone:ph,prov:$("#prov").value,addr:$("#addr").value.trim(),note:$("#note").value.trim(),items:t.it.map(i=>({id:i.x.id,n:i.x.n,q:i.q,p:i.x.p})),sub:t.sub,disc:t.disc,coupon:cp?"yes":"",del:t.del,total:t.total,status:"pending"};
  hist=[{id,t:o.t,total:o.total,items:o.items},...hist].slice(0,15);try{localStorage.setItem("hist",JSON.stringify(hist))}catch(x){}
  if(db)db.collection("orders").doc(id).set(o).catch(()=>{});
- const m=`طلب جديد من بكسل ستور #${id}\nالاسم: ${o.name}\nالهاتف: ${ph}\nالمحافظة: ${o.prov}\nالعنوان: ${o.addr}\n\n`+o.items.map(i=>`• ${i.n} × ${i.q} = ${nf(i.p*i.q)} د.ع`).join("\n")+`\n\nالمجموع: ${nf(t.sub)} د.ع${t.disc?`\nخصم: -${nf(t.disc)} د.ع`:""}\nالتوصيل: ${nf(t.del)} د.ع\nالإجمالي: ${nf(t.total)} د.ع`+(o.note?`\nملاحظات: ${o.note}`:"");
+ const m=`طلب جديد من بكسل ستور #${id}\nالاسم: ${o.name}\nالهاتف: ${ph}\nاللعبة: ${o.prov}\nID اللاعب: ${o.addr}\n\n`+o.items.map(i=>`• ${i.n} × ${i.q} = ${nf(i.p*i.q)} د.ع`).join("\n")+`\n\nالمجموع: ${nf(t.sub)} د.ع${t.disc?`\nخصم: -${nf(t.disc)} د.ع`:""}\nالتوصيل: ${nf(t.del)} د.ع\nالإجمالي: ${nf(t.total)} د.ع`+(o.note?`\nملاحظات: ${o.note}`:"");
  a.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(m)}`;
  setTimeout(()=>{cart={};cp="";save();go("home");toast("تم تجهيز طلبك، أكمل الإرسال من واتساب ✓");},700);}
 function apply(d){if(d){FREEDEL=+d.FREEDEL||0;MINORD=+d.MINORD||0;ANN=d.ANN||"";}if(d&&d.CH&&typeof d.CH==="object")CH=d.CH;if(d&&d.P){P=typeof d.P==="string"?JSON.parse(d.P):d.P;if(d.DELIVERY!=null)DELIVERY=+d.DELIVERY;if(d.WHATSAPP)WHATSAPP=String(d.WHATSAPP);}}

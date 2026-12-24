@@ -164,6 +164,7 @@ const head=t=>`<div class="row" style="border:0"><b>${t}</b><button class="btn s
 function apply(d){if(!d)return;CFG.FREEDEL=+d.FREEDEL||0;CFG.MINORD=+d.MINORD||0;CFG.ANN=d.ANN||"";P=d.P||[];if(d.DELIVERY!=null)DELIVERY=d.DELIVERY;if(d.WHATSAPP)WHATSAPP=d.WHATSAPP;COUPONS=d.COUPONS||{};}
 async function loadData(){
   if(db){try{const sn=await db.doc("store/main").get();if(sn.exists){const d=sn.data();apply({P:JSON.parse(d.P),DELIVERY:d.DELIVERY,WHATSAPP:d.WHATSAPP,COUPONS:{},FREEDEL:d.FREEDEL,MINORD:d.MINORD,ANN:d.ANN});try{const cs=await db.doc("private/coupons").get();if(cs.exists)COUPONS=cs.data().c||{};}catch(e){}return;}}catch(e){}}
+  try{const r=await fetch("store-data.json",{cache:"no-store"});if(r.ok){const d=await r.json();apply({P:d.P,DELIVERY:d.DELIVERY,WHATSAPP:d.WHATSAPP,COUPONS:{},FREEDEL:d.FREEDEL,MINORD:d.MINORD,ANN:d.ANN});}}catch(e){}
   
 }
 async function save(){
@@ -272,7 +273,7 @@ function productForm(id,nm){
   editId=id||null;pimg=null;pdel=false;const x=id?P.find(p=>p.id==id):{};
   modal(head(id?"✏️ تعديل المنتج":"➕ منتج جديد")+`<label for="fn">اسم المنتج</label><input id="fn" value="${esc(x.n||nm||"")}">
   <label for="fd">الوصف (اختياري)</label><input id="fd" value="${esc(x.d||"")}">
-  <div class="two"><div><label for="fc">القسم</label><input id="fc" list="cl" value="${esc(x.c||(nm&&/كبل/.test(norm(nm))?"كبلات":""))}" placeholder="حاسبات"><datalist id="cl">${[...new Set(P.map(p=>p.c))].map(c=>`<option>${esc(c)}</option>`).join("")}</datalist></div><div><label for="fp">السعر (د.ع)</label><input id="fp" type="number" min="0" value="${x.p||""}"></div></div>
+  <div class="two"><div><label for="fc">القسم</label><input id="fc" list="cl" value="${esc(x.c||(nm&&/كبل/.test(norm(nm))?"كبلات":""))}" placeholder="ببجي موبايل"><datalist id="cl">${[...new Set(P.map(p=>p.c))].map(c=>`<option>${esc(c)}</option>`).join("")}</datalist></div><div><label for="fp">السعر (د.ع)</label><input id="fp" type="number" min="0" value="${x.p||""}"></div></div>
   <div class="two"><div><label for="fo">السعر القديم (اختياري)</label><input id="fo" type="number" min="0" value="${x.o||""}"></div><div><label for="fs">المخزون (اختياري)</label><input id="fs" type="number" min="0" value="${x.st==null?"":x.st}"></div></div>
   <div class="two"><div><label for="fb">شارة (اختياري)</label><input id="fb" placeholder="جديد / خصم" value="${esc(x.b||"")}"></div><label style="display:flex;gap:6px;align-items:center;margin-top:34px"><input type="checkbox" id="fh" style="width:auto" ${x.hot?"checked":""}>🔥 منتج رائج</label></div>
   <label for="fi">صورة المنتج</label><input id="fi" type="file" accept="image/*">

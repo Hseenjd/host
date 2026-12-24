@@ -1,5 +1,5 @@
 // غيّر رقم النسخة كل ما تحدّث الملفات
-const V="pixel-v24",SHELL=["./","index.html","config.js","manifest.json","icon-192.png","icon-512.png"];
+const V="pixel-v25",SHELL=["./","index.html","config.js","manifest.json","icon-192.png","icon-512.png"];
 const PRIVATE=/\/(panel-|admin-)/; // ملفات الإدارة ما تنخزن أبداً بذاكرة المتصفح المشتركة
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>Promise.allSettled(SHELL.map(u=>c.add(u)))).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==V).map(n=>caches.delete(n)))).then(()=>self.clients.claim()));});
