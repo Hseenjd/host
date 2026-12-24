@@ -1,0 +1,7 @@
+{
+  "name": "rafiq-pro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Rafiq PRO - Offline-first Arabic study planner",
+  "scripts": { "start": "node server.js" }
+}
