@@ -1,0 +1,28 @@
+{
+ "name": "بلاي زون",
+ "short_name": "بلاي زون",
+ "description": "شحن ألعاب الموبايل: ببجي، فري فاير، كول أوف ديوتي وبطاقات الهدايا",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#f7f6f1",
+ "theme_color": "#f7f6f1",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "id": "./"
+}
