@@ -13,4 +13,4 @@ http.createServer((req, res) => {
     if (err) { res.writeHead(404, { 'Content-Type':'text/plain; charset=utf-8' }).end('غير موجود'); return; }
     res.writeHead(200, { 'Content-Type': mime[path.extname(file)] || 'application/octet-stream', 'Cache-Control':'no-cache' }); res.end(data);
   });
-}).listen(process.env.PORT || 4173, () => console.log(`Rafiq PRO: http://localhost:${process.env.PORT || 4173}`));
+}).listen(process.env.PORT || 4173, () => console.log(`Mosaedi: http://localhost:${process.env.PORT || 4173}`));
