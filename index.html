@@ -22,7 +22,8 @@ article,.empty,.steps div,details{background:var(--p);border:1px solid #6a4cff66
 .empty{grid-column:1/-1;text-align:center;padding:44px 20px;border-style:dashed}.empty p{color:var(--soft);margin:8px 0 18px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.steps div{padding:24px}.steps span{font-size:2.4rem;font-weight:800;color:var(--c);text-shadow:0 0 16px var(--c)}
 details{padding:14px 20px;margin-bottom:10px}summary{cursor:pointer;font-weight:600}footer{border-top:2px solid var(--c);box-shadow:0 0 30px #00f0ff55;margin-top:70px;padding:34px 0;text-align:center;color:var(--soft)}
-dialog{margin:0 auto 0 0;height:100%;max-height:100%;width:min(420px,100%);background:#0b0918;color:#fff;border:0;border-inline-start:2px solid var(--m);padding:22px}dialog::backdrop{background:#000c}.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #333}
+dialog{margin:0 auto 0 0;height:100%;max-height:100%;width:min(420px,100%);background:#0b0918;color:#fff;border:0;border-inline-start:2px solid var(--m);padding:22px}
+.checkout{display:grid;gap:10px;margin-top:18px}.checkout label{font-size:.9rem;color:var(--soft)}.checkout input,.checkout textarea{width:100%;padding:12px;background:#100e22;color:#fff;border:1px solid #00f0ff88;border-radius:8px;font:inherit}.checkout textarea{min-height:84px;resize:vertical}.checkout button{width:100%}.privacy-note{font-size:.78rem;color:var(--soft);margin-top:8px}dialog::backdrop{background:#000c}.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #333}
 @media(max-width:760px){header nav{display:none}header .wrap{gap:8px}header button{font-size:.75rem;padding:8px 10px}.hero .wrap{grid-template-columns:1fr;padding-block:34px;min-height:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -71,7 +72,17 @@ function draw(){const s=$('#cart');s.textContent='';el('button',s,'إغلاق').
  for(const [p,n] of cart){total+=p.price*n;count+=n;lines.push('- '+p.name+' × '+n);const r=el('div',s,'','row');el('span',r,p.name+' × '+n);el('button',r,'حذف').onclick=()=>{cart.delete(p);draw()}}
  $('#open').textContent='السلة ('+count+')';
  if(!count) return el('p',s,'السلة فارغة.');
- el('h3',s,'المجموع: '+money(total));link(s,'اطلب عبر واتساب','مرحباً، أريد طلب:\n'+lines.join('\n')+'\nالمجموع: '+money(total),'btn main')}
+ el('h3',s,'المجموع: '+money(total));
+ const form=el('form',s,'','checkout');
+ const field=(labelText,type,placeholder,required=true)=>{const label=el('label',form,labelText);const input=document.createElement(type==='textarea'?'textarea':'input');if(type!=='textarea')input.type=type;input.placeholder=placeholder;input.required=required;if(type==='tel'){input.inputMode='tel';input.autocomplete='tel'}label.append(input);return input};
+ const customer=field('الاسم الكامل','text','اكتب اسمك');customer.autocomplete='name';customer.maxLength=80;
+ const phone=field('رقم الهاتف','tel','مثال: 07xxxxxxxxx');phone.maxLength=20;phone.pattern='[+0-9٠-٩ ()-]{7,20}';
+ const address=field('العنوان بالتفصيل','text','المحافظة، المنطقة، أقرب نقطة دالة');address.autocomplete='street-address';address.maxLength=240;
+ const notes=field('تفاصيل إضافية (اختياري)','textarea','أي ملاحظة تخص الطلب',false);notes.maxLength=500;
+ const submit=el('button',form,'إرسال الطلب عبر واتساب','main');submit.type='submit';
+ el('p',s,'لن تُحفظ بياناتك داخل الموقع؛ ستُرسل إلى المتجر عبر واتساب عند الضغط على إرسال الطلب.','privacy-note');
+ form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const msg='مرحباً، أريد تأكيد هذا الطلب:\n'+lines.join('\n')+'\nالمجموع: '+money(total)+'\n\nبيانات الزبون:\nالاسم: '+customer.value.trim()+'\nالهاتف: '+phone.value.trim()+'\nالعنوان: '+address.value.trim()+'\nملاحظات: '+(notes.value.trim()||'لا توجد');window.open(wa(msg),'_blank','noopener');});
+}
 $('#open').onclick=()=>$('#cart').showModal();$('#q').oninput=list;list();draw();
 let prompt_;
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
