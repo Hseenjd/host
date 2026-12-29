@@ -1,35 +1,315 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>لوحة الأدمن</title>
-<style>body{background:#07060f;color:#fff;font-family:Tahoma,sans-serif;max-width:480px;margin:auto;padding:16px;line-height:1.7}input,select,button{font:inherit;width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border-radius:8px;border:1px solid #00f0ff88;background:#100e22;color:#fff}button{cursor:pointer}.go{background:#c114ff;border:0;font-weight:700}.row{display:flex;gap:8px;align-items:center}.row button{width:auto}.row span{flex:1}</style></head><body>
-<h1>لوحة الأدمن</h1><input id="name" placeholder="اسم اللعبة">
-<select id="category"><option>ألعاب PC</option><option>ألعاب Steam</option><option>ألعاب PlayStation</option><option>ألعاب Xbox</option></select>
-<input id="region" placeholder="المنطقة، مثل: عالمي"><input id="price" type="number" min="1" placeholder="السعر بالدينار">
-<label>صورة اللعبة (اختياري)<input id="image" type="file" accept="image/*"></label>
-<button id="add">أضف اللعبة</button><p id="msg" role="status"></p><div id="items"></div>
-<button class="go" id="save">نزّل ملف products.js</button><h3>أو انشر مباشرة</h3><input id="repo" placeholder="اسم-حسابك/اسم-المستودع"><input id="token" type="password" placeholder="رمز GitHub (Token)" autocomplete="off"><button class="go" id="publish">انشر على الموقع</button><button id="forget">انسَ الرمز من هذا الجهاز</button>
-<script src="products.js"></script><script>
-const $=id=>document.getElementById(id),items=window.PRODUCTS||[];let changed=false,editing=null;
-function draw(){$('items').textContent='';items.forEach((p,i)=>{const r=document.createElement('div');r.className='row';const t=document.createElement('span');t.textContent=p.name+'، '+p.price+' د.ع';const b=document.createElement('button');b.textContent='حذف';b.onclick=()=>{items.splice(i,1);changed=true;draw()};const ed=document.createElement('button');ed.textContent='تعديل';ed.onclick=()=>{$('name').value=p.name;$('category').value=p.category;$('region').value=p.region;$('price').value=p.price;editing=p;$('add').textContent='احفظ التعديل';scrollTo(0,0)};r.append(t,ed,b);$('items').append(r)})}
-async function shrink(file){const img=await createImageBitmap(file),k=Math.min(1,500/img.width),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.8)}
-$('add').onclick=async()=>{const name=$('name').value.trim(),price=+$('price').value,file=$('image').files[0];
- if(!name||!(price>0)) return $('msg').textContent='اكتب اسم اللعبة وسعرها';
- let image='';try{if(file)image=await shrink(file)}catch{return $('msg').textContent='ما قدرت أقرأ الصورة، جرّب JPG أو PNG'}
- const item={name,category:$('category').value,region:$('region').value.trim()||'عالمي',price,image:image||editing?.image||''};
- const i=items.indexOf(editing);if(i<0)items.push(item);else items[i]=item;editing=null;$('add').textContent='أضف اللعبة';changed=true;draw();
- $('name').value=$('price').value=$('image').value='';$('msg').textContent='انضافت. نزّل الملف من تخلص.'};
-$('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['window.PRODUCTS='+JSON.stringify(items)+';'],{type:'text/javascript'}));a.download='products.js';a.click();changed=false};
-const code=()=>'window.PRODUCTS='+JSON.stringify(items)+';';
-if(location.hostname.endsWith('.github.io'))$('repo').value=location.hostname.split('.')[0]+'/'+(location.pathname.split('/').length>2?location.pathname.split('/')[1]:location.hostname);
-$('publish').onclick=async()=>{const repo=$('repo').value.trim(),token=$('token').value.trim();
- if(!/^[\w.-]+\/[\w.-]+$/.test(repo)||!token) return alert('اكتب اسم المستودع والرمز');
- const url='https://api.github.com/repos/'+repo+'/contents/products.js',headers={Authorization:'Bearer '+token,Accept:'application/vnd.github+json'};
- try{const old=await fetch(url,{headers,cache:'no-store'});if(!old.ok&&old.status!==404)throw old.status;
-  const bytes=new TextEncoder().encode(code());let bin='';for(const x of bytes)bin+=String.fromCharCode(x);
-  const r=await fetch(url,{method:'PUT',headers,body:JSON.stringify({message:'update products',content:btoa(bin),sha:old.ok?(await old.json()).sha:undefined})});if(!r.ok)throw r.status;
-  changed=false;try{localStorage.nabdRepo=repo;localStorage.nabdToken=token}catch{}alert('تم النشر. انتظر دقيقة وحدّث الموقع.')}
- catch(e){alert('ما انتشر ('+e+'). تأكد من الرمز وصلاحيته واسم المستودع.')}};
-try{if(localStorage.nabdRepo)$('repo').value=localStorage.nabdRepo;$('token').value=localStorage.nabdToken||''}catch{}
-$('forget').onclick=()=>{try{localStorage.removeItem('nabdToken')}catch{}$('token').value=''};
-const addOnly=$('add').onclick;
-$('add').onclick=async()=>{const before=code();await addOnly();if(code()!==before&&$('token').value)await $('publish').onclick()};
-addEventListener('beforeunload',e=>{if(changed)e.preventDefault()});draw();
-</script></body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hseenjd | لوحة الأدمن</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ background:#07060f;color:white;
+ font-family:Tahoma,sans-serif;
+ max-width:520px;margin:auto;padding:18px;
+ line-height:1.8
+}
+h1{color:#00f0ff}
+input,select,button{
+ width:100%;padding:12px;margin:7px 0;
+ border-radius:9px;border:1px solid #00f0ff88;
+ background:#100e22;color:white;font:inherit
+}
+button{cursor:pointer;background:#17132c}
+button.primary{background:#c114ff;border:0;font-weight:bold}
+button.danger{background:#8c183b}
+.card{
+ background:#100e22;border:1px solid #00f0ff55;
+ border-radius:12px;padding:14px;margin:12px 0
+}
+.row{display:flex;gap:8px;align-items:center}
+.row button{width:auto}
+.row span{flex:1}
+img.preview{width:65px;height:65px;object-fit:cover;border-radius:8px}
+.muted{color:#aaa;font-size:13px}
+#msg{padding:10px;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+</style>
+</head>
+
+<body>
+<h1>Hseenjd 🎮</h1>
+<h2>لوحة الأدمن</h2>
+
+<section id="login" class="card">
+<h3>تسجيل دخول الأدمن</h3>
+<input id="email" type="email" placeholder="البريد الإلكتروني">
+<input id="password" type="password" placeholder="كلمة المرور">
+<button class="primary" id="loginBtn">تسجيل الدخول</button>
+</section>
+
+<section id="dashboard" hidden>
+<div class="card">
+<div class="row">
+<strong>إدارة الألعاب</strong>
+<button id="logout">تسجيل الخروج</button>
+</div>
+
+<input id="name" placeholder="اسم اللعبة">
+
+<select id="category">
+<option>ألعاب PC</option>
+<option>ألعاب Steam</option>
+<option>ألعاب PlayStation</option>
+<option>ألعاب Xbox</option>
+</select>
+
+<input id="region" placeholder="المنطقة، مثل: عالمي">
+<input id="price" type="number" min="1" placeholder="السعر بالدينار">
+
+<label>صورة اللعبة</label>
+<input id="image" type="file" accept="image/*">
+
+<button class="primary" id="save">أضف اللعبة</button>
+<button id="cancel" hidden>إلغاء التعديل</button>
+<p id="msg" role="status"></p>
+</div>
+
+<h3>المنتجات الموجودة</h3>
+<div id="items"></div>
+</section>
+
+<p class="muted">Hseenjd Store ©</p>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL =
+'https://kkfwtskiqgnouselffbd.supabase.co';
+
+const SUPABASE_KEY =
+'sb_publishable_Os5_xo2Aj-VnENZRpAq-eg_4MJhX1oF';
+
+const db = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
+
+const $ = id => document.getElementById(id);
+
+let editingId = null;
+let oldImage = '';
+
+function message(text){
+ $('msg').textContent = text;
+}
+
+function setLoggedIn(value){
+ $('login').hidden = value;
+ $('dashboard').hidden = !value;
+}
+
+function resetForm(){
+ editingId = null;
+ oldImage = '';
+ $('name').value = '';
+ $('region').value = '';
+ $('price').value = '';
+ $('image').value = '';
+ $('category').selectedIndex = 0;
+ $('save').textContent = 'أضف اللعبة';
+ $('cancel').hidden = true;
+}
+
+async function checkAdmin(){
+ const {data,error} = await db.rpc('is_admin');
+
+ if(error || data !== true){
+   await db.auth.signOut();
+   setLoggedIn(false);
+   message('هذا الحساب ليس لديه صلاحية الأدمن');
+   return false;
+ }
+
+ setLoggedIn(true);
+ await loadProducts();
+ return true;
+}
+
+async function login(){
+ const email = $('email').value.trim();
+ const password = $('password').value;
+
+ if(!email || !password){
+   message('اكتب البريد وكلمة المرور');
+   return;
+ }
+
+ message('جارٍ تسجيل الدخول...');
+
+ const {error} = await db.auth.signInWithPassword({
+   email,password
+ });
+
+ if(error){
+   message('تعذر الدخول: '+error.message);
+   return;
+ }
+
+ await checkAdmin();
+}
+
+async function loadProducts(){
+ $('items').textContent = 'جارٍ تحميل الألعاب...';
+
+ const {data,error} = await db
+ .from('products')
+ .select('*')
+ .order('created_at',{ascending:false});
+
+ if(error){
+   $('items').textContent = 'خطأ: '+error.message;
+   return;
+ }
+
+ $('items').textContent = '';
+
+ if(!data.length){
+   $('items').textContent = 'لا توجد ألعاب حالياً';
+   return;
+ }
+
+ data.forEach(p=>{
+   const card = document.createElement('div');
+   card.className = 'card';
+
+   const row = document.createElement('div');
+   row.className = 'row';
+
+   if(p.image_url){
+     const img = document.createElement('img');
+     img.src = p.image_url;
+     img.className = 'preview';
+     img.alt = p.name;
+     row.append(img);
+   }
+
+   const details = document.createElement('span');
+   details.textContent =
+     p.name+' - '+Number(p.price).toLocaleString('ar-IQ')+
+     ' د.ع - '+p.category;
+
+   row.append(details);
+   card.append(row);
+
+   const edit = document.createElement('button');
+   edit.textContent = 'تعديل';
+   edit.onclick = ()=>{
+     editingId = p.id;
+     oldImage = p.image_url || '';
+     $('name').value = p.name;
+     $('category').value = p.category;
+     $('region').value = p.region || 'عالمي';
+     $('price').value = p.price;
+     $('save').textContent = 'احفظ التعديل';
+     $('cancel').hidden = false;
+     window.scrollTo(0,0);
+   };
+
+   const del = document.createElement('button');
+   del.textContent = 'حذف';
+   del.className = 'danger';
+   del.onclick = ()=>deleteProduct(p);
+
+   card.append(edit,del);
+   $('items').append(card);
+ });
+}
+
+async function uploadImage(file){
+ if(!file) return oldImage;
+
+ if(!file.type.startsWith('image/'))
+   throw new Error('الملف يجب أن يكون صورة');
+
+ if(file.size > 5*1024*1024)
+   throw new Error('حجم الصورة يجب ألا يتجاوز 5MB');
+
+ const ext = file.name.split('.').pop().toLowerCase();
+ const path = crypto.randomUUID()+'.'+ext;
+
+ const {error} = await db.storage
+   .from('game-images')
+   .upload(path,file,{
+     upsert:false,
+     contentType:file.type
+   });
+
+ if(error) throw error;
+
+ const {data} = db.storage
+   .from('game-images')
+   .getPublicUrl(path);
+
+ return data.publicUrl;
+}
+
+async function saveProduct(){
+ const name = $('name').value.trim();
+ const price = Number($('price').value);
+ const file = $('image').files[0];
+
+ if(!name || !Number.isFinite(price) || price <= 0){
+   message('اكتب اسم اللعبة وسعراً صحيحاً');
+   return;
+ }
+
+ $('save').disabled = true;
+ message('جارٍ حفظ اللعبة...');
+
+ try{
+   const image_url = await uploadImage(file);
+
+   const product = {
+     name,
+     category:$('category').value,
+     region:$('region').value.trim() || 'عالمي',
+     price,
+     image_url
+   };
+
+   let result;
+
+   if(editingId){
+     result = await db
+       .from('products')
+       .update(product)
+       .eq('id',editingId);
+   }else{
+     result = await db
+       .from('products')
+       .insert(product);
+   }
+
+   if(result.error) throw result.error;
+
+   message('تم حفظ اللعبة بنجاح! 🎉');
+   resetForm();
+   await loadProducts();
+
+ }catch(error){
+   message('حدث خطأ: '+error.message);
+ }finally{
+   $('save').disabled = false;
+ }
+}
+
+async function deleteProduct(product){
+ if(!confirm('هل تريد حذف '+product.name+'؟')) return;
+
+ const {error} = await db
+   .from('products')
+   .delete()
+   .eq('id',product.id);
+
+ if(error){
+   message('تعذر ا
