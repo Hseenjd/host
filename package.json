@@ -1,0 +1,1 @@
+{"name":"nabd-store","type":"module","engines":{"node":">=22.13"},"scripts":{"start":"node server.js"},"dependencies":{"express":"^4.21.2"}}
