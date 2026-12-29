@@ -33,7 +33,8 @@ dialog{margin:0 auto 0 0;height:100%;max-height:100%;width:min(420px,100%);backg
 <h2 id="how">طريقة الشراء</h2><div class="steps"><div><span>1</span><h3>اختر</h3>أضف المنتجات إلى السلة.</div><div><span>2</span><h3>أرسل الطلب</h3>تُفتح محادثة واتساب برسالة جاهزة.</div><div><span>3</span><h3>ادفع واستلم</h3>بعد التأكد من الدفع نرسل لك الكود.</div></div>
 <h2 id="faq">الأسئلة الشائعة</h2><details><summary>هل يعمل الكود في كل الدول؟</summary>راجع المنطقة المكتوبة على المنتج قبل الطلب.</details><details><summary>هل يمكن استرجاع الكود؟</summary>الكود المستلم لا يُسترجع إلا إذا كان غير صالح أو مختلفاً عن طلبك.</details><h2 id="team">فريق العمل</h2><div class="steps"><div><h3>حسين محمود</h3>صاحب المتجر، المبرمج والمطوّر</div><div><h3>أحمد علي</h3>مطوّر اللعبة</div></div></main>
 <footer><div class="wrap"><a href="#team">فريق العمل</a><br>نبض، متجر رقمي. للتواصل عبر واتساب: <bdi>0771 275 0497</bdi></div></footer>
-<dialog id="cart"></dialog>\n<dialog id="productDetail" class="product-detail"></dialog>
+<dialog id="cart"></dialog>
+<dialog id="productDetail" class="product-detail"></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL='https://kkfwtskiqgnouselffbd.supabase.co';
@@ -70,7 +71,8 @@ function list(){const box=$('#list'),q=$('#q').value.toLowerCase();box.textConte
 }
 function showProduct(p){const d=$('#productDetail');d.textContent='';const close=el('button',d,'إغلاق');close.type='button';close.onclick=()=>d.close();if(p.image){const img=el('img',d,'','detail-image');img.src=p.image;img.alt=p.name}el('h2',d,p.name);el('p',d,p.category+' • '+p.region);el('h3',d,money(p.price));el('p',d,p.description||'لا يوجد وصف إضافي لهذا المنتج حالياً.','detail-copy');const actions=el('div',d,'','detail-actions');const add=el('button',actions,'أضف إلى السلة','main');add.onclick=()=>{cart.set(p,(cart.get(p)||0)+1);draw();d.close()};d.showModal()}
 
-function drawButtonOnly(){let n=0;for(const quantity of cart.values())n+=quantity;$('#open').textContent='السلة ('+n+')'}\nfunction draw(){const s=$('#cart');s.textContent='';el('button',s,'إغلاق').onclick=()=>s.close();el('h2',s,'السلة');
+function drawButtonOnly(){let n=0;for(const quantity of cart.values())n+=quantity;$('#open').textContent='السلة ('+n+')'}
+function draw(){const s=$('#cart');s.textContent='';el('button',s,'إغلاق').onclick=()=>s.close();el('h2',s,'السلة');
  let total=0,count=0;const lines=[];
  for(const [p,n] of cart){total+=p.price*n;count+=n;lines.push('- '+p.name+' × '+n);const r=el('div',s,'','row');el('span',r,p.name+' × '+n);el('button',r,'حذف').onclick=()=>{cart.delete(p);draw()}}
  $('#open').textContent='السلة ('+count+')';
