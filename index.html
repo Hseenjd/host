@@ -23,7 +23,7 @@ article,.empty,.steps div,details{background:var(--p);border:1px solid #6a4cff66
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.steps div{padding:24px}.steps span{font-size:2.4rem;font-weight:800;color:var(--c);text-shadow:0 0 16px var(--c)}
 details{padding:14px 20px;margin-bottom:10px}summary{cursor:pointer;font-weight:600}footer{border-top:2px solid var(--c);box-shadow:0 0 30px #00f0ff55;margin-top:70px;padding:34px 0;text-align:center;color:var(--soft)}
 dialog{margin:0 auto 0 0;height:100%;max-height:100%;width:min(420px,100%);background:#0b0918;color:#fff;border:0;border-inline-start:2px solid var(--m);padding:22px}
-.checkout{display:grid;gap:10px;margin-top:18px}.checkout label{font-size:.9rem;color:var(--soft)}.checkout input,.checkout textarea{width:100%;padding:12px;background:#100e22;color:#fff;border:1px solid #00f0ff88;border-radius:8px;font:inherit}.checkout textarea{min-height:84px;resize:vertical}.checkout button{width:100%}.privacy-note{font-size:.78rem;color:var(--soft);margin-top:8px}dialog::backdrop{background:#000c}.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #333}
+.checkout{display:grid;gap:10px;margin-top:18px}.checkout label{font-size:.9rem;color:var(--soft)}.checkout input,.checkout textarea{width:100%;padding:12px;background:#100e22;color:#fff;border:1px solid #00f0ff88;border-radius:8px;font:inherit}.checkout textarea{min-height:84px;resize:vertical}.checkout button{width:100%}.privacy-note{font-size:.78rem;color:var(--soft);margin-top:8px}dialog::backdrop{background:#000c}.product-detail{margin:auto;height:auto;max-height:88vh;width:min(560px,calc(100% - 24px));border:1px solid #00f0ff88;border-radius:16px;box-shadow:0 0 36px #00f0ff33;overflow:auto}.detail-image{width:100%;max-height:300px;object-fit:contain;background:#090817;border-radius:10px}.detail-copy{color:var(--soft);white-space:pre-wrap;margin:12px 0}.detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.detail-actions button{flex:1}.product-card{cursor:pointer}.product-card:focus-visible{outline:2px solid var(--c);outline-offset:3px}.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #333}
 @media(max-width:760px){header nav{display:none}header .wrap{gap:8px}header button{font-size:.75rem;padding:8px 10px}.hero .wrap{grid-template-columns:1fr;padding-block:34px;min-height:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -33,16 +33,16 @@ dialog{margin:0 auto 0 0;height:100%;max-height:100%;width:min(420px,100%);backg
 <h2 id="how">طريقة الشراء</h2><div class="steps"><div><span>1</span><h3>اختر</h3>أضف المنتجات إلى السلة.</div><div><span>2</span><h3>أرسل الطلب</h3>تُفتح محادثة واتساب برسالة جاهزة.</div><div><span>3</span><h3>ادفع واستلم</h3>بعد التأكد من الدفع نرسل لك الكود.</div></div>
 <h2 id="faq">الأسئلة الشائعة</h2><details><summary>هل يعمل الكود في كل الدول؟</summary>راجع المنطقة المكتوبة على المنتج قبل الطلب.</details><details><summary>هل يمكن استرجاع الكود؟</summary>الكود المستلم لا يُسترجع إلا إذا كان غير صالح أو مختلفاً عن طلبك.</details><h2 id="team">فريق العمل</h2><div class="steps"><div><h3>حسين محمود</h3>صاحب المتجر، المبرمج والمطوّر</div><div><h3>أحمد علي</h3>مطوّر اللعبة</div></div></main>
 <footer><div class="wrap"><a href="#team">فريق العمل</a><br>نبض، متجر رقمي. للتواصل عبر واتساب: <bdi>0771 275 0497</bdi></div></footer>
-<dialog id="cart"></dialog>
+<dialog id="cart"></dialog>\n<dialog id="productDetail" class="product-detail"></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL='https://kkfwtskiqgnouselffbd.supabase.co';
 const SUPABASE_KEY='sb_publishable_Os5_xo2Aj-VnENZRpAq-eg_4MJhX1oF';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-window.__productsReady=db.from('products').select('id,name,category,region,price,image_url').order('created_at',{ascending:false}).then(({data,error})=>{
+window.__productsReady=db.from('products').select('id,name,category,region,price,image_url,description').order('created_at',{ascending:false}).then(({data,error})=>{
  if(error){console.error('تعذر تحميل المنتجات من قاعدة البيانات:',error);window.__productsError=error.message||'تعذر الاتصال بقاعدة البيانات';return []}
  window.__productsError='';
- window.PRODUCTS=(data||[]).map(p=>({name:p.name,category:p.category,region:p.region||'عالمي',price:Number(p.price),image:p.image_url||''}));
+ window.PRODUCTS=(data||[]).map(p=>({id:p.id,name:p.name,category:p.category,region:p.region||'عالمي',price:Number(p.price),image:p.image_url||'',description:p.description||''}));
  return window.PRODUCTS;
 });
 </script>
@@ -65,9 +65,12 @@ function list(){const box=$('#list'),q=$('#q').value.toLowerCase();box.textConte
  if(window.__productsError){const d=el('div',box,'','empty');el('h3',d,'تعذر تحميل المنتجات من قاعدة البيانات');el('p',d,window.__productsError);el('p',d,'تأكد من صلاحية قراءة جدول products في Supabase.');return}
  const found=PRODUCTS.filter(p=>p.name.toLowerCase().includes(q)&&(!cat||p.category===cat));
  if(!found.length){const d=el('div',box,'','empty');el('h3',d,'لا توجد منتجات معروضة هنا حالياً');el('p',d,'أرسل لنا ما تبحث عنه ونخبرك بتوفره.');link(d,'اسأل على واتساب','مرحباً، أبحث عن '+(cat||q||'منتج'),'btn main')}
- for(const p of found){const a=el('article',box);const c=el(p.image?'img':'div',a,p.image?'':p.name,'cover');if(p.image){c.src=p.image;c.alt=p.name}c.style.setProperty('--a',CATS[p.category]||'#333a80');
-  const i=el('div',a,'','info');el('h3',i,p.name);el('p',i,p.category+'، '+p.region);el('b',i,money(p.price));el('button',i,'أضف إلى السلة','main').onclick=()=>{cart.set(p,(cart.get(p)||0)+1);draw()}}}
-function draw(){const s=$('#cart');s.textContent='';el('button',s,'إغلاق').onclick=()=>s.close();el('h2',s,'السلة');
+ for(const p of found){const a=el('article',box);a.classList.add('product-card');a.tabIndex=0;a.setAttribute('role','button');a.setAttribute('aria-label','عرض تفاصيل '+p.name);a.onclick=()=>showProduct(p);a.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showProduct(p)}};const c=el(p.image?'img':'div',a,p.image?'':p.name,'cover');if(p.image){c.src=p.image;c.alt=p.name}c.style.setProperty('--a',CATS[p.category]||'#333a80');
+  const i=el('div',a,'','info');el('h3',i,p.name);el('p',i,p.category+'، '+p.region);el('b',i,money(p.price));const detail=el('button',i,'عرض التفاصيل');detail.type='button';detail.onclick=e=>{e.stopPropagation();showProduct(p)};const add=el('button',i,'أضف إلى السلة','main');add.type='button';add.onclick=e=>{e.stopPropagation();cart.set(p,(cart.get(p)||0)+1);draw()}}
+}
+function showProduct(p){const d=$('#productDetail');d.textContent='';const close=el('button',d,'إغلاق');close.type='button';close.onclick=()=>d.close();if(p.image){const img=el('img',d,'','detail-image');img.src=p.image;img.alt=p.name}el('h2',d,p.name);el('p',d,p.category+' • '+p.region);el('h3',d,money(p.price));el('p',d,p.description||'لا يوجد وصف إضافي لهذا المنتج حالياً.','detail-copy');const actions=el('div',d,'','detail-actions');const add=el('button',actions,'أضف إلى السلة','main');add.onclick=()=>{cart.set(p,(cart.get(p)||0)+1);draw();d.close()};d.showModal()}
+
+function drawButtonOnly(){let n=0;for(const quantity of cart.values())n+=quantity;$('#open').textContent='السلة ('+n+')'}\nfunction draw(){const s=$('#cart');s.textContent='';el('button',s,'إغلاق').onclick=()=>s.close();el('h2',s,'السلة');
  let total=0,count=0;const lines=[];
  for(const [p,n] of cart){total+=p.price*n;count+=n;lines.push('- '+p.name+' × '+n);const r=el('div',s,'','row');el('span',r,p.name+' × '+n);el('button',r,'حذف').onclick=()=>{cart.delete(p);draw()}}
  $('#open').textContent='السلة ('+count+')';
@@ -79,9 +82,9 @@ function draw(){const s=$('#cart');s.textContent='';el('button',s,'إغلاق').
  const phone=field('رقم الهاتف','tel','مثال: 07xxxxxxxxx');phone.maxLength=20;phone.pattern='[+0-9٠-٩ ()-]{7,20}';
  const address=field('العنوان بالتفصيل','text','المحافظة، المنطقة، أقرب نقطة دالة');address.autocomplete='street-address';address.maxLength=240;
  const notes=field('تفاصيل إضافية (اختياري)','textarea','أي ملاحظة تخص الطلب',false);notes.maxLength=500;
- const submit=el('button',form,'إرسال الطلب عبر واتساب','main');submit.type='submit';
+ const submit=el('button',form,'إرسال الطلب وحفظه','main');submit.type='submit';
  el('p',s,'لن تُحفظ بياناتك داخل الموقع؛ ستُرسل إلى المتجر عبر واتساب عند الضغط على إرسال الطلب.','privacy-note');
- form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const msg='مرحباً، أريد تأكيد هذا الطلب:\n'+lines.join('\n')+'\nالمجموع: '+money(total)+'\n\nبيانات الزبون:\nالاسم: '+customer.value.trim()+'\nالهاتف: '+phone.value.trim()+'\nالعنوان: '+address.value.trim()+'\nملاحظات: '+(notes.value.trim()||'لا توجد');window.open(wa(msg),'_blank','noopener');});
+ form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValidity())return;submit.disabled=true;submit.textContent='جارٍ حفظ الطلب...';try{const {data:orderId,error}=await db.rpc('create_store_order',{p_customer_name:customer.value.trim(),p_phone:phone.value.trim(),p_address:address.value.trim(),p_notes:notes.value.trim(),p_items:Array.from(cart,([p,quantity])=>({id:String(p.id),quantity}))});if(error)throw error;if(!orderId)throw new Error('لم يتم استلام رقم الطلب');const msg='مرحباً، تم تسجيل طلبي في المتجر. رقم الطلب: '+orderId+'\\n'+lines.join('\\n')+'\\nالمجموع التقريبي: '+money(total)+'\\nالاسم: '+customer.value.trim()+'\\nالهاتف: '+phone.value.trim()+'\\nالعنوان: '+address.value.trim();form.textContent='';el('h3',form,'تم حفظ طلبك بنجاح');el('p',form,'رقم الطلب: '+orderId);link(form,'إرسال تفاصيل الطلب عبر واتساب',msg,'btn main');cart.clear();drawButtonOnly();}catch(err){submit.disabled=false;submit.textContent='إرسال الطلب وحفظه';el('p',form,'تعذر حفظ الطلب: '+(err.message||'خطأ غير معروف')+' — تأكد من تشغيل ملف orders.sql في Supabase.');}});
 }
 $('#open').onclick=()=>$('#cart').showModal();$('#q').oninput=list;list();draw();
 let prompt_;
