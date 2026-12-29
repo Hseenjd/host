@@ -1,0 +1,73 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#000000"><title>نبض | متجر الألعاب الرقمية</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500;800&display=swap">
+<style>
+:root{color-scheme:dark;--c:#00f0ff;--m:#ff2bd6;--bg:#07060f;--p:#100e22;--soft:#a7a9c9}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;overflow-x:clip}body{background:var(--bg);color:#fff;font:400 16px/1.7 Alexandria,Tahoma,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{max-width:1200px;margin:auto;padding:0 18px}[hidden]{display:none!important}
+header{position:sticky;top:0;z-index:5;background:#07060fe6;backdrop-filter:blur(12px);border-bottom:1px solid #00f0ff55;box-shadow:0 0 24px #00f0ff33}header .wrap{display:flex;gap:18px;align-items:center;height:70px}
+.logo{margin-inline-end:auto;font-size:2rem;font-weight:800;color:#fff;text-shadow:0 0 8px var(--c),0 0 24px var(--c)}
+button,.btn,input{font:600 .95rem Alexandria,Tahoma,sans-serif;color:#fff;background:var(--p);border:1px solid #00f0ff88;border-radius:8px;padding:11px 20px}
+button,.btn{cursor:pointer;display:inline-block;transition:.2s}button:hover,.btn:hover{box-shadow:0 0 10px var(--c),0 0 28px #00f0ff88}.main{border:0;background:linear-gradient(90deg,#c114ff,var(--m));box-shadow:0 0 18px #ff2bd677}.main:hover{box-shadow:0 0 30px var(--m)}
+.hero{position:relative;overflow:hidden;border-bottom:2px solid var(--m);box-shadow:0 0 30px #ff2bd666;background:radial-gradient(60% 60% at 25% 35%,#4b12a8aa,transparent),var(--bg)}
+.floor{position:absolute;inset:55% -50% 0;background:linear-gradient(var(--m) 2px,transparent 2px) 0 0/100% 40px,linear-gradient(90deg,var(--m) 2px,transparent 2px) 0 0/60px 100%;transform:perspective(300px) rotateX(55deg);transform-origin:top;opacity:.4;animation:move 2s linear infinite}@keyframes move{to{background-position:0 40px,0 0}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:20px;min-height:540px}
+h1{font-size:clamp(2.6rem,6vw,4.8rem);line-height:1.35;font-weight:800;text-shadow:0 0 6px #fff8,0 0 26px var(--m)}.hero p{color:var(--soft);margin:14px 0 26px}.act{display:flex;gap:14px;flex-wrap:wrap}
+.pad{width:100%;filter:drop-shadow(0 0 10px var(--c)) drop-shadow(0 0 40px #00f0ff88);animation:float 4s ease-in-out infinite}@keyframes float{50%{translate:0 -16px}}
+img.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3}
+h2{font-size:1.8rem;font-weight:800;margin:60px 0 22px;border-inline-start:6px solid var(--m);padding-inline-start:14px;text-shadow:0 0 18px var(--c)}h3{font-weight:800}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}.cats button{min-height:130px;font-size:1.1rem;border:2px solid var(--a);box-shadow:inset 0 0 30px var(--a),0 0 14px var(--a)}.cats button.on,.cats button:hover{translate:0 -6px;box-shadow:inset 0 0 55px var(--a),0 0 30px var(--a)}
+#q{width:100%;margin-bottom:22px;padding:16px}#q:focus{outline:0;box-shadow:0 0 24px var(--c)}#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+article,.empty,.steps div,details{background:var(--p);border:1px solid #6a4cff66;border-radius:12px}article{overflow:hidden;transition:.25s}article:hover{translate:0 -8px;border-color:var(--c);box-shadow:0 0 28px #00f0ff77}
+.cover{width:100%;aspect-ratio:3/4;object-fit:cover;display:grid;place-items:center;text-align:center;font-size:1.6rem;font-weight:800;background:radial-gradient(circle at 50% 30%,var(--a),#0b0918 75%)}.info{padding:14px}article p{color:var(--soft);font-size:.85rem}article b{display:block;font-size:1.3rem;color:var(--c);margin:6px 0}article button{width:100%}
+.empty{grid-column:1/-1;text-align:center;padding:44px 20px;border-style:dashed}.empty p{color:var(--soft);margin:8px 0 18px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.steps div{padding:24px}.steps span{font-size:2.4rem;font-weight:800;color:var(--c);text-shadow:0 0 16px var(--c)}
+details{padding:14px 20px;margin-bottom:10px}summary{cursor:pointer;font-weight:600}footer{border-top:2px solid var(--c);box-shadow:0 0 30px #00f0ff55;margin-top:70px;padding:34px 0;text-align:center;color:var(--soft)}
+dialog{margin:0 auto 0 0;height:100%;max-height:100%;width:min(420px,100%);background:#0b0918;color:#fff;border:0;border-inline-start:2px solid var(--m);padding:22px}dialog::backdrop{background:#000c}.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #333}
+@media(max-width:760px){header nav{display:none}header .wrap{gap:8px}header button{font-size:.75rem;padding:8px 10px}.hero .wrap{grid-template-columns:1fr;padding-block:34px;min-height:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="wrap"><a class="logo" href="#">نبض</a><nav><a href="#store">المتجر</a>　<a href="#how">طريقة الشراء</a>　<a href="#faq">الأسئلة</a>　<a href="#team">فريق العمل</a></nav><button id="install">نزّل التطبيق</button><button id="open">السلة (0)</button></div></header>
+<section class="hero"><img class="art" src="hero.jpg" alt="" hidden onload="this.hidden=false" onerror="this.remove()"><div class="floor" aria-hidden="true"></div><div class="wrap"><div><h1>ادخل عالم اللعب</h1><p>ألعاب رقمية للكمبيوتر وPlayStation وXbox، والطلب عبر واتساب.</p><div class="act"><a class="btn main" href="#store">تصفّح الألعاب</a><a class="btn" id="ask" target="_blank" rel="noopener">راسلنا</a></div></div><svg class="pad" viewBox="0 0 400 260" aria-hidden="true" fill="none" stroke="#00f0ff" stroke-width="5" stroke-linejoin="round"><path fill="#12102a" d="M115 45h55l12 16h36l12-16h55c55 0 85 85 90 140 4 50-40 65-65 35l-40-45H130l-40 45c-25 30-69 15-65-35 5-55 35-140 90-140z"/><path d="M108 88h22v22h22v22h-22v22h-22v-22H86v-22h22z"/><g stroke="#ff2bd6"><circle cx="290" cy="90" r="13"/><circle cx="290" cy="152" r="13"/><circle cx="259" cy="121" r="13"/><circle cx="321" cy="121" r="13"/></g><circle cx="165" cy="150" r="18"/><circle cx="235" cy="150" r="18"/></svg></div></section>
+<main class="wrap"><h2 id="store">الأقسام</h2><div class="cats" id="cats"></div><h2>المنتجات</h2><input id="q" placeholder="ابحث عن لعبة"><div id="list"></div>
+<h2 id="how">طريقة الشراء</h2><div class="steps"><div><span>1</span><h3>اختر</h3>أضف المنتجات إلى السلة.</div><div><span>2</span><h3>أرسل الطلب</h3>تُفتح محادثة واتساب برسالة جاهزة.</div><div><span>3</span><h3>ادفع واستلم</h3>بعد التأكد من الدفع نرسل لك الكود.</div></div>
+<h2 id="faq">الأسئلة الشائعة</h2><details><summary>هل يعمل الكود في كل الدول؟</summary>راجع المنطقة المكتوبة على المنتج قبل الطلب.</details><details><summary>هل يمكن استرجاع الكود؟</summary>الكود المستلم لا يُسترجع إلا إذا كان غير صالح أو مختلفاً عن طلبك.</details><h2 id="team">فريق العمل</h2><div class="steps"><div><h3>حسين محمود</h3>صاحب المتجر، المبرمج والمطوّر</div><div><h3>أحمد علي</h3>مطوّر اللعبة</div></div></main>
+<footer><div class="wrap"><a href="#team">فريق العمل</a><br>نبض، متجر رقمي. للتواصل عبر واتساب: <bdi>0771 275 0497</bdi></div></footer>
+<dialog id="cart"></dialog>
+<script>
+const PHONE='9647712750497';
+// ===== أضف منتجاتك هنا، سطر لكل منتج =====
+// مثال (احذف // حتى يظهر): {name:'اسم اللعبة', category:'ألعاب Steam', region:'عالمي', price:15000, image:''},
+const PRODUCTS=[
+
+];
+// ==========================================
+const CATS={'ألعاب PC':'#7a2ff0','ألعاب Steam':'#1b4fd8','ألعاب PlayStation':'#2438c9','ألعاب Xbox':'#0f8a4b'};
+const $=s=>document.querySelector(s),money=n=>n.toLocaleString('en')+' د.ع';
+const wa=t=>'https://wa.me/'+PHONE+'?text='+encodeURIComponent(t);
+const el=(tag,parent,text='',cls='')=>{const e=document.createElement(tag);e.textContent=text;e.className=cls;parent.append(e);return e};
+const link=(p,text,msg,cls)=>{const a=el('a',p,text,cls);a.href=wa(msg);a.target='_blank';a.rel='noopener';return a};
+const cart=new Map();let cat='';
+$('#ask').href=wa('مرحباً، لدي سؤال');
+for(const name of new Set([...Object.keys(CATS),...PRODUCTS.map(p=>p.category)])){const b=el('button',$('#cats'),name);b.style.setProperty('--a',CATS[name]||'#333a80');
+ b.onclick=()=>{cat=cat===name?'':name;document.querySelectorAll('#cats button').forEach(x=>x.classList.toggle('on',x===b&&!!cat));list();$('#list').scrollIntoView({block:'center'})}}
+function list(){const box=$('#list'),q=$('#q').value.toLowerCase();box.textContent='';
+ const found=PRODUCTS.filter(p=>p.name.toLowerCase().includes(q)&&(!cat||p.category===cat));
+ if(!found.length){const d=el('div',box,'','empty');el('h3',d,'لا توجد منتجات معروضة هنا حالياً');el('p',d,'أرسل لنا ما تبحث عنه ونخبرك بتوفره.');link(d,'اسأل على واتساب','مرحباً، أبحث عن '+(cat||q||'منتج'),'btn main')}
+ for(const p of found){const a=el('article',box);const c=el(p.image?'img':'div',a,p.image?'':p.name,'cover');if(p.image){c.src=p.image;c.alt=p.name}c.style.setProperty('--a',CATS[p.category]||'#333a80');
+  const i=el('div',a,'','info');el('h3',i,p.name);el('p',i,p.category+'، '+p.region);el('b',i,money(p.price));el('button',i,'أضف إلى السلة','main').onclick=()=>{cart.set(p,(cart.get(p)||0)+1);draw()}}}
+function draw(){const s=$('#cart');s.textContent='';el('button',s,'إغلاق').onclick=()=>s.close();el('h2',s,'السلة');
+ let total=0,count=0;const lines=[];
+ for(const [p,n] of cart){total+=p.price*n;count+=n;lines.push('- '+p.name+' × '+n);const r=el('div',s,'','row');el('span',r,p.name+' × '+n);el('button',r,'حذف').onclick=()=>{cart.delete(p);draw()}}
+ $('#open').textContent='السلة ('+count+')';
+ if(!count) return el('p',s,'السلة فارغة.');
+ el('h3',s,'المجموع: '+money(total));link(s,'اطلب عبر واتساب','مرحباً، أريد طلب:\n'+lines.join('\n')+'\nالمجموع: '+money(total),'btn main')}
+$('#open').onclick=()=>$('#cart').showModal();$('#q').oninput=list;list();draw();
+let prompt_;
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(standalone)$('#install').hidden=true;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt_=e});
+addEventListener('appinstalled',()=>$('#install').hidden=true);
+$('#install').onclick=async()=>{if(prompt_){prompt_.prompt();await prompt_.userChoice;prompt_=null;return}
+ const d=el('dialog',document.body);el('h3',d,'تنزيل المتجر على جهازك');el('p',d,'آيفون: افتح الموقع في Safari، اضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».');el('p',d,'أندرويد: افتح قائمة Chrome، ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».');el('button',d,'إغلاق').onclick=()=>d.remove();d.showModal()};
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
+</script></body></html>
