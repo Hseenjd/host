@@ -85,10 +85,11 @@ begin
   if char_length(coalesce(p_notes, '')) > 500 then
     raise exception 'الملاحظات طويلة جداً';
   end if;
-  if jsonb_typeof(p_items) <> 'array'
-     or jsonb_array_length(p_items) < 1
-     or jsonb_array_length(p_items) > 30 then
+  if p_items is null or jsonb_typeof(p_items) is distinct from 'array' then
     raise exception 'سلة المشتريات غير صحيحة';
+  end if;
+  if jsonb_array_length(p_items) < 1 or jsonb_array_length(p_items) > 30 then
+    raise exception 'عدد المنتجات في السلة غير صحيح';
   end if;
 
   insert into public.orders (customer_name, phone, address, notes, total)
