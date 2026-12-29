@@ -33,14 +33,11 @@ dialog{margin:0 auto 0 0;height:100%;max-height:100%;width:min(420px,100%);backg
 <h2 id="faq">الأسئلة الشائعة</h2><details><summary>هل يعمل الكود في كل الدول؟</summary>راجع المنطقة المكتوبة على المنتج قبل الطلب.</details><details><summary>هل يمكن استرجاع الكود؟</summary>الكود المستلم لا يُسترجع إلا إذا كان غير صالح أو مختلفاً عن طلبك.</details><h2 id="team">فريق العمل</h2><div class="steps"><div><h3>حسين محمود</h3>صاحب المتجر، المبرمج والمطوّر</div><div><h3>أحمد علي</h3>مطوّر اللعبة</div></div></main>
 <footer><div class="wrap"><a href="#team">فريق العمل</a><br>نبض، متجر رقمي. للتواصل عبر واتساب: <bdi>0771 275 0497</bdi></div></footer>
 <dialog id="cart"></dialog>
+<script src="products.js"></script>
 <script>
 const PHONE='9647712750497';
-// ===== أضف منتجاتك هنا، سطر لكل منتج =====
-// مثال (احذف // حتى يظهر): {name:'اسم اللعبة', category:'ألعاب Steam', region:'عالمي', price:15000, image:''},
-const PRODUCTS=[
-
-];
-// ==========================================
+// المنتجات في ملف products.js، وتضاف من صفحة admin.html
+const PRODUCTS=window.PRODUCTS||[];
 const CATS={'ألعاب PC':'#7a2ff0','ألعاب Steam':'#1b4fd8','ألعاب PlayStation':'#2438c9','ألعاب Xbox':'#0f8a4b'};
 const $=s=>document.querySelector(s),money=n=>n.toLocaleString('en')+' د.ع';
 const wa=t=>'https://wa.me/'+PHONE+'?text='+encodeURIComponent(t);

@@ -1,0 +1,35 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>لوحة الأدمن</title>
+<style>body{background:#07060f;color:#fff;font-family:Tahoma,sans-serif;max-width:480px;margin:auto;padding:16px;line-height:1.7}input,select,button{font:inherit;width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border-radius:8px;border:1px solid #00f0ff88;background:#100e22;color:#fff}button{cursor:pointer}.go{background:#c114ff;border:0;font-weight:700}.row{display:flex;gap:8px;align-items:center}.row button{width:auto}.row span{flex:1}</style></head><body>
+<h1>لوحة الأدمن</h1><input id="name" placeholder="اسم اللعبة">
+<select id="category"><option>ألعاب PC</option><option>ألعاب Steam</option><option>ألعاب PlayStation</option><option>ألعاب Xbox</option></select>
+<input id="region" placeholder="المنطقة، مثل: عالمي"><input id="price" type="number" min="1" placeholder="السعر بالدينار">
+<label>صورة اللعبة (اختياري)<input id="image" type="file" accept="image/*"></label>
+<button id="add">أضف اللعبة</button><p id="msg" role="status"></p><div id="items"></div>
+<button class="go" id="save">نزّل ملف products.js</button><h3>أو انشر مباشرة</h3><input id="repo" placeholder="اسم-حسابك/اسم-المستودع"><input id="token" type="password" placeholder="رمز GitHub (Token)" autocomplete="off"><button class="go" id="publish">انشر على الموقع</button><button id="forget">انسَ الرمز من هذا الجهاز</button>
+<script src="products.js"></script><script>
+const $=id=>document.getElementById(id),items=window.PRODUCTS||[];let changed=false,editing=null;
+function draw(){$('items').textContent='';items.forEach((p,i)=>{const r=document.createElement('div');r.className='row';const t=document.createElement('span');t.textContent=p.name+'، '+p.price+' د.ع';const b=document.createElement('button');b.textContent='حذف';b.onclick=()=>{items.splice(i,1);changed=true;draw()};const ed=document.createElement('button');ed.textContent='تعديل';ed.onclick=()=>{$('name').value=p.name;$('category').value=p.category;$('region').value=p.region;$('price').value=p.price;editing=p;$('add').textContent='احفظ التعديل';scrollTo(0,0)};r.append(t,ed,b);$('items').append(r)})}
+async function shrink(file){const img=await createImageBitmap(file),k=Math.min(1,500/img.width),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.8)}
+$('add').onclick=async()=>{const name=$('name').value.trim(),price=+$('price').value,file=$('image').files[0];
+ if(!name||!(price>0)) return $('msg').textContent='اكتب اسم اللعبة وسعرها';
+ let image='';try{if(file)image=await shrink(file)}catch{return $('msg').textContent='ما قدرت أقرأ الصورة، جرّب JPG أو PNG'}
+ const item={name,category:$('category').value,region:$('region').value.trim()||'عالمي',price,image:image||editing?.image||''};
+ const i=items.indexOf(editing);if(i<0)items.push(item);else items[i]=item;editing=null;$('add').textContent='أضف اللعبة';changed=true;draw();
+ $('name').value=$('price').value=$('image').value='';$('msg').textContent='انضافت. نزّل الملف من تخلص.'};
+$('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['window.PRODUCTS='+JSON.stringify(items)+';'],{type:'text/javascript'}));a.download='products.js';a.click();changed=false};
+const code=()=>'window.PRODUCTS='+JSON.stringify(items)+';';
+if(location.hostname.endsWith('.github.io'))$('repo').value=location.hostname.split('.')[0]+'/'+(location.pathname.split('/').length>2?location.pathname.split('/')[1]:location.hostname);
+$('publish').onclick=async()=>{const repo=$('repo').value.trim(),token=$('token').value.trim();
+ if(!/^[\w.-]+\/[\w.-]+$/.test(repo)||!token) return alert('اكتب اسم المستودع والرمز');
+ const url='https://api.github.com/repos/'+repo+'/contents/products.js',headers={Authorization:'Bearer '+token,Accept:'application/vnd.github+json'};
+ try{const old=await fetch(url,{headers,cache:'no-store'});if(!old.ok&&old.status!==404)throw old.status;
+  const bytes=new TextEncoder().encode(code());let bin='';for(const x of bytes)bin+=String.fromCharCode(x);
+  const r=await fetch(url,{method:'PUT',headers,body:JSON.stringify({message:'update products',content:btoa(bin),sha:old.ok?(await old.json()).sha:undefined})});if(!r.ok)throw r.status;
+  changed=false;try{localStorage.nabdRepo=repo;localStorage.nabdToken=token}catch{}alert('تم النشر. انتظر دقيقة وحدّث الموقع.')}
+ catch(e){alert('ما انتشر ('+e+'). تأكد من الرمز وصلاحيته واسم المستودع.')}};
+try{if(localStorage.nabdRepo)$('repo').value=localStorage.nabdRepo;$('token').value=localStorage.nabdToken||''}catch{}
+$('forget').onclick=()=>{try{localStorage.removeItem('nabdToken')}catch{}$('token').value=''};
+const addOnly=$('add').onclick;
+$('add').onclick=async()=>{const before=code();await addOnly();if(code()!==before&&$('token').value)await $('publish').onclick()};
+addEventListener('beforeunload',e=>{if(changed)e.preventDefault()});draw();
+</script></body></html>
