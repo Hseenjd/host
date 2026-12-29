@@ -39,7 +39,8 @@ const SUPABASE_URL='https://kkfwtskiqgnouselffbd.supabase.co';
 const SUPABASE_KEY='sb_publishable_Os5_xo2Aj-VnENZRpAq-eg_4MJhX1oF';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 window.__productsReady=db.from('products').select('id,name,category,region,price,image_url').order('created_at',{ascending:false}).then(({data,error})=>{
- if(error){console.error('تعذر تحميل المنتجات من قاعدة البيانات:',error);return window.PRODUCTS||[]}
+ if(error){console.error('تعذر تحميل المنتجات من قاعدة البيانات:',error);window.__productsError=error.message||'تعذر الاتصال بقاعدة البيانات';return []}
+ window.__productsError='';
  window.PRODUCTS=(data||[]).map(p=>({name:p.name,category:p.category,region:p.region||'عالمي',price:Number(p.price),image:p.image_url||''}));
  return window.PRODUCTS;
 });
@@ -60,6 +61,7 @@ if(window.__productsReady){window.__productsReady.then(items=>{PRODUCTS=items||[
 function buildCategories(){$('#cats').textContent='';for(const name of new Set([...Object.keys(CATS),...PRODUCTS.map(p=>p.category)])){const b=el('button',$('#cats'),name);b.style.setProperty('--a',CATS[name]||'#333a80');b.onclick=()=>{cat=cat===name?'':name;document.querySelectorAll('#cats button').forEach(x=>x.classList.toggle('on',x===b&&!!cat));list();$('#list').scrollIntoView({block:'center'})}}}
 buildCategories();
 function list(){const box=$('#list'),q=$('#q').value.toLowerCase();box.textContent='';
+ if(window.__productsError){const d=el('div',box,'','empty');el('h3',d,'تعذر تحميل المنتجات من قاعدة البيانات');el('p',d,window.__productsError);el('p',d,'تأكد من صلاحية قراءة جدول products في Supabase.');return}
  const found=PRODUCTS.filter(p=>p.name.toLowerCase().includes(q)&&(!cat||p.category===cat));
  if(!found.length){const d=el('div',box,'','empty');el('h3',d,'لا توجد منتجات معروضة هنا حالياً');el('p',d,'أرسل لنا ما تبحث عنه ونخبرك بتوفره.');link(d,'اسأل على واتساب','مرحباً، أبحث عن '+(cat||q||'منتج'),'btn main')}
  for(const p of found){const a=el('article',box);const c=el(p.image?'img':'div',a,p.image?'':p.name,'cover');if(p.image){c.src=p.image;c.alt=p.name}c.style.setProperty('--a',CATS[p.category]||'#333a80');
