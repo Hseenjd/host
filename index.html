@@ -33,11 +33,22 @@ dialog{margin:0 auto 0 0;height:100%;max-height:100%;width:min(420px,100%);backg
 <h2 id="faq">الأسئلة الشائعة</h2><details><summary>هل يعمل الكود في كل الدول؟</summary>راجع المنطقة المكتوبة على المنتج قبل الطلب.</details><details><summary>هل يمكن استرجاع الكود؟</summary>الكود المستلم لا يُسترجع إلا إذا كان غير صالح أو مختلفاً عن طلبك.</details><h2 id="team">فريق العمل</h2><div class="steps"><div><h3>حسين محمود</h3>صاحب المتجر، المبرمج والمطوّر</div><div><h3>أحمد علي</h3>مطوّر اللعبة</div></div></main>
 <footer><div class="wrap"><a href="#team">فريق العمل</a><br>نبض، متجر رقمي. للتواصل عبر واتساب: <bdi>0771 275 0497</bdi></div></footer>
 <dialog id="cart"></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://kkfwtskiqgnouselffbd.supabase.co';
+const SUPABASE_KEY='sb_publishable_Os5_xo2Aj-VnENZRpAq-eg_4MJhX1oF';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+window.__productsReady=db.from('products').select('id,name,category,region,price,image_url').order('created_at',{ascending:false}).then(({data,error})=>{
+ if(error){console.error('تعذر تحميل المنتجات من قاعدة البيانات:',error);return window.PRODUCTS||[]}
+ window.PRODUCTS=(data||[]).map(p=>({name:p.name,category:p.category,region:p.region||'عالمي',price:Number(p.price),image:p.image_url||''}));
+ return window.PRODUCTS;
+});
+</script>
 <script src="products.js"></script>
 <script>
 const PHONE='9647712750497';
 // المنتجات في ملف products.js، وتضاف من صفحة admin.html
-const PRODUCTS=window.PRODUCTS||[];
+let PRODUCTS=window.PRODUCTS||[];
 const CATS={'ألعاب PC':'#7a2ff0','ألعاب Steam':'#1b4fd8','ألعاب PlayStation':'#2438c9','ألعاب Xbox':'#0f8a4b'};
 const $=s=>document.querySelector(s),money=n=>n.toLocaleString('en')+' د.ع';
 const wa=t=>'https://wa.me/'+PHONE+'?text='+encodeURIComponent(t);
@@ -45,8 +56,9 @@ const el=(tag,parent,text='',cls='')=>{const e=document.createElement(tag);e.tex
 const link=(p,text,msg,cls)=>{const a=el('a',p,text,cls);a.href=wa(msg);a.target='_blank';a.rel='noopener';return a};
 const cart=new Map();let cat='';
 $('#ask').href=wa('مرحباً، لدي سؤال');
-for(const name of new Set([...Object.keys(CATS),...PRODUCTS.map(p=>p.category)])){const b=el('button',$('#cats'),name);b.style.setProperty('--a',CATS[name]||'#333a80');
- b.onclick=()=>{cat=cat===name?'':name;document.querySelectorAll('#cats button').forEach(x=>x.classList.toggle('on',x===b&&!!cat));list();$('#list').scrollIntoView({block:'center'})}}
+if(window.__productsReady){window.__productsReady.then(items=>{PRODUCTS=items||[];buildCategories();list()}).catch(err=>console.error(err))}
+function buildCategories(){$('#cats').textContent='';for(const name of new Set([...Object.keys(CATS),...PRODUCTS.map(p=>p.category)])){const b=el('button',$('#cats'),name);b.style.setProperty('--a',CATS[name]||'#333a80');b.onclick=()=>{cat=cat===name?'':name;document.querySelectorAll('#cats button').forEach(x=>x.classList.toggle('on',x===b&&!!cat));list();$('#list').scrollIntoView({block:'center'})}}}
+buildCategories();
 function list(){const box=$('#list'),q=$('#q').value.toLowerCase();box.textContent='';
  const found=PRODUCTS.filter(p=>p.name.toLowerCase().includes(q)&&(!cat||p.category===cat));
  if(!found.length){const d=el('div',box,'','empty');el('h3',d,'لا توجد منتجات معروضة هنا حالياً');el('p',d,'أرسل لنا ما تبحث عنه ونخبرك بتوفره.');link(d,'اسأل على واتساب','مرحباً، أبحث عن '+(cat||q||'منتج'),'btn main')}
