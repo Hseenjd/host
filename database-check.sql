@@ -5,7 +5,7 @@
 select table_name, column_name, data_type, is_nullable
 from information_schema.columns
 where table_schema = 'public'
-  and table_name in ('products', 'admin_users')
+  and table_name in ('products', 'admin_users', 'orders', 'order_items')
 order by table_name, ordinal_position;
 
 -- 2) Inspect row-level security policies for the store tables.
@@ -24,4 +24,11 @@ where id = 'game-images';
 select routine_name, routine_type
 from information_schema.routines
 where routine_schema = 'public'
-  and routine_name = 'is_admin';
+  and routine_name in ('is_admin', 'create_store_order');
+
+-- 5) Confirm the order tables and their RLS policies.
+select schemaname, tablename, policyname, cmd, roles
+from pg_policies
+where schemaname = 'public'
+  and tablename in ('orders', 'order_items')
+order by tablename, policyname;
