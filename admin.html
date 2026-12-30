@@ -99,11 +99,12 @@ img{max-width:100%}
 
 .status-select{max-width:145px;min-width:115px;min-height:38px;padding:6px 9px;border:1px solid #31506a;border-radius:9px;background:#13263a;color:#a9e7ee;font-size:12px}
 @media(max-width:720px){.order-head{flex-wrap:wrap}.status-select{width:100%;max-width:none;min-height:44px}}
+.coupon-code{font-weight:800;letter-spacing:1px}.status-select{max-width:145px}
 </style></head>
 <body>
 <section id="login" class="login-wrap"><div class="login-card"><div class="login-brand"><div class="brand-mark">H</div><h1>Hseenjd Admin</h1></div><p>مركز إدارة المتجر والتحكم بالطلبات</p><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" placeholder="admin@example.com"><label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" placeholder="••••••••"><button class="btn btn-primary" id="loginBtn">تسجيل الدخول إلى اللوحة</button><p id="loginMsg" role="status"></p><div class="foot">منطقة مخصصة لإدارة المتجر · Hseenjd</div></div></section>
 <div id="dashboard" hidden>
-<aside class="sidebar"><div class="brand"><div class="brand-mark">H</div><div><strong>HSEENJD</strong><small>STORE CONTROL CENTER</small></div></div><div class="nav-area"><div class="nav-label">القائمة الرئيسية</div><button class="nav-btn active" data-view="overview"><span class="ico">⌂</span>الرئيسية</button><button class="nav-btn" data-view="products"><span class="ico">▣</span>المنتجات</button><button class="nav-btn" data-view="orders"><span class="ico">▤</span>الطلبات</button><button class="nav-btn" data-view="announcements"><span class="ico">◉</span>الإعلانات</button></div><div class="side-bottom"><div class="admin-chip"><div class="avatar">A</div><div><strong style="font-size:12px">مدير المتجر</strong><div class="muted">صلاحية مسؤول</div></div></div><button class="nav-btn" id="logout"><span class="ico">⇥</span>تسجيل الخروج</button></div></aside>
+<aside class="sidebar"><div class="brand"><div class="brand-mark">H</div><div><strong>HSEENJD</strong><small>STORE CONTROL CENTER</small></div></div><div class="nav-area"><div class="nav-label">القائمة الرئيسية</div><button class="nav-btn active" data-view="overview"><span class="ico">⌂</span>الرئيسية</button><button class="nav-btn" data-view="products"><span class="ico">▣</span>المنتجات</button><button class="nav-btn" data-view="orders"><span class="ico">▤</span>الطلبات</button><button class="nav-btn" data-view="announcements"><span class="ico">◉</span>الإعلانات</button><button class="nav-btn" data-view="coupons"><span class="ico">％</span>كوبونات الخصم</button></div><div class="side-bottom"><div class="admin-chip"><div class="avatar">A</div><div><strong style="font-size:12px">مدير المتجر</strong><div class="muted">صلاحية مسؤول</div></div></div><button class="nav-btn" id="logout"><span class="ico">⇥</span>تسجيل الخروج</button></div></aside>
 <main class="main"><header class="topbar"><div><div class="eyebrow">HSEENJD / ADMINISTRATION</div><h1 id="pageTitle">نظرة عامة</h1><p id="pageSubtitle">إدارة متجرك ومتابعة آخر النشاطات من مكان واحد.</p></div><div class="top-actions"><span class="date-chip" id="today"></span><button class="soft-btn" id="refresh">↻ تحديث البيانات</button></div></header>
 <section class="page active" id="overviewPage"><div class="welcome"><div class="welcome-mark">✦</div><div class="eyebrow">مرحباً بك في لوحة التحكم</div><h2>كل شيء تحت السيطرة.</h2><p>تابع المنتجات والطلبات ونظّم متجرك بسهولة.</p></div><div class="stats"><div class="stat"><div class="stat-top"><span>إجمالي المنتجات</span><span class="stat-icon">▣</span></div><strong id="statProducts">—</strong><small>منتج في المتجر</small></div><div class="stat"><div class="stat-top"><span>إجمالي الطلبات</span><span class="stat-icon">▤</span></div><strong id="statOrders">—</strong><small>طلب مسجل</small></div><div class="stat"><div class="stat-top"><span>طلبات جديدة</span><span class="stat-icon">✧</span></div><strong id="statNew">—</strong><small>تحتاج إلى المتابعة</small></div><div class="stat"><div class="stat-top"><span>قيمة الطلبات</span><span class="stat-icon">◈</span></div><strong id="statRevenue">—</strong><small>مجموع الطلبات المسجلة · د.ع</small></div></div><div class="section-head"><div><h2>اختصارات سريعة</h2><p>انتقل مباشرة إلى القسم المطلوب.</p></div></div><div class="quick-grid"><button class="quick" data-go="products"><div><b>إدارة المنتجات</b><small>إضافة وتعديل وحذف الألعاب</small></div><span>↙</span></button><button class="quick" data-go="orders"><div><b>متابعة الطلبات</b><small>عرض تفاصيل طلبات الزبائن</small></div><span>↙</span></button></div><div class="section-head"><div><h2>أحدث الطلبات</h2><p>آخر الطلبات التي وصلت إلى المتجر.</p></div><button class="btn btn-ghost btn-small" data-go="orders">عرض الكل</button></div><div id="recentOrders" class="order-list"><div class="loading">جارٍ تحميل البيانات...</div></div></section>
 <section class="page" id="productsPage"><div class="section-head"><div><h2>إدارة المنتجات</h2><p>أضف الألعاب وعدّل بياناتها وصورها.</p></div><button class="btn btn-primary" id="newProduct">＋ إضافة منتج</button></div><div class="panel" id="productForm" hidden><div class="section-head" style="margin-top:0"><div><h2 id="formTitle">إضافة منتج جديد</h2><p>أدخل معلومات المنتج ثم احفظ.</p></div><button class="btn btn-ghost btn-small" id="cancel">إغلاق ✕</button></div><div class="form-grid"><div class="field"><label for="name">اسم اللعبة</label><input id="name" placeholder="مثال: Minecraft"></div><div class="field"><label for="category">التصنيف</label><select id="category"><option>ألعاب PC</option><option>ألعاب Steam</option><option>ألعاب PlayStation</option><option>ألعاب Xbox</option></select></div><div class="field"><label for="region">المنطقة</label><input id="region" placeholder="عالمي"></div><div class="field"><label for="price">السعر بالدينار العراقي</label><input id="price" type="number" min="1" step="1" placeholder="السعر"></div><div class="field full"><label for="description">وصف المنتج</label><textarea id="description" placeholder="اكتب تفاصيل اللعبة..."></textarea></div><div class="field full"><label for="image">صورة المنتج (اختياري · حتى 5MB)</label><input id="image" type="file" accept="image/*"><div class="hint">يفضّل استخدام صورة واضحة للمنتج.</div></div></div><div class="form-actions"><button class="btn btn-primary" id="save">حفظ المنتج</button><button class="btn btn-ghost" id="cancelForm">إلغاء</button></div><p id="msg" role="status"></p></div><div class="toolbar"><div class="search"><input id="productSearch" placeholder="ابحث عن منتج بالاسم أو التصنيف..."></div><span class="muted" id="productCount"></span></div><div id="items" class="products-grid"><div class="loading">جارٍ تحميل المنتجات...</div></div></section>
@@ -121,6 +122,21 @@ img{max-width:100%}
 <div class="section-head"><div><h2>الإعلانات السابقة</h2><p>تقدر تخفي الإعلان أو تحذفه بأي وقت.</p></div><button class="soft-btn" id="refreshAnnouncements">↻ تحديث</button></div>
 <div id="announcementsList"><div class="loading">جارٍ تحميل الإعلانات...</div></div>
 </section>
+<section class="page" id="couponsPage">
+<div class="section-head"><div><h2>كوبونات الخصم</h2><p>أنشئ أكواداً للعروض وتابع عدد مرات استخدامها.</p></div></div>
+<div class="panel">
+<div class="section-head" style="margin-top:0"><div><h2>إنشاء كوبون</h2><p>يمكنك تحديد نسبة أو مبلغ ثابت وحد استخدام.</p></div></div>
+<div class="announcement-form">
+<label>رمز الكوبون<input id="couponCode" maxlength="32" placeholder="مثال: NABD10" autocomplete="off"></label>
+<label>نوع الخصم<select id="couponType"><option value="percent">نسبة مئوية %</option><option value="fixed">مبلغ ثابت · د.ع</option></select></label>
+<label>قيمة الخصم<input id="couponValue" type="number" min="1" step="0.01" placeholder="10"></label>
+<label>الحد الأدنى للطلب (د.ع)<input id="couponMin" type="number" min="0" step="1" value="0"></label>
+<label>الحد الأقصى للاستخدام (اختياري)<input id="couponMaxUses" type="number" min="1" step="1" placeholder="بدون حد"></label>
+<div class="full announcement-actions"><button class="btn btn-primary" id="createCoupon">إنشاء الكوبون</button><span class="muted" id="couponMessage" role="status"></span></div>
+</div></div>
+<div class="section-head"><div><h2>الكوبونات الحالية</h2><p>فعّل الكوبون أو أوقفه أو احذفه.</p></div><button class="soft-btn" id="refreshCoupons">↻ تحديث</button></div>
+<div id="couponsList"><div class="loading">جارٍ تحميل الكوبونات...</div></div>
+</section>
 <div class="foot">Hseenjd Store © <span id="year"></span> · لوحة الإدارة</div></main></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -133,10 +149,10 @@ const money=n=>Number(n||0).toLocaleString('ar-IQ');
 const statusName=s=>({new:'جديد',processing:'قيد المعالجة',completed:'مكتمل',cancelled:'ملغي'}[s]||s);
 function message(t){$('msg').textContent=t}function loginMessage(t){$('loginMsg').textContent=t}
 function setLoggedIn(v){$('login').hidden=v;$('dashboard').hidden=!v}
-function showPage(name){const titles={overview:['نظرة عامة','إدارة متجرك ومتابعة آخر النشاطات من مكان واحد.'],products:['إدارة المنتجات','أضف منتجاتك وحدّث تفاصيلها وصورها.'],orders:['إدارة الطلبات','راجع بيانات الزبائن وتفاصيل مشترياتهم.'],announcements:['لوحة الإعلانات','انشر تحديثات ورسائل تظهر لزوار المتجر.']};document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(name+'Page').classList.add('active');document.querySelectorAll('.nav-btn[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===name));$('pageTitle').textContent=titles[name][0];$('pageSubtitle').textContent=titles[name][1]}
+function showPage(name){const titles={overview:['نظرة عامة','إدارة متجرك ومتابعة آخر النشاطات من مكان واحد.'],products:['إدارة المنتجات','أضف منتجاتك وحدّث تفاصيلها وصورها.'],orders:['إدارة الطلبات','راجع بيانات الزبائن وتفاصيل مشترياتهم.'],announcements:['لوحة الإعلانات','انشر تحديثات ورسائل تظهر لزوار المتجر.'],coupons:['كوبونات الخصم','أنشئ أكواد الخصم وتابع استخدامها.']};document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(name+'Page').classList.add('active');document.querySelectorAll('.nav-btn[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===name));$('pageTitle').textContent=titles[name][0];$('pageSubtitle').textContent=titles[name][1]}
 function resetForm(){editingId=null;oldImage='';$('name').value='';$('region').value='';$('price').value='';$('description').value='';$('image').value='';$('category').selectedIndex=0;$('save').textContent='حفظ المنتج';$('formTitle').textContent='إضافة منتج جديد';$('productForm').hidden=true;message('')}
 function openForm(){resetForm();$('productForm').hidden=false;$('formTitle').textContent='إضافة منتج جديد';$('save').textContent='حفظ المنتج';$('name').focus();window.scrollTo({top:0,behavior:'smooth'})}
-async function checkAdmin(){const {data,error}=await db.rpc('is_admin');if(error||data!==true){await db.auth.signOut();setLoggedIn(false);loginMessage(error?'تعذر التحقق من الصلاحية: '+error.message:'هذا الحساب ليس لديه صلاحية الأدمن');return false}setLoggedIn(true);loginMessage('');await Promise.all([loadProducts(),loadOrders(),loadAnnouncements()]);return true}
+async function checkAdmin(){const {data,error}=await db.rpc('is_admin');if(error||data!==true){await db.auth.signOut();setLoggedIn(false);loginMessage(error?'تعذر التحقق من الصلاحية: '+error.message:'هذا الحساب ليس لديه صلاحية الأدمن');return false}setLoggedIn(true);loginMessage('');await Promise.all([loadProducts(),loadOrders(),loadAnnouncements(),loadCoupons()]);return true}
 async function login(){const email=$('email').value.trim(),password=$('password').value;if(!email||!password){loginMessage('اكتب البريد وكلمة المرور');return}$('loginBtn').disabled=true;loginMessage('جارٍ تسجيل الدخول...');try{const {error}=await db.auth.signInWithPassword({email,password});if(error)throw error;await checkAdmin()}catch(e){loginMessage('تعذر الدخول: '+e.message)}finally{$('loginBtn').disabled=false}}
 function updateStats(){$('statProducts').textContent=money(productsCache.length);$('statOrders').textContent=money(ordersCache.length);$('statNew').textContent=money(ordersCache.filter(o=>o.status==='new').length);$('statRevenue').textContent=money(ordersCache.reduce((sum,o)=>sum+Number(o.total||0),0))}
 function makeOrderCard(o){const card=document.createElement('article');card.className='order-card';const head=document.createElement('div');head.className='order-head';const id=document.createElement('strong');id.textContent='طلب #'+String(o.id).slice(0,8);const status=document.createElement('select');status.className='status-select';status.setAttribute('aria-label','تغيير حالة الطلب '+String(o.id).slice(0,8));[['new','جديد'],['processing','قيد المعالجة'],['completed','مكتمل'],['cancelled','ملغي']].forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;status.append(option)});status.value=o.status||'new';status.addEventListener('change',()=>updateOrderStatus(o.id,status.value,status));head.append(id,status);card.append(head);const date=document.createElement('p');date.className='muted';date.textContent=new Date(o.created_at).toLocaleString('ar-IQ');card.append(date);for(const [label,value] of [['الاسم',o.customer_name],['الهاتف',o.phone],['العنوان',o.address],['الملاحظات',o.notes||'—']]){const p=document.createElement('p');p.textContent=label+': '+value;card.append(p)}const items=document.createElement('div');items.className='order-items';for(const item of (o.order_items||[])){const p=document.createElement('p');p.textContent=item.product_name+' × '+item.quantity+' — '+money(item.line_total)+' د.ع';items.append(p)}card.append(items);const total=document.createElement('div');total.className='total';const label=document.createElement('span');label.textContent='المجموع';const amount=document.createElement('b');amount.textContent=money(o.total)+' د.ع';total.append(label,amount);card.append(total);return card}
@@ -157,6 +173,52 @@ function editProduct(p){editingId=p.id;oldImage=p.image_url||'';$('name').value=
 async function uploadImage(file){if(!file)return oldImage;if(!file.type.startsWith('image/'))throw new Error('الملف يجب أن يكون صورة');if(file.size>5*1024*1024)throw new Error('حجم الصورة يجب ألا يتجاوز 5MB');const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';const path=crypto.randomUUID()+'.'+ext;const {error}=await db.storage.from('game-images').upload(path,file,{upsert:false,contentType:file.type});if(error)throw error;return db.storage.from('game-images').getPublicUrl(path).data.publicUrl}
 async function saveProduct(){const name=$('name').value.trim(),price=Number($('price').value),file=$('image').files[0];if(!name||!Number.isFinite(price)||price<=0){message('اكتب اسم اللعبة وسعراً صحيحاً');return}$('save').disabled=true;message('جارٍ حفظ المنتج...');try{const image_url=await uploadImage(file);const product={name,category:$('category').value,region:$('region').value.trim()||'عالمي',price,image_url,description:$('description').value.trim()};const result=editingId?await db.from('products').update(product).eq('id',editingId):await db.from('products').insert(product);if(result.error)throw result.error;message('تم حفظ المنتج بنجاح');resetForm();await loadProducts()}catch(e){message('حدث خطأ: '+e.message)}finally{$('save').disabled=false}}
 async function deleteProduct(p){if(!confirm('هل تريد حذف '+p.name+'؟'))return;const {error}=await db.from('products').delete().eq('id',p.id);if(error){alert('تعذر الحذف: '+error.message);return}await loadProducts()}
+
+ 
+let couponsCache=[];
+function renderCoupons(){
+ const box=$('couponsList');box.textContent='';
+ if(!couponsCache.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='لا توجد كوبونات حالياً.';box.append(empty);return}
+ couponsCache.forEach(c=>{
+  const card=document.createElement('article');card.className='announcement-card';
+  const title=document.createElement('h3');title.textContent=c.code;card.append(title);
+  const detail=document.createElement('p');detail.textContent=(c.discount_type==='percent'?money(c.discount_value)+'% خصم':money(c.discount_value)+' د.ع خصم')+' · الحد الأدنى '+money(c.min_order)+' د.ع';card.append(detail);
+  const usage=document.createElement('p');usage.textContent='الاستخدامات: '+money(c.used_count)+(c.max_uses===null?'': ' / '+money(c.max_uses));card.append(usage);
+  const state=document.createElement('span');state.className=c.is_active?'published-pill':'draft-pill';state.textContent=c.is_active?'● مفعّل':'○ متوقف';card.append(state);
+  const actions=document.createElement('div');actions.className='actions';
+  const toggle=document.createElement('button');toggle.textContent=c.is_active?'إيقاف':'تفعيل';toggle.onclick=()=>setCouponActive(c.id,!c.is_active);actions.append(toggle);
+  const del=document.createElement('button');del.className='danger';del.textContent='حذف';del.onclick=()=>deleteCoupon(c.id);actions.append(del);
+  card.append(actions);box.append(card);
+ });
+}
+async function loadCoupons(){
+ const box=$('couponsList');if(box)box.innerHTML='<div class="loading">جارٍ تحميل الكوبونات...</div>';
+ const {data,error}=await db.from('coupons').select('id,code,discount_type,discount_value,min_order,max_uses,used_count,is_active,starts_at,ends_at').order('created_at',{ascending:false});
+ if(error){if(box)box.textContent='تعذر تحميل الكوبونات: '+error.message+' — تأكد من تشغيل coupons.sql.';return}
+ couponsCache=data||[];renderCoupons();
+}
+async function createCoupon(){
+ const code=$('couponCode').value.trim().toUpperCase().replace(/\\s+/g,'');
+ const type=$('couponType').value,value=Number($('couponValue').value),min=Number($('couponMin').value||0);
+ const maxRaw=$('couponMaxUses').value.trim(),max=maxRaw?Number(maxRaw):null;
+ const msg=$('couponMessage'),btn=$('createCoupon');
+ if(!/^[A-Z0-9_-]{3,32}$/.test(code)){msg.textContent='اكتب رمزاً من 3 إلى 32 حرفاً أو رقماً.';return}
+ if(!Number.isFinite(value)||value<=0||(type==='percent'&&value>100)||!Number.isFinite(min)||min<0||(max!==null&&(!Number.isInteger(max)||max<1))){msg.textContent='تحقق من قيمة الخصم والحدود.';return}
+ btn.disabled=true;msg.textContent='جارٍ إنشاء الكوبون...';
+ const {error}=await db.from('coupons').insert({code,discount_type:type,discount_value:value,min_order:min,max_uses:max,is_active:true});
+ if(error)msg.textContent='تعذر إنشاء الكوبون: '+error.message;
+ else{$('couponCode').value='';$('couponValue').value='';$('couponMin').value='0';$('couponMaxUses').value='';msg.textContent='تم إنشاء الكوبون.';await loadCoupons()}
+ btn.disabled=false;
+}
+async function setCouponActive(id,active){
+ const {error}=await db.from('coupons').update({is_active:active}).eq('id',id);
+ if(error){$('couponMessage').textContent='تعذر تحديث الكوبون: '+error.message;return}await loadCoupons();
+}
+async function deleteCoupon(id){
+ if(!confirm('هل تريد حذف هذا الكوبون؟'))return;
+ const {error}=await db.from('coupons').delete().eq('id',id);
+ if(error){$('couponMessage').textContent='تعذر حذف الكوبون: '+error.message;return}await loadCoupons();
+}
 
 let announcementsCache=[];
 function announcementKindName(k){return ({update:'تحديث',offer:'عرض خاص',important:'تنبيه مهم'}[k]||'إعلان')}
@@ -204,8 +266,8 @@ async function publishAnnouncement(){
  btn.disabled=false;btn.textContent='نشر الإعلان';
 }
 
-$('loginBtn').addEventListener('click',login);$('password').addEventListener('keydown',e=>{if(e.key==='Enter')login()});$('save').addEventListener('click',saveProduct);$('cancel').addEventListener('click',resetForm);$('cancelForm').addEventListener('click',resetForm);$('newProduct').addEventListener('click',openForm);$('logout').addEventListener('click',async()=>{await db.auth.signOut();setLoggedIn(false);resetForm();loginMessage('تم تسجيل الخروج')});$('refresh').addEventListener('click',async()=>{await Promise.all([loadProducts(),loadOrders(),loadAnnouncements()])});$('productSearch').addEventListener('input',renderProducts);$('orderSearch').addEventListener('input',renderOrders);$('orderFilter').addEventListener('change',renderOrders);document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.view)));document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
-$('publishAnnouncement').addEventListener('click',publishAnnouncement);$('refreshAnnouncements').addEventListener('click',loadAnnouncements);
+$('loginBtn').addEventListener('click',login);$('password').addEventListener('keydown',e=>{if(e.key==='Enter')login()});$('save').addEventListener('click',saveProduct);$('cancel').addEventListener('click',resetForm);$('cancelForm').addEventListener('click',resetForm);$('newProduct').addEventListener('click',openForm);$('logout').addEventListener('click',async()=>{await db.auth.signOut();setLoggedIn(false);resetForm();loginMessage('تم تسجيل الخروج')});$('refresh').addEventListener('click',async()=>{await Promise.all([loadProducts(),loadOrders(),loadAnnouncements(),loadCoupons()])});$('productSearch').addEventListener('input',renderProducts);$('orderSearch').addEventListener('input',renderOrders);$('orderFilter').addEventListener('change',renderOrders);document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.view)));document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
+$('publishAnnouncement').addEventListener('click',publishAnnouncement);$('refreshAnnouncements').addEventListener('click',loadAnnouncements);$('createCoupon').addEventListener('click',createCoupon);$('refreshCoupons').addEventListener('click',loadCoupons);
 $('today').textContent=new Date().toLocaleDateString('ar-IQ',{weekday:'long',day:'numeric',month:'long'});$('year').textContent=new Date().getFullYear();
 (async()=>{const {data:{session}}=await db.auth.getSession();if(session)await checkAdmin()})();
 </script></body></html>
