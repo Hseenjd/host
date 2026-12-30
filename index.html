@@ -406,7 +406,7 @@ function draw(){const s=$('#cart');s.textContent='';el('button',s,'إغلاق').
  el('p',s,'سيتم حفظ بيانات الطلب في قاعدة بيانات المتجر، ثم يمكنك إرسال تفاصيله عبر واتساب.','privacy-note');
  form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValidity())return;submit.disabled=true;submit.textContent='جارٍ حفظ الطلب...';try{const {data:orderId,error}=await db.rpc('create_store_order',{p_customer_name:customer.value.trim(),p_phone:phone.value.trim(),p_address:address.value.trim(),p_notes:notes.value.trim(),p_items:Array.from(cart,([p,quantity])=>({id:String(p.id),quantity}))});if(error)throw error;if(!orderId)throw new Error('لم يتم استلام رقم الطلب');const msg='مرحباً، تم تسجيل طلبي في المتجر. رقم الطلب: '+orderId+'\\n'+lines.join('\\n')+'\\nالمجموع التقريبي: '+money(total)+'\\nالاسم: '+customer.value.trim()+'\\nالهاتف: '+phone.value.trim()+'\\nالعنوان: '+address.value.trim();form.textContent='';el('h3',form,'تم حفظ طلبك بنجاح');el('p',form,'رقم الطلب: '+orderId);link(form,'إرسال تفاصيل الطلب عبر واتساب',msg,'btn main');cart.clear();drawButtonOnly();}catch(err){submit.disabled=false;submit.textContent='إرسال الطلب وحفظه';el('p',form,'تعذر حفظ الطلب: '+(err.message||'خطأ غير معروف')+' — تأكد من تشغيل ملف orders.sql في Supabase.');}});
 }
-$('#open').onclick=()=>{draw();$('#cart').showModal()};$('#q').oninput=list;list();draw();
+$('#open').onclick=()=>{draw();$('#cart').showModal()};$('#q').oninput=list;list();draw();loadStoreAnnouncements();
 let prompt_;
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 if(standalone)$('#install').hidden=true;
