@@ -100,7 +100,16 @@ img{max-width:100%}
 .status-select{max-width:145px;min-width:115px;min-height:38px;padding:6px 9px;border:1px solid #31506a;border-radius:9px;background:#13263a;color:#a9e7ee;font-size:12px}
 @media(max-width:720px){.order-head{flex-wrap:wrap}.status-select{width:100%;max-width:none;min-height:44px}}
 .coupon-code{font-weight:800;letter-spacing:1px}.status-select{max-width:145px}
-.order-alert{display:none;margin:14px 0;padding:13px 15px;border:1px solid #3987bd;border-radius:14px;background:linear-gradient(110deg,#123b59,#142c48);color:#eaf8ff;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.order-alert.show{display:flex}.order-alert button{min-height:42px;padding:8px 14px;border:1px solid #6ca9d2;border-radius:10px;background:#1d5278;color:white;font-weight:700}@media(max-width:650px){.order-alert{align-items:stretch}.order-alert button{width:100%}}</style></head>
+.order-alert{display:none;margin:14px 0;padding:13px 15px;border:1px solid #3987bd;border-radius:14px;background:linear-gradient(110deg,#123b59,#142c48);color:#eaf8ff;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.order-alert.show{display:flex}.order-alert button{min-height:42px;padding:8px 14px;border:1px solid #6ca9d2;border-radius:10px;background:#1d5278;color:white;font-weight:700}@media(max-width:650px){.order-alert{align-items:stretch}.order-alert button{width:100%}}
+/* تحسين بطاقات الطلبات للجوال */
+.order-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.order-detail-cell{min-width:0;padding:10px;border:1px solid var(--border,#e5e7eb);border-radius:12px;overflow-wrap:anywhere}
+.order-detail-cell small{display:block;margin-bottom:5px;opacity:.7}
+.order-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.order-card-actions .btn{min-height:42px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.order-items>strong{display:block;margin-bottom:8px}
+@media(max-width:520px){.order-detail-grid{grid-template-columns:1fr}.order-card-actions .btn{flex:1 1 42%;}}
+</style></head>
 <body>
 <section id="login" class="login-wrap"><div class="login-card"><div class="login-brand"><div class="brand-mark">H</div><h1>Hseenjd Admin</h1></div><p>مركز إدارة المتجر والتحكم بالطلبات</p><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" placeholder="admin@example.com"><label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" placeholder="••••••••"><button class="btn btn-primary" id="loginBtn">تسجيل الدخول إلى اللوحة</button><p id="loginMsg" role="status"></p><div class="foot">منطقة مخصصة لإدارة المتجر · Hseenjd</div></div></section>
 <div id="dashboard" hidden>
@@ -179,7 +188,36 @@ function startOrderPolling(){
 $('orderAlertOpen').onclick=()=>{showPage('orders');$('orderAlert').classList.remove('show');loadOrders()};
 async function login(){const email=$('email').value.trim(),password=$('password').value;if(!email||!password){loginMessage('اكتب البريد وكلمة المرور');return}$('loginBtn').disabled=true;loginMessage('جارٍ تسجيل الدخول...');try{const {error}=await db.auth.signInWithPassword({email,password});if(error)throw error;await checkAdmin()}catch(e){loginMessage('تعذر الدخول: '+e.message)}finally{$('loginBtn').disabled=false}}
 function updateStats(){$('statProducts').textContent=money(productsCache.length);$('statOrders').textContent=money(ordersCache.length);$('statNew').textContent=money(ordersCache.filter(o=>o.status==='new').length);$('statRevenue').textContent=money(ordersCache.reduce((sum,o)=>sum+Number(o.total||0),0))}
-function makeOrderCard(o){const card=document.createElement('article');card.className='order-card';const head=document.createElement('div');head.className='order-head';const id=document.createElement('strong');id.textContent='طلب #'+String(o.id).slice(0,8);const status=document.createElement('select');status.className='status-select';status.setAttribute('aria-label','تغيير حالة الطلب '+String(o.id).slice(0,8));[['new','جديد'],['processing','قيد المعالجة'],['completed','مكتمل'],['cancelled','ملغي']].forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;status.append(option)});status.value=o.status||'new';status.addEventListener('change',()=>updateOrderStatus(o.id,status.value,status));head.append(id,status);card.append(head);const date=document.createElement('p');date.className='muted';date.textContent=new Date(o.created_at).toLocaleString('ar-IQ');card.append(date);for(const [label,value] of [['الاسم',o.customer_name],['الهاتف',o.phone],['العنوان',o.address],['الملاحظات',o.notes||'—']]){const p=document.createElement('p');p.textContent=label+': '+value;card.append(p)}const items=document.createElement('div');items.className='order-items';for(const item of (o.order_items||[])){const p=document.createElement('p');p.textContent=item.product_name+' × '+item.quantity+' — '+money(item.line_total)+' د.ع';items.append(p)}card.append(items);const total=document.createElement('div');total.className='total';const label=document.createElement('span');label.textContent='المجموع';const amount=document.createElement('b');amount.textContent=money(o.total)+' د.ع';total.append(label,amount);card.append(total);return card}
+async function copyOrderValue(value,label){
+ try{
+  if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(String(value||''));alert('تم نسخ '+label)}
+  else{const field=document.createElement('textarea');field.value=String(value||'');field.style.position='fixed';field.style.opacity='0';document.body.append(field);field.select();const ok=document.execCommand('copy');field.remove();alert(ok?'تم نسخ '+label:'تعذر النسخ؛ انسخه يدوياً')}
+ }catch(e){alert('تعذر النسخ؛ انسخه يدوياً')}
+}
+function makeOrderCard(o){
+ const card=document.createElement('article');card.className='order-card';
+ const head=document.createElement('div');head.className='order-head';
+ const id=document.createElement('strong');const fullId=String(o.id);id.textContent='طلب #'+fullId.slice(0,8);
+ const status=document.createElement('select');status.className='status-select';status.setAttribute('aria-label','تغيير حالة الطلب '+fullId.slice(0,8));
+ [['new','جديد'],['processing','قيد المعالجة'],['completed','مكتمل'],['cancelled','ملغي']].forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;status.append(option)});
+ status.value=o.status||'new';status.addEventListener('change',()=>updateOrderStatus(o.id,status.value,status));head.append(id,status);card.append(head);
+ const date=document.createElement('p');date.className='muted';date.textContent='تاريخ الطلب: '+(o.created_at?new Date(o.created_at).toLocaleString('ar-IQ'):'غير متوفر');card.append(date);
+ const details=document.createElement('div');details.className='order-detail-grid';
+ for(const [label,value] of [['اسم الزبون',o.customer_name],['رقم الهاتف',o.phone],['العنوان',o.address],['ملاحظات الزبون',o.notes||'لا توجد']]){
+  const cell=document.createElement('div');cell.className='order-detail-cell';const caption=document.createElement('small');caption.textContent=label;const valueEl=document.createElement('div');valueEl.textContent=value||'—';cell.append(caption,valueEl);details.append(cell);
+ }
+ card.append(details);
+ const actions=document.createElement('div');actions.className='order-card-actions';
+ if(o.phone){const call=document.createElement('a');call.className='btn btn-ghost btn-small';call.href='tel:'+String(o.phone).replace(/[^+\d]/g,'');call.textContent='اتصال بالزبون';actions.append(call);
+ const phoneCopy=document.createElement('button');phoneCopy.type='button';phoneCopy.className='btn btn-ghost btn-small';phoneCopy.textContent='نسخ الهاتف';phoneCopy.onclick=()=>copyOrderValue(o.phone,'رقم الهاتف');actions.append(phoneCopy)}
+ const idCopy=document.createElement('button');idCopy.type='button';idCopy.className='btn btn-ghost btn-small';idCopy.textContent='نسخ رقم الطلب';idCopy.onclick=()=>copyOrderValue(fullId,'رقم الطلب');actions.append(idCopy);card.append(actions);
+ const items=document.createElement('div');items.className='order-items';const itemsTitle=document.createElement('strong');itemsTitle.textContent='المنتجات المطلوبة';items.append(itemsTitle);
+ const orderItems=Array.isArray(o.order_items)?o.order_items:[];
+ if(!orderItems.length){const empty=document.createElement('p');empty.textContent='تفاصيل المنتجات غير متوفرة';items.append(empty)}
+ for(const item of orderItems){const p=document.createElement('p');p.textContent=(item.product_name||'منتج')+' × '+item.quantity+' — '+money(item.line_total)+' د.ع';items.append(p)}
+ card.append(items);
+ const total=document.createElement('div');total.className='total';const label=document.createElement('span');label.textContent='المجموع النهائي';const amount=document.createElement('b');amount.textContent=money(o.total)+' د.ع';total.append(label,amount);card.append(total);return card
+}
 
 async function updateOrderStatus(orderId,nextStatus,control){
  control.disabled=true;
