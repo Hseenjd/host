@@ -30,3 +30,7 @@ Run `bash harden-audit.sh audit` as an unprivileged user first. It is read-only.
 This is a login shell, not a complete integration with the Hseenjd Supabase admin panel. It does not implement store actions, Supabase authorization, MFA/passkeys, WAF, DDoS filtering, malware scanning, or encrypted off-site backups. Enforce authorization in every server/API operation and in Supabase Row Level Security. Never put Supabase service-role keys or server secrets in browser code or Git.
 
 Do not claim the site is “unhackable”. Have the deployed host reviewed and test backup restoration before relying on it. Do not run automatic firewall or SSH changes on a remote server without console access and a tested rollback plan.
+
+
+## Hseenjd storefront integration warning
+The current `admin.html` uses Supabase Auth `signInWithPassword` and checks the `is_admin()` RPC before loading the dashboard. This standalone PHP login does **not** protect that existing page and must not be treated as a drop-in replacement. For the live GitHub Pages + Supabase site, the effective security boundary is Supabase Auth, correctly restricted `is_admin()` function permissions, Row Level Security policies on every table, and Storage policies. Keep the publishable key public by design; never expose a service-role/secret key. Enable MFA for the administrator in Supabase Auth settings and review `security-audit.sql` and `security-hardening.sql` before applying anything. Do not run the SQL migration blindly: it assumes all referenced tables, sequences, and RPC signatures already exist.
