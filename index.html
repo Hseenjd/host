@@ -1306,7 +1306,7 @@ async function applyCustomerSession(session){
   catch(error){console.error('Favorite sync failed',error);accountMessage('تم تسجيل الدخول، لكن تعذرت مزامنة المفضلة: '+friendlyAuthError(error),true);}
  }else{favoriteIds=readFavorites();list();renderFavorites();}
 }
-$('#accountButton').onclick=()=>{accountStatus.hidden=true;updateAccountUI();accountDialog.showModal()};
+$('#accountButton').onclick=()=>{accountStatus.hidden=true;updateAccountUI();accountDialog.showModal();if(currentCustomer)loadCustomerNotifications()};
 $('#accountClose').onclick=()=>accountDialog.close();
 $('#accountForm').addEventListener('submit',async event=>{
  event.preventDefault();if(!db){accountMessage('الاتصال بقاعدة البيانات غير متاح.',true);return}
@@ -1386,6 +1386,7 @@ $('#accountOrders').onclick=async()=>{
 if(db?.auth){
  db.auth.getSession().then(({data,error})=>{if(error)throw error;return applyCustomerSession(data.session)}).catch(error=>{console.error('Session restore failed',error);});
  db.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>applyCustomerSession(session),0)});
+ setInterval(()=>{if(currentCustomer&&accountDialog.open)loadCustomerNotifications()},30000);
 }
 
 function drawButtonOnly(){let n=0;for(const quantity of cart.values())n+=quantity;$('#open').textContent='السلة ('+n+')'}
