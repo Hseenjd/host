@@ -104,7 +104,7 @@ img{max-width:100%}
 <body>
 <section id="login" class="login-wrap"><div class="login-card"><div class="login-brand"><div class="brand-mark">H</div><h1>Hseenjd Admin</h1></div><p>مركز إدارة المتجر والتحكم بالطلبات</p><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" placeholder="admin@example.com"><label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" placeholder="••••••••"><button class="btn btn-primary" id="loginBtn">تسجيل الدخول إلى اللوحة</button><p id="loginMsg" role="status"></p><div class="foot">منطقة مخصصة لإدارة المتجر · Hseenjd</div></div></section>
 <div id="dashboard" hidden>
-<aside class="sidebar"><div class="brand"><div class="brand-mark">H</div><div><strong>HSEENJD</strong><small>STORE CONTROL CENTER</small></div></div><div class="nav-area"><div class="nav-label">القائمة الرئيسية</div><button class="nav-btn active" data-view="overview"><span class="ico">⌂</span>الرئيسية</button><button class="nav-btn" data-view="products"><span class="ico">▣</span>المنتجات</button><button class="nav-btn" data-view="orders"><span class="ico">▤</span>الطلبات</button><button class="nav-btn" data-view="announcements"><span class="ico">◉</span>الإعلانات</button><button class="nav-btn" data-view="coupons"><span class="ico">％</span>كوبونات الخصم</button></div><div class="side-bottom"><div class="admin-chip"><div class="avatar">A</div><div><strong style="font-size:12px">مدير المتجر</strong><div class="muted">صلاحية مسؤول</div></div></div><button class="nav-btn" id="logout"><span class="ico">⇥</span>تسجيل الخروج</button></div></aside>
+<aside class="sidebar"><div class="brand"><div class="brand-mark">H</div><div><strong>HSEENJD</strong><small>STORE CONTROL CENTER</small></div></div><div class="nav-area"><div class="nav-label">القائمة الرئيسية</div><button class="nav-btn active" data-view="overview"><span class="ico">⌂</span>الرئيسية</button><button class="nav-btn" data-view="products"><span class="ico">▣</span>المنتجات</button><button class="nav-btn" data-view="orders"><span class="ico">▤</span>الطلبات</button><button class="nav-btn" data-view="announcements"><span class="ico">◉</span>الإعلانات</button><button class="nav-btn" data-view="coupons"><span class="ico">％</span>كوبونات الخصم</button><button class="nav-btn" data-view="reviews"><span class="ico">★</span>تقييمات المنتجات</button></div><div class="side-bottom"><div class="admin-chip"><div class="avatar">A</div><div><strong style="font-size:12px">مدير المتجر</strong><div class="muted">صلاحية مسؤول</div></div></div><button class="nav-btn" id="logout"><span class="ico">⇥</span>تسجيل الخروج</button></div></aside>
 <main class="main"><header class="topbar"><div><div class="eyebrow">HSEENJD / ADMINISTRATION</div><h1 id="pageTitle">نظرة عامة</h1><p id="pageSubtitle">إدارة متجرك ومتابعة آخر النشاطات من مكان واحد.</p></div><div class="top-actions"><span class="date-chip" id="today"></span><button class="soft-btn" id="refresh">↻ تحديث البيانات</button></div></header>
 <div id="orderAlert" class="order-alert" role="status" aria-live="polite"><strong id="orderAlertText">وصل طلب جديد</strong><button type="button" id="orderAlertOpen">عرض الطلبات</button></div>
 <section class="page active" id="overviewPage"><div class="welcome"><div class="welcome-mark">✦</div><div class="eyebrow">مرحباً بك في لوحة التحكم</div><h2>كل شيء تحت السيطرة.</h2><p>تابع المنتجات والطلبات ونظّم متجرك بسهولة.</p></div><div class="stats"><div class="stat"><div class="stat-top"><span>إجمالي المنتجات</span><span class="stat-icon">▣</span></div><strong id="statProducts">—</strong><small>منتج في المتجر</small></div><div class="stat"><div class="stat-top"><span>إجمالي الطلبات</span><span class="stat-icon">▤</span></div><strong id="statOrders">—</strong><small>طلب مسجل</small></div><div class="stat"><div class="stat-top"><span>طلبات جديدة</span><span class="stat-icon">✧</span></div><strong id="statNew">—</strong><small>تحتاج إلى المتابعة</small></div><div class="stat"><div class="stat-top"><span>قيمة الطلبات</span><span class="stat-icon">◈</span></div><strong id="statRevenue">—</strong><small>مجموع الطلبات المسجلة · د.ع</small></div></div><div class="section-head"><div><h2>اختصارات سريعة</h2><p>انتقل مباشرة إلى القسم المطلوب.</p></div></div><div class="quick-grid"><button class="quick" data-go="products"><div><b>إدارة المنتجات</b><small>إضافة وتعديل وحذف الألعاب</small></div><span>↙</span></button><button class="quick" data-go="orders"><div><b>متابعة الطلبات</b><small>عرض تفاصيل طلبات الزبائن</small></div><span>↙</span></button></div><div class="section-head"><div><h2>أحدث الطلبات</h2><p>آخر الطلبات التي وصلت إلى المتجر.</p></div><button class="btn btn-ghost btn-small" data-go="orders">عرض الكل</button></div><div id="recentOrders" class="order-list"><div class="loading">جارٍ تحميل البيانات...</div></div></section>
@@ -138,6 +138,7 @@ img{max-width:100%}
 <div class="section-head"><div><h2>الكوبونات الحالية</h2><p>فعّل الكوبون أو أوقفه أو احذفه.</p></div><button class="soft-btn" id="refreshCoupons">↻ تحديث</button></div>
 <div id="couponsList"><div class="loading">جارٍ تحميل الكوبونات...</div></div>
 </section>
+<section class="page" id="reviewsPage"><div class="section-head"><div><h2>تقييمات المنتجات</h2><p>راجع تقييمات الزبائن ووافق على المناسب منها قبل نشره.</p></div><button class="soft-btn" id="refreshReviews">↻ تحديث</button></div><div class="toolbar"><select id="reviewFilter" style="width:auto;min-width:145px"><option value="pending">بانتظار المراجعة</option><option value="approved">منشورة</option><option value="rejected">مرفوضة</option><option value="all">الكل</option></select><span class="muted" id="reviewCount"></span></div><div id="reviewsList" class="order-list"><div class="loading">جارٍ تحميل التقييمات...</div></div></section>
 <div class="foot">Hseenjd Store © <span id="year"></span> · لوحة الإدارة</div></main></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -150,10 +151,10 @@ const money=n=>Number(n||0).toLocaleString('ar-IQ');
 const statusName=s=>({new:'جديد',processing:'قيد المعالجة',completed:'مكتمل',cancelled:'ملغي'}[s]||s);
 function message(t){$('msg').textContent=t}function loginMessage(t){$('loginMsg').textContent=t}
 function setLoggedIn(v){$('login').hidden=v;$('dashboard').hidden=!v}
-function showPage(name){const titles={overview:['نظرة عامة','إدارة متجرك ومتابعة آخر النشاطات من مكان واحد.'],products:['إدارة المنتجات','أضف منتجاتك وحدّث تفاصيلها وصورها.'],orders:['إدارة الطلبات','راجع بيانات الزبائن وتفاصيل مشترياتهم.'],announcements:['لوحة الإعلانات','انشر تحديثات ورسائل تظهر لزوار المتجر.'],coupons:['كوبونات الخصم','أنشئ أكواد الخصم وتابع استخدامها.']};document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(name+'Page').classList.add('active');document.querySelectorAll('.nav-btn[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===name));$('pageTitle').textContent=titles[name][0];$('pageSubtitle').textContent=titles[name][1]}
+function showPage(name){const titles={overview:['نظرة عامة','إدارة متجرك ومتابعة آخر النشاطات من مكان واحد.'],products:['إدارة المنتجات','أضف منتجاتك وحدّث تفاصيلها وصورها.'],orders:['إدارة الطلبات','راجع بيانات الزبائن وتفاصيل مشترياتهم.'],announcements:['لوحة الإعلانات','انشر تحديثات ورسائل تظهر لزوار المتجر.'],coupons:['كوبونات الخصم','أنشئ أكواد الخصم وتابع استخدامها.'],reviews:['تقييمات المنتجات','راجع آراء الزبائن وأدر نشرها.']};document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(name+'Page').classList.add('active');document.querySelectorAll('.nav-btn[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===name));$('pageTitle').textContent=titles[name][0];$('pageSubtitle').textContent=titles[name][1]}
 function resetForm(){editingId=null;oldImage='';$('name').value='';$('region').value='';$('price').value='';$('description').value='';$('image').value='';$('category').selectedIndex=0;$('save').textContent='حفظ المنتج';$('formTitle').textContent='إضافة منتج جديد';$('productForm').hidden=true;message('')}
 function openForm(){resetForm();$('productForm').hidden=false;$('formTitle').textContent='إضافة منتج جديد';$('save').textContent='حفظ المنتج';$('name').focus();window.scrollTo({top:0,behavior:'smooth'})}
-async function checkAdmin(){const {data,error}=await db.rpc('is_admin');if(error||data!==true){await db.auth.signOut();setLoggedIn(false);loginMessage(error?'تعذر التحقق من الصلاحية: '+error.message:'هذا الحساب ليس لديه صلاحية الأدمن');return false}setLoggedIn(true);loginMessage('');await Promise.all([loadProducts(),loadOrders(),loadAnnouncements(),loadCoupons()]);knownOrderIds=new Set(ordersCache.map(o=>String(o.id)));startOrderPolling();return true}
+async function checkAdmin(){const {data,error}=await db.rpc('is_admin');if(error||data!==true){await db.auth.signOut();setLoggedIn(false);loginMessage(error?'تعذر التحقق من الصلاحية: '+error.message:'هذا الحساب ليس لديه صلاحية الأدمن');return false}setLoggedIn(true);loginMessage('');await Promise.all([loadProducts(),loadOrders(),loadAnnouncements(),loadCoupons(),loadReviews()]);knownOrderIds=new Set(ordersCache.map(o=>String(o.id)));startOrderPolling();return true}
 function showOrderAlert(count){$('orderAlertText').textContent=count===1?'وصل طلب جديد إلى المتجر.':'وصلت '+money(count)+' طلبات جديدة إلى المتجر.';$('orderAlert').classList.add('show')}
 function startOrderPolling(){if(orderPollTimer)clearInterval(orderPollTimer);orderPollTimer=setInterval(async()=>{if($('dashboard').hidden)return;const {data,error}=await db.from('orders').select('id,created_at').order('created_at',{ascending:false}).limit(30);if(error){console.warn('Order notification check failed',error);return}const fresh=(data||[]).filter(o=>!knownOrderIds.has(String(o.id)));(data||[]).forEach(o=>knownOrderIds.add(String(o.id)));if(fresh.length)showOrderAlert(fresh.length)},30000)}
 $('orderAlertOpen').onclick=()=>{showPage('orders');$('orderAlert').classList.remove('show');loadOrders()};
@@ -179,6 +180,37 @@ async function saveProduct(){const name=$('name').value.trim(),price=Number($('p
 async function deleteProduct(p){if(!confirm('هل تريد حذف '+p.name+'؟'))return;const {error}=await db.from('products').delete().eq('id',p.id);if(error){alert('تعذر الحذف: '+error.message);return}await loadProducts()}
 
  
+let reviewsCache=[];
+function renderReviews(){
+ const filter=$('reviewFilter').value,items=reviewsCache.filter(r=>filter==='all'||r.status===filter),box=$('reviewsList');box.textContent='';$('reviewCount').textContent=money(items.length)+' تقييم';
+ if(!items.length){box.innerHTML='<div class="empty">لا توجد تقييمات في هذا القسم.</div>';return}
+ items.forEach(r=>{
+  const card=document.createElement('article');card.className='order-card';
+  const title=document.createElement('strong');title.textContent='المنتج: '+r.product_id+' · '+('★'.repeat(Number(r.rating))+'☆'.repeat(5-Number(r.rating)));
+  const body=document.createElement('p');body.textContent=r.review_text;
+  const meta=document.createElement('small');meta.className='muted';meta.textContent='الحالة: '+({pending:'بانتظار المراجعة',approved:'منشور',rejected:'مرفوض'}[r.status]||r.status)+' · '+new Date(r.created_at).toLocaleString('ar-IQ');
+  const actions=document.createElement('div');actions.className='product-actions';
+  [['approved','موافقة'],['rejected','رفض'],['pending','إرجاع للمراجعة']].forEach(([status,label])=>{const b=document.createElement('button');b.className='btn btn-ghost btn-small';b.textContent=label;b.disabled=r.status===status;b.onclick=()=>moderateReview(r.id,status,b);actions.append(b)});
+  const remove=document.createElement('button');remove.className='btn btn-danger btn-small';remove.textContent='حذف';remove.onclick=()=>deleteReview(r.id);actions.append(remove);
+  card.append(title,body,meta,actions);box.append(card);
+ });
+}
+async function loadReviews(){
+ $('reviewsList').innerHTML='<div class="loading">جارٍ تحميل التقييمات...</div>';
+ const {data,error}=await db.from('product_reviews').select('id,product_id,rating,review_text,status,created_at').order('created_at',{ascending:false}).limit(200);
+ if(error){$('reviewsList').textContent='تعذر تحميل التقييمات: '+error.message+' — تأكد من تشغيل product-reviews.sql.';return}
+ reviewsCache=data||[];renderReviews();
+}
+async function moderateReview(id,status,button){
+ button.disabled=true;const {error}=await db.from('product_reviews').update({status}).eq('id',id);
+ if(error){alert('تعذر تحديث التقييم: '+error.message);button.disabled=false;return}
+ await loadReviews();
+}
+async function deleteReview(id){
+ if(!confirm('هل تريد حذف هذا التقييم نهائياً؟'))return;
+ const {error}=await db.from('product_reviews').delete().eq('id',id);
+ if(error){alert('تعذر حذف التقييم: '+error.message);return}await loadReviews();
+}
 let couponsCache=[];
 function renderCoupons(){
  const box=$('couponsList');box.textContent='';
@@ -271,7 +303,7 @@ async function publishAnnouncement(){
 }
 
 $('loginBtn').addEventListener('click',login);$('password').addEventListener('keydown',e=>{if(e.key==='Enter')login()});$('save').addEventListener('click',saveProduct);$('cancel').addEventListener('click',resetForm);$('cancelForm').addEventListener('click',resetForm);$('newProduct').addEventListener('click',openForm);$('logout').addEventListener('click',async()=>{if(orderPollTimer){clearInterval(orderPollTimer);orderPollTimer=null}knownOrderIds.clear();$('orderAlert').classList.remove('show');await db.auth.signOut();setLoggedIn(false);resetForm();loginMessage('تم تسجيل الخروج')});$('refresh').addEventListener('click',async()=>{await Promise.all([loadProducts(),loadOrders(),loadAnnouncements(),loadCoupons()])});$('productSearch').addEventListener('input',renderProducts);$('orderSearch').addEventListener('input',renderOrders);$('orderFilter').addEventListener('change',renderOrders);document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.view)));document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
-$('publishAnnouncement').addEventListener('click',publishAnnouncement);$('refreshAnnouncements').addEventListener('click',loadAnnouncements);$('createCoupon').addEventListener('click',createCoupon);$('refreshCoupons').addEventListener('click',loadCoupons);
+$('publishAnnouncement').addEventListener('click',publishAnnouncement);$('refreshAnnouncements').addEventListener('click',loadAnnouncements);$('createCoupon').addEventListener('click',createCoupon);$('refreshCoupons').addEventListener('click',loadCoupons);$('refreshReviews').addEventListener('click',loadReviews);$('reviewFilter').addEventListener('change',renderReviews);
 $('today').textContent=new Date().toLocaleDateString('ar-IQ',{weekday:'long',day:'numeric',month:'long'});$('year').textContent=new Date().getFullYear();
 (async()=>{const {data:{session}}=await db.auth.getSession();if(session)await checkAdmin()})();
 </script></body></html>
