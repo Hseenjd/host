@@ -1054,6 +1054,19 @@ dialog{overscroll-behavior:contain}
  #productDetail,#announcementPopup{max-height:88vh}
 }
 
+
+/* Order tracking */
+.tracking-panel{max-width:760px;padding:20px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#132238,#101a29)}
+.tracking-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
+.tracking-form label{grid-column:1/-1;color:var(--muted);font-size:12px}
+.tracking-form input{width:100%;min-width:0;min-height:48px;font-size:16px;direction:ltr;text-align:left}
+.tracking-form button{min-height:48px}
+.tracking-result{margin-top:14px;padding:14px;border-radius:11px;background:#0b1524;border:1px solid #293d56;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.tracking-result h3{font-size:15px;color:var(--text);margin-bottom:7px}
+.tracking-result .tracking-state{display:inline-flex;margin:5px 0;padding:5px 11px;border-radius:30px;background:#1b3c50;color:#8fe1ed}
+.tracking-result ul{padding:8px 20px 0 0}
+.tracking-result li{margin:4px 0}
+@media(max-width:650px){.tracking-panel{padding:13px}.tracking-form{grid-template-columns:1fr}.tracking-form label{grid-column:1}.tracking-form button{width:100%}}
 </style></head><body>
 <header><div class="wrap"><a class="logo" href="#" aria-label="نبض - الصفحة الرئيسية">نبض <span>متجر الألعاب الرقمية</span></a><nav class="nav-links" id="mainNav"><a href="#store">المتجر</a><a href="#how">طريقة الشراء</a><a href="#faq">الأسئلة الشائعة</a><a href="#team">فريق العمل</a></nav><div class="header-actions"><button id="menuToggle" class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button><button id="notificationsButton" class="notifications-button" type="button" aria-label="فتح الإشعارات" aria-haspopup="dialog" aria-controls="announcementsDialog"><span class="notification-bell">🔔</span><span class="notification-label">الإشعارات</span><span id="notificationCount" class="notification-count" hidden>0</span></button><button id="themeToggle" class="theme-toggle" type="button" aria-label="تفعيل الوضع الفاتح"><span class="theme-icon">☀</span><span class="theme-label">الوضع الفاتح</span></button><button id="install">تنزيل التطبيق</button><button id="open" class="cart-btn">السلة (0)</button></div></div></header>
 <div class="announcement-board" id="announcementBoard" aria-live="polite"></div>
@@ -1062,6 +1075,17 @@ dialog{overscroll-behavior:contain}
 <main class="wrap"><section class="section" id="store"><div class="section-head"><div><span class="section-kicker">DISCOVER</span><h2>اختر منصّتك المفضلة</h2><p>ابدأ من القسم المناسب لك واكتشف المنتجات المتوفرة.</p></div></div><div class="cats" id="cats"></div></section>
 <section class="section"><div class="section-head"><div><span class="section-kicker">OUR COLLECTION</span><h2>مختارات نبض الرقمية</h2><p>تصفّح المجموعة، افتح التفاصيل، واختر ما يناسبك.</p></div></div><input id="q" placeholder="⌕  ابحث عن لعبة أو منتج..." aria-label="ابحث عن منتج"><div id="list"></div></section>
 <section class="section" id="how"><div class="section-head"><div><span class="section-kicker">HOW TO ORDER</span><h2>تجربة شراء واضحة</h2><p>من اكتشاف المنتج إلى إرسال الطلب، كل شيء بخطوات بسيطة.</p></div></div><div class="steps"><div><span>01</span><h3>اختر المنتج</h3>تصفح الأقسام وافتح تفاصيل اللعبة التي تريدها ثم أضفها إلى السلة.</div><div><span>02</span><h3>أرسل طلبك</h3>أدخل بيانات التواصل والعنوان، وسيتم حفظ الطلب في قاعدة البيانات.</div><div><span>03</span><h3>تواصل واستلم</h3>أرسل تفاصيل طلبك عبر واتساب واتبع تعليمات المتجر لإكماله.</div></div></section>
+<section class="section" id="track-order">
+<div class="section-head"><div><span class="section-kicker">ORDER STATUS</span><h2>تابع طلبك</h2><p>أدخل رقم الطلب الذي ظهر لك بعد إتمام الطلب.</p></div></div>
+<div class="tracking-panel">
+<form id="trackOrderForm" class="tracking-form">
+<label for="trackOrderId">رقم الطلب</label>
+<input id="trackOrderId" type="text" inputmode="text" autocomplete="off" placeholder="الصق رقم الطلب هنا" maxlength="36" required>
+<button class="btn main" id="trackOrderButton" type="submit">عرض حالة الطلب</button>
+</form>
+<div id="trackOrderResult" class="tracking-result" role="status" aria-live="polite">رقم الطلب هو رمز المتابعة الخاص بك. لا تشارك بياناتك الشخصية هنا.</div>
+</div>
+</section>
 <section class="section" id="faq"><div class="section-head"><div><span class="section-kicker">HELP CENTER</span><h2>الأسئلة الشائعة</h2></div></div><div class="faq-grid"><details><summary>هل يعمل الكود في كل الدول؟</summary><p>راجع المنطقة المكتوبة على المنتج قبل الطلب، لأن بعض الأكواد تكون مخصصة لمنطقة معينة.</p></details><details><summary>كيف أرسل طلبي؟</summary><p>أضف المنتجات إلى السلة، وأكمل بيانات الطلب، ثم أرسل تفاصيله عبر واتساب.</p></details><details><summary>هل يمكنني معرفة تفاصيل اللعبة؟</summary><p>اضغط على بطاقة المنتج لعرض الوصف والسعر والمنطقة قبل إضافته إلى السلة.</p></details><details><summary>كيف أثبت المتجر على هاتفي؟</summary><p>اضغط «تنزيل التطبيق» واتبع التعليمات المناسبة لجهازك.</p></details></div></section>
 <section class="section team-section" id="team"><div class="section-head"><div><span class="section-kicker">فريق التطوير</span><h2>المبرمجون وصنّاع التجربة</h2><p>تعرف على فريق التطوير والإبداع خلف متجر نبض.</p></div></div><div class="creator-grid"><article class="creator-card creator-main"><div class="creator-kicker">01 / FOUNDER & LEAD DEVELOPER</div><div class="creator-identity"><div class="creator-avatar creator-avatar-symbol" aria-hidden="true"><span class="avatar-orbit"></span><span class="avatar-core"></span></div><div><h3>حسين محمود</h3><p>صاحب المشروع · المبرمج والمطوّر الرئيسي</p></div></div><p class="creator-bio">مسؤول عن بناء المتجر وتطوير الواجهة وربط الخدمات والأنظمة.</p><div class="creator-skills"><span>برمجة الويب</span><span>تطوير الواجهة</span><span>قواعد البيانات</span><span>إدارة المشروع</span></div><div class="creator-foot"><span>LEAD DEVELOPER</span><span class="creator-foot-mark">01</span></div></article><article class="creator-card"><div class="creator-kicker">02 / GAME CREATION</div><div class="creator-identity"><div class="creator-avatar creator-avatar-alt creator-avatar-symbol" aria-hidden="true"><span class="avatar-orbit"></span><span class="avatar-core"></span></div><div><h3>أحمد علي</h3><p>مطوّر الألعاب</p></div></div><p class="creator-bio">يهتم بتطوير الألعاب وتجربة اللعب والإبداع التقني.</p><div class="creator-skills"><span>تطوير الألعاب</span><span>تجربة اللعب</span><span>الإبداع التقني</span></div><div class="creator-foot"><span>GAME DEVELOPER</span><span class="creator-foot-mark">02</span></div></article></div></section></main>
 <footer><div class="wrap"><span>نبض · متجر الألعاب الرقمية © <span id="year"></span></span><span>للتواصل عبر واتساب: <bdi>0771 275 0497</bdi></span></div></footer>
@@ -1199,6 +1223,37 @@ function draw(){const s=$('#cart');s.textContent='';el('button',s,'إغلاق').
  form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValidity())return;submit.disabled=true;submit.textContent='جارٍ حفظ الطلب...';try{const {data:orderId,error}=await db.rpc('create_store_order',{p_customer_name:customer.value.trim(),p_phone:phone.value.trim(),p_address:address.value.trim(),p_notes:notes.value.trim(),p_items:Array.from(cart,([p,quantity])=>({id:String(p.id),quantity}))});if(error)throw error;if(!orderId)throw new Error('لم يتم استلام رقم الطلب');const msg='مرحباً، تم تسجيل طلبي في المتجر. رقم الطلب: '+orderId+'\\n'+lines.join('\\n')+'\\nالمجموع التقريبي: '+money(total)+'\\nالاسم: '+customer.value.trim()+'\\nالهاتف: '+phone.value.trim()+'\\nالعنوان: '+address.value.trim();form.textContent='';el('h3',form,'تم حفظ طلبك بنجاح');el('p',form,'رقم الطلب: '+orderId);link(form,'إرسال تفاصيل الطلب عبر واتساب',msg,'btn main');cart.clear();drawButtonOnly();}catch(err){submit.disabled=false;submit.textContent='إرسال الطلب وحفظه';el('p',form,'تعذر حفظ الطلب: '+(err.message||'خطأ غير معروف')+' — تأكد من تشغيل ملف orders.sql في Supabase.');}});
 }
 $('#open').onclick=()=>{draw();$('#cart').showModal()};$('#q').oninput=list;list();draw();loadStoreAnnouncements();
+
+const orderStatusLabels={new:'جديد',processing:'قيد المعالجة',completed:'مكتمل',cancelled:'ملغي'};
+function renderTrackedOrder(order){
+ const box=$('#trackOrderResult');box.textContent='';
+ const heading=el('h3',box,'طلبك موجود في النظام');
+ el('p',box,'رقم الطلب: '+order.id);
+ const state=el('span',box,orderStatusLabels[order.status]||order.status,'tracking-state');
+ el('p',box,'تاريخ الطلب: '+new Date(order.created_at).toLocaleString('ar-IQ'));
+ el('p',box,'المجموع: '+money(Number(order.total||0)));
+ if(Array.isArray(order.items)&&order.items.length){
+  const list=el('ul',box);
+  order.items.forEach(item=>el('li',list,(item.product_name||'منتج')+' × '+item.quantity));
+ }
+}
+$('#trackOrderForm').addEventListener('submit',async event=>{
+ event.preventDefault();
+ const input=$('#trackOrderId'),button=$('#trackOrderButton'),box=$('#trackOrderResult');
+ const id=input.value.trim();
+ if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)){
+  box.textContent='رقم الطلب غير صحيح. انسخ رقم الطلب كاملاً كما ظهر بعد الإرسال.';return;
+ }
+ button.disabled=true;button.textContent='جارٍ البحث...';box.textContent='جارٍ التحقق من رقم الطلب...';
+ try{
+  const {data,error}=await db.rpc('track_store_order',{p_order_id:id});
+  if(error)throw error;
+  if(!data){box.textContent='لم نعثر على طلب بهذا الرقم. تحقق من الرقم وحاول مرة ثانية.';return}
+  renderTrackedOrder(data);
+ }catch(error){box.textContent='تعذر جلب حالة الطلب حالياً: '+(error.message||'خطأ في الاتصال')+'. إذا لم تُشغّل order-tracking.sql في Supabase، شغّله أولاً.'}
+ finally{button.disabled=false;button.textContent='عرض حالة الطلب'}
+});
+
 let prompt_;
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 if(standalone)$('#install').hidden=true;
