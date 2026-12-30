@@ -1097,7 +1097,7 @@ dialog{overscroll-behavior:contain}
 <div id="toast" role="status" aria-live="polite" aria-atomic="true"><span class="toast-mark">✓</span><span><strong>تمت الإضافة إلى السلة</strong><small id="toast-message">يمكنك متابعة التسوق أو فتح السلة.</small></span></div>
 <dialog id="announcementsDialog" class="announcements-dialog"><div class="notifications-heading"><div><span class="announcement-popup-kicker">NABD STORE · NOTIFICATIONS</span><h2>الإشعارات والإعلانات</h2><p>آخر أخبار وتحديثات متجر نبض.</p></div><button type="button" id="closeAnnouncements" class="notification-close" aria-label="إغلاق">✕</button></div><div id="announcementList" class="announcement-list"><p class="notifications-empty">جارٍ تحميل الإعلانات...</p></div></dialog>
 <dialog id="announcementPopup"><div class="announcement-popup-kicker">HSEENJD STORE · UPDATE</div><h2 id="announcementPopupTitle"></h2><p id="announcementPopupBody"></p><div class="announcement-popup-actions"><button type="button" class="main" id="closeAnnouncementPopup">حسناً، فهمت</button></div></dialog>
-<dialog id="accountDialog" class="account-dialog" aria-labelledby="accountTitle"><button type="button" id="accountClose" aria-label="إغلاق">إغلاق</button><span class="section-kicker">NABD CUSTOMER ACCOUNT</span><h2 id="accountTitle">حسابك في نبض</h2><p id="accountIntro">أنشئ حساباً لحفظ مفضلتك ومتابعة طلباتك من أي جهاز.</p><form id="accountForm" class="account-form"><label>البريد الإلكتروني<input id="accountEmail" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com"></label><label>كلمة المرور<input id="accountPassword" type="password" autocomplete="current-password" required minlength="8" maxlength="72" placeholder="8 أحرف على الأقل"></label><div class="account-actions"><button class="main" id="accountSubmit" type="submit">تسجيل الدخول</button><button type="button" id="accountSignup">إنشاء حساب</button></div></form><div id="accountStatus" class="account-status" role="status" aria-live="polite" hidden></div><section id="accountSignedIn" hidden><p id="accountIdentity"></p><div class="account-actions"><button type="button" id="accountOrders">طلباتي</button><button type="button" id="accountLogout">تسجيل الخروج</button></div><div id="accountHistory" class="account-history"></div></section></dialog>
+<dialog id="accountDialog" class="account-dialog" aria-labelledby="accountTitle"><button type="button" id="accountClose" aria-label="إغلاق">إغلاق</button><span class="section-kicker">NABD CUSTOMER ACCOUNT</span><h2 id="accountTitle">حسابك في نبض</h2><p id="accountIntro">أنشئ حساباً لحفظ مفضلتك ومتابعة طلباتك من أي جهاز.</p><form id="accountForm" class="account-form"><label>البريد الإلكتروني<input id="accountEmail" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com"></label><label>كلمة المرور<input id="accountPassword" type="password" autocomplete="current-password" required minlength="8" maxlength="72" placeholder="8 أحرف على الأقل"></label><div class="account-actions"><button class="main" id="accountSubmit" type="submit">تسجيل الدخول</button><button type="button" id="accountSignup">إنشاء حساب</button><button type="button" id="accountReset">نسيت كلمة المرور؟</button></div></form><div id="accountStatus" class="account-status" role="status" aria-live="polite" hidden></div><section id="accountSignedIn" hidden><p id="accountIdentity"></p><div class="account-actions"><button type="button" id="accountOrders">طلباتي</button><button type="button" id="accountLogout">تسجيل الخروج</button></div><div id="accountHistory" class="account-history"></div></section></dialog>
 <dialog id="cart"></dialog>
 <dialog id="productDetail" class="product-detail"></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1216,7 +1216,7 @@ async function syncFavoritesFromCloud(){
  const merged=[...new Set([...cloud,...favoriteIds])];
  favoriteIds=merged;saveLocalFavorites();
  const missing=merged.filter(id=>!cloud.includes(id));
- if(missing.length){const rows=missing.map(product_id=>({user_id:currentCustomer.id,product_id}));const result=await db.from('customer_favorites').upsert(rows,{onConflict:'user_id,product_id'});if(result.error)throw result.error;}
+ if(missing.length){const rows=missing.map(product_id=>({user_id:currentCustomer.id,product_id}));const result=await db.from('customer_favorites').insert(rows);if(result.error&&result.error.code!=='23505')throw result.error;}
  favoriteSyncReady=true;list();renderFavorites();
 }
 async function toggleFavorite(id){
@@ -1226,7 +1226,7 @@ async function toggleFavorite(id){
  if(currentCustomer&&db&&favoriteSyncReady){
   const result=wasFavorite
    ?await db.from('customer_favorites').delete().eq('user_id',currentCustomer.id).eq('product_id',key)
-   :await db.from('customer_favorites').upsert({user_id:currentCustomer.id,product_id:key},{onConflict:'user_id,product_id'});
+   :await db.from('customer_favorites').insert({user_id:currentCustomer.id,product_id:key});
   if(result.error){favoriteIds=wasFavorite?[...favoriteIds,key]:favoriteIds.filter(x=>x!==key);saveLocalFavorites();list();renderFavorites();showToast('تعذر حفظ المفضلة في الحساب');console.error(result.error);}
  }
 }
@@ -1248,6 +1248,16 @@ function showProduct(p){const d=$('#productDetail');d.textContent='';const close
 // Customer authentication: Supabase Auth manages passwords securely.
 const accountDialog=$('#accountDialog'),accountForm=$('#accountForm'),accountStatus=$('#accountStatus');
 function accountMessage(message,isError=false){accountStatus.hidden=false;accountStatus.textContent=message;accountStatus.style.border=isError?'1px solid #d66':'1px solid #32d49a'}
+function friendlyAuthError(error){
+ const code=error?.code||'',message=(error?.message||'').toLowerCase();
+ if(code==='invalid_credentials'||message.includes('invalid login credentials'))return 'البريد أو كلمة المرور غير صحيحة، أو أن الحساب لم يتم إنشاؤه بعد.';
+ if(message.includes('user already registered'))return 'هذا البريد مسجل مسبقاً. استخدم تسجيل الدخول أو استعادة كلمة المرور.';
+ if(message.includes('email not confirmed'))return 'يجب تأكيد البريد الإلكتروني أولاً. افتح رسالة Supabase في بريدك واضغط رابط التأكيد.';
+ if(message.includes('password should be at least'))return 'كلمة المرور يجب أن تكون 8 أحرف على الأقل.';
+ if(message.includes('rate limit'))return 'محاولات كثيرة خلال وقت قصير. انتظر قليلاً ثم أعد المحاولة.';
+ if(message.includes('failed to fetch')||message.includes('network'))return 'تعذر الاتصال. تحقق من الإنترنت ثم أعد المحاولة.';
+ return error?.message||'حدث خطأ غير متوقع. حاول مرة أخرى.';
+}
 function updateAccountUI(){
  const signed=!!currentCustomer;
  $('#accountButton').textContent=signed?'حسابي ✓':'حسابي';
@@ -1255,50 +1265,64 @@ function updateAccountUI(){
  $('#accountSignedIn').hidden=!signed;
  $('#accountIdentity').textContent=signed?'مسجل الدخول: '+currentCustomer.email:'';
  $('#accountIntro').textContent=signed?'حسابك متصل، ويمكنك إدارة مفضلتك وطلباتك.':'أنشئ حساباً لحفظ مفضلتك ومتابعة طلباتك من أي جهاز.';
- if(signed){$('#accountSubmit').textContent='أنت مسجل الدخول';}
- else $('#accountSubmit').textContent='تسجيل الدخول';
+ $('#accountSubmit').textContent=signed?'أنت مسجل الدخول':'تسجيل الدخول';
 }
 async function applyCustomerSession(session){
  currentCustomer=session?.user||null;favoriteSyncReady=false;updateAccountUI();
  if(currentCustomer){
   try{await syncFavoritesFromCloud();accountMessage('تم ربط المفضلة بحسابك بنجاح.');}
-  catch(error){console.error('Favorite sync failed',error);accountMessage('تم تسجيل الدخول، لكن تعذرت مزامنة المفضلة: '+(error.message||'خطأ غير معروف'),true);}
+  catch(error){console.error('Favorite sync failed',error);accountMessage('تم تسجيل الدخول، لكن تعذرت مزامنة المفضلة: '+friendlyAuthError(error),true);}
  }else{favoriteIds=readFavorites();list();renderFavorites();}
 }
 $('#accountButton').onclick=()=>{accountStatus.hidden=true;updateAccountUI();accountDialog.showModal()};
 $('#accountClose').onclick=()=>accountDialog.close();
 $('#accountForm').addEventListener('submit',async event=>{
  event.preventDefault();if(!db){accountMessage('الاتصال بقاعدة البيانات غير متاح.',true);return}
- const button=$('#accountSubmit');button.disabled=true;button.textContent='جارٍ تسجيل الدخول...';
+ const email=$('#accountEmail').value.trim(),password=$('#accountPassword').value;
+ if(!email||!password){accountMessage('أدخل البريد الإلكتروني وكلمة المرور.',true);return}
+ const button=$('#accountSubmit');button.disabled=true;button.textContent='جارٍ تسجيل الدخول...';accountMessage('جارٍ التحقق من بيانات الحساب...');
  try{
-  const {data,error}=await db.auth.signInWithPassword({email:$('#accountEmail').value.trim(),password:$('#accountPassword').value});
+  const {data,error}=await db.auth.signInWithPassword({email,password});
   if(error)throw error;
   await applyCustomerSession(data.session);accountMessage('تم تسجيل الدخول بنجاح.');$('#accountPassword').value='';
- }catch(error){accountMessage(error.message||'تعذر تسجيل الدخول.',true);}
+ }catch(error){console.error('Customer sign-in failed',error);accountMessage(friendlyAuthError(error),true);}
  finally{button.disabled=false;updateAccountUI();}
 });
 $('#accountSignup').onclick=async()=>{
  if(!db)return accountMessage('الاتصال بقاعدة البيانات غير متاح.',true);
  const email=$('#accountEmail').value.trim(),password=$('#accountPassword').value;
- if(!email||password.length<8){accountMessage('أدخل بريداً صحيحاً وكلمة مرور من 8 أحرف على الأقل.',true);return}
- const button=$('#accountSignup');button.disabled=true;button.textContent='جارٍ إنشاء الحساب...';
+ if(!email||!$('#accountEmail').checkValidity()){accountMessage('اكتب بريداً إلكترونياً صحيحاً أولاً.',true);$('#accountEmail').focus();return}
+ if(password.length<8){accountMessage('كلمة المرور يجب أن تكون 8 أحرف على الأقل.',true);$('#accountPassword').focus();return}
+ const button=$('#accountSignup');button.disabled=true;button.textContent='جارٍ إنشاء الحساب...';accountMessage('جارٍ إنشاء حسابك في قاعدة البيانات...');
  try{
   const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});
   if(error)throw error;
-  if(data.session)await applyCustomerSession(data.session);
-  accountMessage(data.session?'تم إنشاء الحساب وتسجيل الدخول.':'تم إنشاء الحساب. راجع بريدك الإلكتروني لتأكيده ثم سجّل الدخول.');
-  if(data.session)$('#accountPassword').value='';
- }catch(error){accountMessage(error.message||'تعذر إنشاء الحساب.',true);}
+  if(data.session){await applyCustomerSession(data.session);accountMessage('تم إنشاء الحساب وتسجيل الدخول بنجاح.');$('#accountPassword').value='';}
+  else if(data.user){accountMessage('تم إرسال رسالة تأكيد إلى بريدك الإلكتروني. افتح الرسالة واضغط تأكيد البريد، وبعدها ارجع وسجّل الدخول. إذا لم تجدها افحص البريد غير المرغوب فيه.');}
+  else{accountMessage('لم يرجع النظام تأكيد إنشاء الحساب. حاول مرة أخرى أو تحقق من إعدادات Supabase Auth.',true);}
+ }catch(error){console.error('Customer sign-up failed',error);accountMessage(friendlyAuthError(error),true);}
  finally{button.disabled=false;button.textContent='إنشاء حساب';}
 };
+$('#accountReset').onclick=async()=>{
+ if(!db)return accountMessage('الاتصال بقاعدة البيانات غير متاح.',true);
+ const email=$('#accountEmail').value.trim();
+ if(!email||!$('#accountEmail').checkValidity()){accountMessage('اكتب بريدك الإلكتروني أولاً حتى نرسل رابط الاستعادة.',true);$('#accountEmail').focus();return}
+ const button=$('#accountReset');button.disabled=true;button.textContent='جارٍ الإرسال...';
+ try{
+  const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+  if(error)throw error;
+  accountMessage('إذا كان البريد مسجلاً، ستصلك رسالة لاستعادة كلمة المرور. افحص الوارد وغير المرغوب فيه.');
+ }catch(error){console.error('Password reset request failed',error);accountMessage(friendlyAuthError(error),true);}
+ finally{button.disabled=false;button.textContent='نسيت كلمة المرور؟';}
+};
 $('#accountLogout').onclick=async()=>{
- const {error}=await db.auth.signOut();if(error){accountMessage(error.message,true);return}
+ const {error}=await db.auth.signOut();if(error){accountMessage(friendlyAuthError(error),true);return}
  currentCustomer=null;favoriteSyncReady=false;favoriteIds=readFavorites();updateAccountUI();list();renderFavorites();accountMessage('تم تسجيل الخروج.');
 };
 $('#accountOrders').onclick=async()=>{
  const box=$('#accountHistory');box.textContent='جارٍ تحميل طلباتك...';
  const {data,error}=await db.from('orders').select('id,status,total,created_at,coupon_code,discount_amount').eq('customer_id',currentCustomer.id).order('created_at',{ascending:false}).limit(30);
- if(error){box.textContent='تعذر تحميل الطلبات: '+error.message;return}
+ if(error){box.textContent='تعذر تحميل الطلبات: '+friendlyAuthError(error);return}
  box.textContent='';
  if(!data?.length){box.textContent='ما عندك طلبات مرتبطة بهذا الحساب حتى الآن.';return}
  data.forEach(order=>{
