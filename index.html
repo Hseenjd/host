@@ -1351,15 +1351,37 @@ $('#accountLogout').onclick=async()=>{
  const {error}=await db.auth.signOut();if(error){accountMessage(friendlyAuthError(error),true);return}
  currentCustomer=null;favoriteSyncReady=false;favoriteIds=readFavorites();updateAccountUI();list();renderFavorites();accountMessage('تم تسجيل الخروج.');
 };
+async function loadCustomerNotifications(){
+ if(!currentCustomer||!db)return;
+ const box=$('#accountHistory');
+ const {data,error}=await db.from('customer_notifications').select('id,order_id,status,title,body,created_at,read_at').eq('customer_id',currentCustomer.id).order('created_at',{ascending:false}).limit(30);
+ if(error){const p=el('p',box,'تعذر تحميل الإشعارات: '+friendlyAuthError(error));p.className='privacy-note';return}
+ const old=box.querySelector('[data-customer-notifications]');
+ if(old)old.remove();
+ const section=el('section',box);section.dataset.customerNotifications='true';
+ el('h3',section,'إشعارات طلباتك');
+ if(!data?.length)el('p',section,'ما عندك إشعارات جديدة حالياً.');
+ else data.forEach(n=>{
+  const card=el('article',section,'','account-order');
+  if(!n.read_at)card.style.borderColor='var(--cyan)';
+  el('strong',card,n.title||'تحديث طلب');
+  el('p',card,n.body||('حالة الطلب: '+(orderStatusLabels[n.status]||n.status)));
+  el('small',card,new Date(n.created_at).toLocaleString('ar-IQ'));
+ });
+ const unread=(data||[]).filter(n=>!n.read_at).map(n=>n.id);
+ if(unread.length)await db.from('customer_notifications').update({read_at:new Date().toISOString()}).in('id',unread).eq('customer_id',currentCustomer.id);
+}
 $('#accountOrders').onclick=async()=>{
- const box=$('#accountHistory');box.textContent='جارٍ تحميل طلباتك...';
+ const box=$('#accountHistory');box.textContent='جارٍ تحميل طلباتك وإشعاراتك...';
  const {data,error}=await db.from('orders').select('id,status,total,created_at,coupon_code,discount_amount').eq('customer_id',currentCustomer.id).order('created_at',{ascending:false}).limit(30);
  if(error){box.textContent='تعذر تحميل الطلبات: '+friendlyAuthError(error);return}
  box.textContent='';
- if(!data?.length){box.textContent='ما عندك طلبات مرتبطة بهذا الحساب حتى الآن.';return}
- data.forEach(order=>{
+ const heading=el('h3',box,'طلباتي');
+ if(!data?.length)el('p',box,'ما عندك طلبات مرتبطة بهذا الحساب حتى الآن.');
+ else data.forEach(order=>{
   const item=el('article',box,'','account-order');el('strong',item,'طلب '+order.id);el('p',item,'الحالة: '+(orderStatusLabels[order.status]||order.status));el('p',item,'المجموع: '+money(Number(order.total||0))+' د.ع');el('small',item,new Date(order.created_at).toLocaleString('ar-IQ'));
  });
+ await loadCustomerNotifications();
 };
 if(db?.auth){
  db.auth.getSession().then(({data,error})=>{if(error)throw error;return applyCustomerSession(data.session)}).catch(error=>{console.error('Session restore failed',error);});
