@@ -46,8 +46,10 @@ begin
     return new;
   end if;
 
-  if tg_op = 'UPDATE' and old.status is not distinct from new.status then
-    return new;
+  if tg_op = 'UPDATE' then
+    if old.status is not distinct from new.status then
+      return new;
+    end if;
   end if;
 
   case new.status
