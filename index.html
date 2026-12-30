@@ -159,6 +159,85 @@ button:disabled{opacity:.72;cursor:default;transform:none!important}
 #toast small{display:block;color:#bdcbd8;font-size:10px;margin-top:2px}
 @media(max-width:650px){#toast{bottom:16px;padding:12px 14px}}
 
+
+/* HSEENJD storefront refresh — cohesive, restrained and responsive */
+:root{--bg:#0a101a;--panel:#121e2d;--line:#2b3c50;--cyan:#68c9d8;--blue:#6c91d0;--muted:#aeb9c8}
+body{background:radial-gradient(ellipse at 82% 0%,#315d8028,transparent 32%),#0a101a}
+header{background:#0a111deF;border-bottom:1px solid #ffffff17}
+header .wrap{min-height:74px}
+.logo{gap:12px}
+.logo:before{content:"H";font-family:Arial,sans-serif;font-weight:900;color:#071521;background:linear-gradient(145deg,#8be0e6,#6495d6);box-shadow:0 6px 22px #4c9fbb33}
+.nav-links a{transition:color .18s ease}
+.hero{padding:68px 0 62px;background:radial-gradient(ellipse at 80% 20%,#2c638b30,transparent 38%),linear-gradient(112deg,#0c1726,#17283d 56%,#0b1420);border-bottom-color:#ffffff18}
+.hero:before{opacity:.17}
+.hero h1 em{background:linear-gradient(100deg,#8be0e6,#83aee7 65%,#c0a9df);background-clip:text;-webkit-background-clip:text}
+.hero-art{border-radius:18px}
+.hero-photo{box-shadow:0 24px 55px #0009;border-color:#a8c8db40}
+.hero-glass{border-radius:12px;background:#0a1524eF}
+.hero-chip{border-radius:8px}
+.feature-strip{gap:13px}
+.feature{border-radius:12px;background:linear-gradient(145deg,#142235,#101a28);border-color:#ffffff16}
+.feature-icon{border-radius:10px}
+.section{padding-top:54px}
+.section-head{margin-bottom:20px}
+.section-kicker{color:#7ed1dc}
+.cats button{border-radius:12px;min-height:100px;background:linear-gradient(145deg,#17263a,#111b29);border-color:#ffffff18}
+.cats button:hover,.cats button.on{transform:translateY(-2px)}
+#q{height:52px;border-radius:11px;background:#101b2a;border-color:#ffffff20}
+#q::placeholder{color:#8191a5}
+#list{gap:16px}
+article{border-radius:13px;background:linear-gradient(160deg,#142133,#101925);border-color:#ffffff18}
+article:hover{transform:translateY(-4px);border-color:#67b9ca;box-shadow:0 18px 38px #0006}
+.cover{background-color:#17263a}
+.info{padding:15px}
+.info h3{font-size:13px;line-height:1.8}
+.info p{color:#a7b5c6}
+.info b{color:#83d6e0}
+.info button{min-height:40px;border-radius:9px}
+.info button.main{background:linear-gradient(110deg,#83dbe2,#80a9e3);color:#071522}
+button:focus-visible,.btn:focus-visible,a:focus-visible{outline:2px solid #91e1e9;outline-offset:3px}
+button:disabled{opacity:.68;cursor:default;transform:none!important}
+.steps div,details,.team-card{border-radius:12px;background:linear-gradient(145deg,#142235,#101925);border-color:#ffffff17}
+.steps span{border-radius:10px;background:#244454;color:#9be0e5}
+.team-card{box-shadow:0 12px 30px #0002}
+.team-avatar{border-radius:14px}
+footer{background:#080e17;border-top-color:#ffffff17}
+#cart{width:min(470px,100%);padding:24px;background:linear-gradient(160deg,#142337,#0d1725);border-inline-start:1px solid #6b9db54d}
+#cart>button:first-child{float:left;padding:7px 12px;font-size:11px}
+#cart h2{padding-top:10px;margin-bottom:16px}
+#cart h3{padding:12px 14px;border:1px solid #6b9db533;border-radius:10px;background:#1a3043;color:#9be0e5}
+#cart .row{gap:12px;border-bottom-color:#ffffff13}
+#cart .row span{font-size:12px;line-height:1.8}
+#cart .row button{padding:7px 11px;font-size:10px;color:#ffb4ad;border-color:#a45d5d55;background:#3a2028}
+#cart .checkout{padding-top:8px}
+#cart .checkout label{display:grid;gap:6px}
+#cart .checkout input,#cart .checkout textarea{border-color:#ffffff20;background:#0b1522;border-radius:9px}
+#cart .checkout input:focus,#cart .checkout textarea:focus{outline:2px solid #66c8d866;border-color:#75cbd8}
+#cart .checkout button{min-height:46px;border-radius:10px}
+#cart .privacy-note{line-height:1.9}
+#cart>p{color:#aebdce;padding:18px 0}
+#productDetail{background:linear-gradient(155deg,#15263a,#0c1725);border-color:#6b9db54d;padding:20px}
+#productDetail>button:first-child{float:left}
+#productDetail h2{clear:both;padding-top:14px}
+#productDetail .detail-actions button{min-height:44px}
+#toast{bottom:24px;border-color:#70c8d977;background:linear-gradient(135deg,#173b42f5,#14243af5)}
+#toast .toast-mark{background:#244f48}
+@media(max-width:850px){.hero{padding:54px 0 48px}.nav-links{gap:12px}}
+@media(max-width:650px){
+ header .wrap{min-height:64px}
+ .hero{padding:42px 0 34px}
+ .hero h1{font-size:2.45rem}
+ .hero-art{height:230px}
+ .feature-strip{padding:13px 0}
+ .section{padding-top:39px}
+ #list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .info{padding:11px}
+ .info button{font-size:9px;padding:8px 5px}
+ #cart{padding:18px}
+ #toast{bottom:14px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
 </style></head><body>
 <header><div class="wrap"><a class="logo" href="#" aria-label="نبض - الصفحة الرئيسية">نبض <span>متجر الألعاب الرقمية</span></a><nav class="nav-links"><a href="#store">المتجر</a><a href="#how">طريقة الشراء</a><a href="#faq">الأسئلة الشائعة</a><a href="#team">فريق العمل</a></nav><div class="header-actions"><button id="install">تنزيل التطبيق</button><button id="open" class="cart-btn">السلة (0)</button></div></div></header>
 <section class="hero"><div class="wrap"><div class="hero-copy"><span class="eyebrow">✦ وجهتك للألعاب الرقمية</span><h1>اللعب يبدأ من <em>هنا.</em></h1><p>اكتشف ألعابك المفضلة للكمبيوتر وPlayStation وXbox. تصفّح المنتجات، اعرف تفاصيلها، وأرسل طلبك بسهولة.</p><div class="hero-actions"><a class="btn main" href="#store">تصفّح المتجر ←</a><a class="btn" id="ask" target="_blank" rel="noopener">تواصل معنا</a></div><div class="hero-badges"><span>منتجات رقمية</span><span>تفاصيل واضحة</span><span>طلب سهل وسريع</span></div></div><div class="hero-art" role="img" aria-label="مساحة ألعاب حديثة"><div class="hero-photo"></div><div class="hero-glass"><span>HSEENJD / GAME STORE</span><strong>PLAY<br>YOUR WAY.</strong><small>اكتشف عالمك القادم</small></div><div class="hero-chip chip-one">✦ ألعاب رقمية</div><div class="hero-chip chip-two">⌁ تجربة تسوّق أسهل</div></div></div></section>
@@ -204,7 +283,7 @@ function list(){const box=$('#list'),q=$('#q').value.toLowerCase();box.textConte
  const found=PRODUCTS.filter(p=>p.name.toLowerCase().includes(q)&&(!cat||p.category===cat));
  if(!found.length){const d=el('div',box,'','empty');el('h3',d,'لا توجد منتجات معروضة هنا حالياً');el('p',d,'أرسل لنا ما تبحث عنه ونخبرك بتوفره.');link(d,'اسأل على واتساب','مرحباً، أبحث عن '+(cat||q||'منتج'),'btn main')}
  for(const p of found){const a=el('article',box);a.classList.add('product-card');a.tabIndex=0;a.setAttribute('role','button');a.setAttribute('aria-label','عرض تفاصيل '+p.name);a.onclick=()=>showProduct(p);a.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showProduct(p)}};const c=el(p.image?'img':'div',a,p.image?'':p.name,'cover');if(p.image){c.src=p.image;c.alt=p.name}c.style.setProperty('--a',CATS[p.category]||'#333a80');
-  const i=el('div',a,'','info');el('h3',i,p.name);el('p',i,p.category+'، '+p.region);el('b',i,money(p.price));const detail=el('button',i,'عرض التفاصيل');detail.type='button';detail.onclick=e=>{e.stopPropagation();showProduct(p)};const add=el('button',i,'أضف إلى السلة','main');add.type='button';add.setAttribute('aria-label','أضف '+p.name+' إلى السلة');add.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();cart.set(p,(cart.get(p)||0)+1);drawButtonOnly();showToast(p.name);add.textContent='تمت الإضافة ✓';add.disabled=true;setTimeout(()=>{add.textContent='أضف إلى السلة';add.disabled=false},900)})}
+  const i=el('div',a,'','info');el('h3',i,p.name);el('p',i,p.category+'، '+p.region);el('b',i,money(p.price));const detail=el('button',i,'عرض التفاصيل');detail.type='button';detail.onclick=e=>{e.stopPropagation();showProduct(p)};const add=el('button',i,'أضف إلى السلة','main');add.type='button';add.setAttribute('aria-label','أضف '+p.name+' إلى السلة');add.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();cart.set(p,(cart.get(p)||0)+1);draw();showToast(p.name);add.textContent='تمت الإضافة ✓';add.disabled=true;setTimeout(()=>{add.textContent='أضف إلى السلة';add.disabled=false},900)})}
 }
 function showProduct(p){const d=$('#productDetail');d.textContent='';const close=el('button',d,'إغلاق');close.type='button';close.onclick=()=>d.close();if(p.image){const img=el('img',d,'','detail-image');img.src=p.image;img.alt=p.name}el('h2',d,p.name);el('p',d,p.category+' • '+p.region);el('h3',d,money(p.price));el('p',d,p.description||'لا يوجد وصف إضافي لهذا المنتج حالياً.','detail-copy');const actions=el('div',d,'','detail-actions');const add=el('button',actions,'أضف إلى السلة','main');add.onclick=()=>{cart.set(p,(cart.get(p)||0)+1);draw();d.close();showToast(p.name)};d.showModal()}
 
@@ -233,7 +312,7 @@ function draw(){const s=$('#cart');s.textContent='';el('button',s,'إغلاق').
  el('p',s,'سيتم حفظ بيانات الطلب في قاعدة بيانات المتجر، ثم يمكنك إرسال تفاصيله عبر واتساب.','privacy-note');
  form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValidity())return;submit.disabled=true;submit.textContent='جارٍ حفظ الطلب...';try{const {data:orderId,error}=await db.rpc('create_store_order',{p_customer_name:customer.value.trim(),p_phone:phone.value.trim(),p_address:address.value.trim(),p_notes:notes.value.trim(),p_items:Array.from(cart,([p,quantity])=>({id:String(p.id),quantity}))});if(error)throw error;if(!orderId)throw new Error('لم يتم استلام رقم الطلب');const msg='مرحباً، تم تسجيل طلبي في المتجر. رقم الطلب: '+orderId+'\\n'+lines.join('\\n')+'\\nالمجموع التقريبي: '+money(total)+'\\nالاسم: '+customer.value.trim()+'\\nالهاتف: '+phone.value.trim()+'\\nالعنوان: '+address.value.trim();form.textContent='';el('h3',form,'تم حفظ طلبك بنجاح');el('p',form,'رقم الطلب: '+orderId);link(form,'إرسال تفاصيل الطلب عبر واتساب',msg,'btn main');cart.clear();drawButtonOnly();}catch(err){submit.disabled=false;submit.textContent='إرسال الطلب وحفظه';el('p',form,'تعذر حفظ الطلب: '+(err.message||'خطأ غير معروف')+' — تأكد من تشغيل ملف orders.sql في Supabase.');}});
 }
-$('#open').onclick=()=>$('#cart').showModal();$('#q').oninput=list;list();draw();
+$('#open').onclick=()=>{draw();$('#cart').showModal()};$('#q').oninput=list;list();draw();
 let prompt_;
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 if(standalone)$('#install').hidden=true;
