@@ -869,8 +869,56 @@ dialog h2,dialog h3{color:#78d9e9!important}
 #mainNav.open a:hover{background:#1b3450!important;color:#75d9e9!important}
 @media(max-width:650px){.hero{background:linear-gradient(145deg,#0d1c30,#172b47 60%,#211b3b)!important}}
 
+
+/* Creator profiles + accessible theme switch */
+.header-actions{display:flex;align-items:center;gap:9px}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 12px;border:1px solid #54718f;border-radius:10px;background:#172a42;color:#eaf5ff;font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer}
+.theme-toggle .theme-icon{font-size:15px;line-height:1}
+.creator-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.creator-card{position:relative;overflow:hidden;min-width:0;padding:23px;border:1px solid #3a526f;border-radius:20px;background:linear-gradient(145deg,#172b43,#101a2b 75%);box-shadow:0 15px 38px #0004}
+.creator-card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#4bd0e5,#588cf1,#b58aef)}
+.creator-main:before{background:linear-gradient(90deg,#4bd0e5,#588cf1)}
+.creator-design:before{background:linear-gradient(90deg,#d18ee9,#e6a8c8)}
+.creator-kicker{color:#8eabc9;font-size:9px;font-weight:800;letter-spacing:1.2px}
+.creator-identity{display:flex;align-items:center;gap:14px;margin:22px 0 15px}
+.creator-avatar{width:62px;height:62px;flex:0 0 62px;display:grid;place-items:center;border:1px solid #75cfe366;border-radius:18px;background:linear-gradient(140deg,#1c6274,#31528d);color:#fff;font-size:26px;font-weight:800;box-shadow:0 9px 24px #0004}
+.creator-avatar-alt{background:linear-gradient(140deg,#51428c,#287e9b);border-color:#b9a2f177}
+.creator-avatar-design{background:linear-gradient(140deg,#824b86,#a65c83);border-color:#e4a6d177}
+.creator-card h3{color:#fff!important;font-size:18px!important;font-weight:800;line-height:1.5}
+.creator-card .creator-identity p{margin-top:3px;color:#b8cbe0!important;font-size:11px!important;line-height:1.8}
+.creator-bio{min-height:54px;color:#aabbd0;font-size:11px;line-height:2}
+.creator-skills{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}
+.creator-skills span{padding:6px 9px;border:1px solid #54708d66;border-radius:8px;background:#ffffff0b;color:#d4e4f5;font-size:9px}
+.creator-foot{display:flex;align-items:center;justify-content:space-between;margin-top:22px;padding-top:13px;border-top:1px solid #ffffff19;color:#92a9c2;font-size:9px;letter-spacing:1px}
+.creator-foot b{color:#76d8e9;font-size:21px}
+.creator-design .creator-foot b{color:#e4a6d1}
+@media(max-width:900px){.creator-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.header-actions{gap:6px}.theme-toggle{padding:8px 9px;font-size:0}.theme-toggle .theme-icon{font-size:17px}.creator-grid{grid-template-columns:1fr}.creator-card{padding:20px}.creator-bio{min-height:0}}
+/* Light theme is toggled by the visitor; dark remains the default */
+html[data-theme="light"]{color-scheme:light}
+html[data-theme="light"] body{background:linear-gradient(135deg,#f1f8ff,#f7f3ff 52%,#effbff)!important;color:#203b5e!important}
+html[data-theme="light"] header{background:#ffffffed!important;border-color:#d6e3f3!important}
+html[data-theme="light"] .logo,html[data-theme="light"] .nav-links a{color:#244a74!important}
+html[data-theme="light"] .theme-toggle{background:linear-gradient(110deg,#e4f3ff,#eee8ff)!important;color:#315d9c!important;border-color:#c5d8f2!important}
+html[data-theme="light"] .hero{background:linear-gradient(125deg,#dff4ff,#e7eaff 48%,#f5e6fb)!important;color:#19375d!important}
+html[data-theme="light"] .hero h1,html[data-theme="light"] .hero-copy{color:#18365c!important}
+html[data-theme="light"] .hero p,html[data-theme="light"] .hero-badges{color:#45617f!important}
+html[data-theme="light"] .feature,html[data-theme="light"] article,html[data-theme="light"] details,html[data-theme="light"] .steps div{background:#fff!important;color:#294768!important;border-color:#d6e3f2!important}
+html[data-theme="light"] .feature b,html[data-theme="light"] .section h2,html[data-theme="light"] .info h3,html[data-theme="light"] summary{color:#203d62!important}
+html[data-theme="light"] .feature small,html[data-theme="light"] .section-head p,html[data-theme="light"] .info p,html[data-theme="light"] details p{color:#6b7f99!important}
+html[data-theme="light"] .creator-card{background:linear-gradient(145deg,#fff,#edf4ff)!important;border-color:#cbdcf0!important;box-shadow:0 14px 32px #31577c16!important}
+html[data-theme="light"] .creator-kicker{color:#52759a!important}
+html[data-theme="light"] .creator-card h3{color:#1d3d62!important}
+html[data-theme="light"] .creator-card .creator-identity p,html[data-theme="light"] .creator-bio{color:#5d7390!important}
+html[data-theme="light"] .creator-skills span{background:#edf4fc!important;border-color:#d2e0ef!important;color:#426488!important}
+html[data-theme="light"] .creator-foot{border-color:#dce7f3!important;color:#607995!important}
+html[data-theme="light"] footer{background:linear-gradient(100deg,#e4f1ff,#eee9fb,#e5f7fa)!important;color:#617792!important}
+html[data-theme="light"] dialog,html[data-theme="light"] .product-detail{background:#f8fbff!important;color:#203b5e!important}
+html[data-theme="light"] #mainNav.open{background:#fff!important}
+html[data-theme="light"] #mainNav.open a{color:#294d73!important}
+
 </style></head><body>
-<header><div class="wrap"><a class="logo" href="#" aria-label="نبض - الصفحة الرئيسية">نبض <span>متجر الألعاب الرقمية</span></a><nav class="nav-links" id="mainNav"><a href="#store">المتجر</a><a href="#how">طريقة الشراء</a><a href="#faq">الأسئلة الشائعة</a><a href="#team">فريق العمل</a></nav><div class="header-actions"><button id="menuToggle" class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button><button id="install">تنزيل التطبيق</button><button id="open" class="cart-btn">السلة (0)</button></div></div></header>
+<header><div class="wrap"><a class="logo" href="#" aria-label="نبض - الصفحة الرئيسية">نبض <span>متجر الألعاب الرقمية</span></a><nav class="nav-links" id="mainNav"><a href="#store">المتجر</a><a href="#how">طريقة الشراء</a><a href="#faq">الأسئلة الشائعة</a><a href="#team">فريق العمل</a></nav><div class="header-actions"><button id="menuToggle" class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button><button id="themeToggle" class="theme-toggle" type="button" aria-label="تفعيل الوضع الفاتح"><span class="theme-icon">☀</span><span class="theme-label">الوضع الفاتح</span></button><button id="install">تنزيل التطبيق</button><button id="open" class="cart-btn">السلة (0)</button></div></div></header>
 <div class="announcement-board" id="announcementBoard" aria-live="polite"></div>
 <section class="hero hero-cinema"><div class="hero-index">NABD <span>—</span> DIGITAL WORLDS / 2026</div><div class="wrap"><div class="hero-copy"><span class="eyebrow"><i></i> PLAY BEYOND THE ORDINARY</span><h1>مو مجرد لعبة،<br><em>هذا عالمك.</em></h1><p>ادخل إلى عوالمك المفضلة. اكتشف ألعاباً وأكواداً رقمية مختارة، بتجربة واضحة وسريعة من أول استكشاف إلى إرسال طلبك.</p><div class="hero-actions"><a class="btn main" href="#store">اكتشف المجموعة <span>↙</span></a><a class="btn" id="ask" target="_blank" rel="noopener">تواصل مع نبض <span>↗</span></a></div><div class="hero-badges"><span>PC & STEAM</span><span>PLAYSTATION</span><span>XBOX</span></div><div class="hero-edition"><span>01</span><i></i><small>YOUR NEXT<br>LEVEL STARTS HERE</small></div></div><div class="hero-art hero-art-stage" role="img" aria-label="مشهد ألعاب سينمائي"><div class="hero-photo"></div><div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div><div class="hero-art-label">THE PLAY<br><b>UNIVERSE</b></div><div class="hero-glass"><span>HSEENJD / NABD STORE</span><strong>LEVEL<br>UP.</strong><small>اختَر عالمك القادم</small></div><div class="hero-chip chip-one">✦ CURATED DIGITAL PICKS</div><div class="hero-chip chip-two">N° 001 — GAME CULTURE</div><div class="hero-side-note">DISCOVER · CHOOSE · PLAY</div></div></div><div class="hero-bottomline"><span>BUILT FOR PLAYERS</span><span>SCROLL TO EXPLORE ↓</span><span>HSEENJD / 001</span></div></section>
 <div class="wrap feature-strip"><div class="feature"><span class="feature-icon">◈</span><div><b>ألعاب رقمية متنوعة</b><small>تصفح الأقسام والمنتجات</small></div></div><div class="feature"><span class="feature-icon">⌕</span><div><b>ابحث بسهولة</b><small>اعثر على اللعبة التي تريدها</small></div></div><div class="feature"><span class="feature-icon">✓</span><div><b>طلب منظم</b><small>احفظ طلبك وتابع تفاصيله</small></div></div></div>
@@ -878,7 +926,7 @@ dialog h2,dialog h3{color:#78d9e9!important}
 <section class="section"><div class="section-head"><div><span class="section-kicker">OUR COLLECTION</span><h2>مختارات نبض الرقمية</h2><p>تصفّح المجموعة، افتح التفاصيل، واختر ما يناسبك.</p></div></div><input id="q" placeholder="⌕  ابحث عن لعبة أو منتج..." aria-label="ابحث عن منتج"><div id="list"></div></section>
 <section class="section" id="how"><div class="section-head"><div><span class="section-kicker">HOW TO ORDER</span><h2>تجربة شراء واضحة</h2><p>من اكتشاف المنتج إلى إرسال الطلب، كل شيء بخطوات بسيطة.</p></div></div><div class="steps"><div><span>01</span><h3>اختر المنتج</h3>تصفح الأقسام وافتح تفاصيل اللعبة التي تريدها ثم أضفها إلى السلة.</div><div><span>02</span><h3>أرسل طلبك</h3>أدخل بيانات التواصل والعنوان، وسيتم حفظ الطلب في قاعدة البيانات.</div><div><span>03</span><h3>تواصل واستلم</h3>أرسل تفاصيل طلبك عبر واتساب واتبع تعليمات المتجر لإكماله.</div></div></section>
 <section class="section" id="faq"><div class="section-head"><div><span class="section-kicker">HELP CENTER</span><h2>الأسئلة الشائعة</h2></div></div><div class="faq-grid"><details><summary>هل يعمل الكود في كل الدول؟</summary><p>راجع المنطقة المكتوبة على المنتج قبل الطلب، لأن بعض الأكواد تكون مخصصة لمنطقة معينة.</p></details><details><summary>كيف أرسل طلبي؟</summary><p>أضف المنتجات إلى السلة، وأكمل بيانات الطلب، ثم أرسل تفاصيله عبر واتساب.</p></details><details><summary>هل يمكنني معرفة تفاصيل اللعبة؟</summary><p>اضغط على بطاقة المنتج لعرض الوصف والسعر والمنطقة قبل إضافته إلى السلة.</p></details><details><summary>كيف أثبت المتجر على هاتفي؟</summary><p>اضغط «تنزيل التطبيق» واتبع التعليمات المناسبة لجهازك.</p></details></div></section>
-<section class="section team-section" id="team"><div class="section-head"><div><span class="section-kicker">THE TEAM / BUILDING NABD</span><h2>العقول التي تصنع التجربة</h2><p>فريق العمل والتطوير خلف متجر نبض.</p></div><span class="team-stamp">NABD STUDIO <b>✦</b></span></div><div class="team-grid"><article class="team-card"><div class="team-topline"><span>01 / CORE TEAM</span><span class="team-online">● فريق المشروع</span></div><div class="team-profile"><div class="team-avatar">ح</div><div><h3>حسين محمود</h3><p>صاحب المتجر · المبرمج والمطوّر</p></div></div><div class="team-tags"><span>تطوير الويب</span><span>برمجة الواجهة</span><span>إدارة المشروع</span></div><div class="team-bottom"><span>PRODUCT & DEVELOPMENT</span><b>H</b></div></article><article class="team-card"><div class="team-topline"><span>02 / CREATIVE TEAM</span><span class="team-online">● فريق المشروع</span></div><div class="team-profile"><div class="team-avatar">أ</div><div><h3>أحمد علي</h3><p>مطوّر الألعاب</p></div></div><div class="team-tags"><span>تطوير الألعاب</span><span>تجربة اللعب</span><span>الإبداع التقني</span></div><div class="team-bottom"><span>GAME DEVELOPMENT</span><b>A</b></div></article></div></section></main>
+<section class="section team-section" id="team"><div class="section-head"><div><span class="section-kicker">MEET THE CREATORS / NABD STUDIO</span><h2>المبرمجون وصنّاع التجربة</h2><p>تعرف على فريق التطوير والإبداع خلف متجر نبض.</p></div><span class="team-stamp">THE PEOPLE BEHIND NABD <b>✦</b></span></div><div class="creator-grid"><article class="creator-card creator-main"><div class="creator-kicker">01 / FOUNDER & LEAD DEVELOPER</div><div class="creator-identity"><div class="creator-avatar">ح</div><div><h3>حسين محمود</h3><p>صاحب المشروع · المبرمج والمطوّر الرئيسي</p></div></div><p class="creator-bio">مسؤول عن بناء المتجر وتطوير الواجهة وربط الخدمات والأنظمة.</p><div class="creator-skills"><span>برمجة الويب</span><span>تطوير الواجهة</span><span>قواعد البيانات</span><span>إدارة المشروع</span></div><div class="creator-foot"><span>LEAD DEVELOPER</span><b>H</b></div></article><article class="creator-card"><div class="creator-kicker">02 / GAME CREATION</div><div class="creator-identity"><div class="creator-avatar creator-avatar-alt">أ</div><div><h3>أحمد علي</h3><p>مطوّر الألعاب</p></div></div><p class="creator-bio">يهتم بتطوير الألعاب وتجربة اللعب والإبداع التقني.</p><div class="creator-skills"><span>تطوير الألعاب</span><span>تجربة اللعب</span><span>الإبداع التقني</span></div><div class="creator-foot"><span>GAME DEVELOPER</span><b>A</b></div></article><article class="creator-card creator-design"><div class="creator-kicker">03 / CREATIVE DIRECTION</div><div class="creator-identity"><div class="creator-avatar creator-avatar-design">✦</div><div><h3>NABD Creative</h3><p>هوية وتصميم المتجر</p></div></div><p class="creator-bio">مساحة مخصصة لعرض هوية المتجر والتصميم البصري وتجربة المستخدم.</p><div class="creator-skills"><span>تصميم الواجهة</span><span>الهوية البصرية</span><span>تجربة المستخدم</span></div><div class="creator-foot"><span>DESIGN & EXPERIENCE</span><b>✦</b></div></article></div></section></main>
 <footer><div class="wrap"><span>نبض · متجر الألعاب الرقمية © <span id="year"></span></span><span>للتواصل عبر واتساب: <bdi>0771 275 0497</bdi></span></div></footer>
 <div id="toast" role="status" aria-live="polite" aria-atomic="true"><span class="toast-mark">✓</span><span><strong>تمت الإضافة إلى السلة</strong><small id="toast-message">يمكنك متابعة التسوق أو فتح السلة.</small></span></div>
 <dialog id="announcementPopup"><div class="announcement-popup-kicker">HSEENJD STORE · UPDATE</div><h2 id="announcementPopupTitle"></h2><p id="announcementPopupBody"></p><div class="announcement-popup-actions"><button type="button" class="main" id="closeAnnouncementPopup">حسناً، فهمت</button></div></dialog>
@@ -1006,5 +1054,27 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt_=e});
 addEventListener('appinstalled',()=>$('#install').hidden=true);
 $('#install').onclick=async()=>{if(prompt_){prompt_.prompt();await prompt_.userChoice;prompt_=null;return}
  const d=el('dialog',document.body);el('h3',d,'تنزيل المتجر على جهازك');el('p',d,'آيفون: افتح الموقع في Safari، اضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».');el('p',d,'أندرويد: افتح قائمة Chrome، ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».');el('button',d,'إغلاق').onclick=()=>d.remove();d.showModal()};
+
+/* Remember the visitor's light/dark preference */
+(()=>{
+ const root=document.documentElement,button=document.querySelector('#themeToggle');
+ if(!button)return;
+ let mode='dark';
+ try{mode=localStorage.getItem('hseenjd-theme')||'dark'}catch(_){}
+ const apply=()=>{
+  root.dataset.theme=mode;
+  const light=mode==='light';
+  button.innerHTML=light?'<span class="theme-icon">☾</span><span class="theme-label">الوضع الليلي</span>':'<span class="theme-icon">☀</span><span class="theme-label">الوضع الفاتح</span>';
+  button.setAttribute('aria-label',light?'تفعيل الوضع الليلي':'تفعيل الوضع الفاتح');
+  button.setAttribute('aria-pressed',String(!light));
+ };
+ button.addEventListener('click',()=>{
+  mode=mode==='dark'?'light':'dark';
+  try{localStorage.setItem('hseenjd-theme',mode)}catch(_){}
+  apply();
+ });
+ apply();
+})();
+
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
 </script></body></html>
