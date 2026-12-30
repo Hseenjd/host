@@ -318,27 +318,37 @@ footer{background:linear-gradient(100deg,#090909,#17130d 55%,#090909);border-top
 <script>
 const SUPABASE_URL='https://kkfwtskiqgnouselffbd.supabase.co';
 const SUPABASE_KEY='sb_publishable_Os5_xo2Aj-VnENZRpAq-eg_4MJhX1oF';
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-// Load products directly from Supabase; the old products.js file is no longer used by the storefront.
+// Keep the storefront alive and show a useful message if the Supabase library fails to load.
+let db=null;
 window.PRODUCTS=[];
 window.__productsError='جارٍ تحميل المنتجات...';
-window.__productsReady=db.from('products').select('*').order('created_at',{ascending:false}).then(({data,error})=>{
- if(error){console.error('تعذر تحميل المنتجات من قاعدة البيانات:',error);window.__productsError=error.message||'تعذر الاتصال بقاعدة البيانات';window.PRODUCTS=[];return []}
- window.__productsError='';
- window.PRODUCTS=(data||[]).map(p=>({id:p.id,name:p.name||'',category:p.category||'أخرى',region:p.region||'عالمي',price:Number(p.price)||0,image:p.image_url||'',description:p.description||''}));
- return window.PRODUCTS;
-}).catch(error=>{
- console.error('فشل الاتصال بقاعدة بيانات المنتجات:',error);
- window.__productsError=error.message||'تعذر الاتصال بقاعدة البيانات';
- window.PRODUCTS=[];
- return [];
-});
+window.__productsReady=Promise.resolve([]);
+try{
+ if(!window.supabase||typeof window.supabase.createClient!=='function')throw new Error('تعذر تحميل مكتبة الاتصال بقاعدة البيانات. حدّث الصفحة أو جرّب اتصالاً آخر.');
+ db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+ window.__productsReady=db.from('products').select('*').order('created_at',{ascending:false}).then(({data,error})=>{
+  if(error)throw error;
+  window.__productsError='';
+  window.PRODUCTS=(data||[]).map(p=>({id:p.id,name:p.name||'',category:p.category||'أخرى',region:p.region||'عالمي',price:Number(p.price)||0,image:p.image_url||'',description:p.description||''}));
+  return window.PRODUCTS;
+ }).catch(error=>{
+  console.error('فشل تحميل المنتجات من Supabase:',error);
+  window.__productsError=error.message||'تعذر الاتصال بقاعدة البيانات';
+  window.PRODUCTS=[];
+  return [];
+ });
+}catch(error){
+ console.error('تعذر تهيئة Supabase:',error);
+ window.__productsError=error.message||'تعذر تهيئة الاتصال بقاعدة البيانات';
+ window.__productsReady=Promise.resolve([]);
+}
 </script>
 
 <script>
 
 async function loadStoreAnnouncements(){
  const board=$('#announcementBoard');if(!board)return;
+ if(!db){board.textContent='الإعلانات غير متاحة حالياً؛ تعذر الاتصال بقاعدة البيانات.';return}
  let result;
  try{result=await db.from('announcements').select('id,title,body,kind,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(5)}
  catch(error){console.error('تعذر الاتصال بالإعلانات:',error);board.textContent='تعذر تحميل الإعلانات حالياً.';return}
