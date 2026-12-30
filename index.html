@@ -1135,48 +1135,74 @@ try{
 async function loadStoreAnnouncements(){
  const listBox=$('#announcementList'),badge=$('#notificationCount'),button=$('#notificationsButton');
  if(!listBox||!badge||!button)return;
- if(!db){listBox.textContent='الإعلانات غير متاحة حالياً؛ تعذر الاتصال بقاعدة البيانات.';return}
- let result;
- try{result=await db.from('announcements').select('id,title,body,kind,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(30)}
- catch(error){console.error('تعذر الاتصال بالإعلانات:',error);listBox.textContent='تعذر تحميل الإعلانات حالياً.';return}
- const {data,error}=result;
- if(error){console.warn('Announcements are not available yet:',error.message);listBox.textContent='تعذر تحميل الإعلانات: '+error.message;return}
- const items=data||[];
- window.__storeAnnouncements=items;
- listBox.textContent='';
- if(!items.length){el('p',listBox,'ماكو إعلانات جديدة حالياً.','notifications-empty');badge.hidden=true;return}
+ if(!db){listBox.textContent='الإشعارات غير متاحة حالياً؛ تعذر الاتصال بقاعدة البيانات.';return}
+ let announcementResult;
+ try{announcementResult=await db.from('announcements').select('id,title,body,kind,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(30)}
+ catch(error){console.error('تعذر الاتصال بالإعلانات:',error);listBox.textContent='تعذر تحميل الإشعارات حالياً.';return}
+ if(announcementResult.error){console.warn('Announcements are not available yet:',announcementResult.error.message);listBox.textContent='تعذر تحميل الإعلانات: '+announcementResult.error.message;return}
+ const announcements=announcementResult.data||[];
+ window.__storeAnnouncements=announcements;
  let seen=[];
  try{seen=JSON.parse(localStorage.getItem('hseenjd_seen_announcements')||'[]')}catch(_){}
  if(!Array.isArray(seen))seen=[];
- const unread=items.filter(a=>!seen.includes(String(a.id))).length;
+ let orderNotifications=[];
+ if(currentCustomer){
+  const result=await db.from('customer_notifications').select('id,order_id,status,title,body,created_at,read_at').eq('customer_id',currentCustomer.id).order('created_at',{ascending:false}).limit(30);
+  if(result.error)console.warn('Customer notifications unavailable:',result.error.message);
+  else orderNotifications=result.data||[];
+ }
+ const entries=[
+  ...announcements.map(a=>({type:'announcement',id:String(a.id),title:a.title,body:a.body,kind:a.kind,created_at:a.created_at,unread:!seen.includes(String(a.id)),source:a})),
+  ...orderNotifications.map(n=>({type:'order',id:n.id,title:n.title,body:n.body,kind:'order',created_at:n.created_at,unread:!n.read_at,source:n}))
+ ].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+ window.__storeNotificationItems=entries;
+ listBox.textContent='';
+ if(!entries.length)el('p',listBox,'ماكو إشعارات جديدة حالياً.','notifications-empty');
+ const unread=entries.filter(item=>item.unread).length;
  badge.textContent=unread>99?'99+':String(unread);
  badge.hidden=unread===0;
  button.setAttribute('aria-label',unread?'الإشعارات، '+unread+' غير مقروء':'الإشعارات');
- const labels={update:'تحديث جديد',offer:'عرض خاص',important:'تنبيه مهم'};
- items.forEach(a=>{
-  const card=document.createElement('button');card.type='button';card.className='notification-item'+(seen.includes(String(a.id))?'':' unread');
-  const symbol=document.createElement('span');symbol.className='notification-symbol';symbol.textContent=a.kind==='offer'?'✦':a.kind==='important'?'!':'↗';card.append(symbol);
+ const labels={update:'تحديث جديد',offer:'عرض خاص',important:'تنبيه مهم',order:'تحديث طلبك'};
+ entries.forEach(item=>{
+  const card=document.createElement('button');card.type='button';card.className='notification-item'+(item.unread?' unread':'');
+  card.dataset.notificationType=item.type;card.dataset.notificationId=item.id;
+  const symbol=document.createElement('span');symbol.className='notification-symbol';symbol.textContent=item.type==='order'?'▤':item.kind==='offer'?'✦':item.kind==='important'?'!':'↗';card.append(symbol);
   const copy=document.createElement('span');copy.className='notification-copy';
-  const title=document.createElement('strong');title.textContent=(labels[a.kind]||'إعلان')+' — '+a.title;copy.append(title);
-  const body=document.createElement('span');body.className='notification-preview';body.textContent=a.body;copy.append(body);
-  const date=document.createElement('small');date.textContent=new Date(a.created_at).toLocaleDateString('ar-IQ');copy.append(date);
+  const title=document.createElement('strong');title.textContent=(labels[item.kind]||'إعلان')+' — '+item.title;copy.append(title);
+  const body=document.createElement('span');body.className='notification-preview';body.textContent=item.body||'';copy.append(body);
+  const date=document.createElement('small');date.textContent=new Date(item.created_at).toLocaleString('ar-IQ');copy.append(date);
   card.append(copy);
-  card.addEventListener('click',()=>{ $('#announcementsDialog').close();showStoreAnnouncement(a); });
+  card.addEventListener('click',async()=>{
+   $('#announcementsDialog').close();
+   if(item.type==='announcement')showStoreAnnouncement(item.source);
+   else{
+    if(currentCustomer)await db.from('customer_notifications').update({read_at:new Date().toISOString()}).eq('id',item.id).eq('customer_id',currentCustomer.id);
+    if(!$('#accountDialog').open)$('#accountDialog').showModal();
+    $('#accountOrders').click();
+    await loadStoreAnnouncements();
+   }
+  });
   listBox.append(card);
  });
 }
-document.querySelector('#notificationsButton').addEventListener('click',()=>{
+document.querySelector('#notificationsButton').addEventListener('click',async()=>{
  const dialog=document.querySelector('#announcementsDialog');
  if(!dialog.open)dialog.showModal();
+ const seenEntries=window.__storeNotificationItems||[];
+ const announcementIds=seenEntries.filter(x=>x.type==='announcement').map(x=>x.id);
+ const orderIds=seenEntries.filter(x=>x.type==='order'&&x.unread).map(x=>x.id);
  let seen=[];
  try{seen=JSON.parse(localStorage.getItem('hseenjd_seen_announcements')||'[]')}catch(_){}
  if(!Array.isArray(seen))seen=[];
+ try{localStorage.setItem('hseenjd_seen_announcements',JSON.stringify([...new Set([...seen,...announcementIds])]))}catch(_){}
+ if(currentCustomer&&orderIds.length){
+  const {error}=await db.from('customer_notifications').update({read_at:new Date().toISOString()}).in('id',orderIds).eq('customer_id',currentCustomer.id);
+  if(error)console.warn('Could not mark order notifications read:',error.message);
+ }
  document.querySelectorAll('.notification-item').forEach(item=>item.classList.remove('unread'));
- const ids=Array.from(document.querySelectorAll('.notification-item')).map((_,i)=>String((window.__storeAnnouncements||[])[i]?.id||'')).filter(Boolean);
- try{localStorage.setItem('hseenjd_seen_announcements',JSON.stringify([...new Set([...seen,...ids])]))}catch(_){}
  const badge=document.querySelector('#notificationCount');badge.hidden=true;
  document.querySelector('#notificationsButton').setAttribute('aria-label','الإشعارات');
-});
+}); 
 document.querySelector('#closeAnnouncements').addEventListener('click',()=>document.querySelector('#announcementsDialog').close());
 document.querySelector('#closeAnnouncementPopup').onclick=()=>document.querySelector('#announcementPopup').close();
 
@@ -1315,6 +1341,7 @@ async function applyCustomerSession(session){
   try{await syncFavoritesFromCloud();accountMessage('تم ربط المفضلة بحسابك بنجاح.');}
   catch(error){console.error('Favorite sync failed',error);accountMessage('تم تسجيل الدخول، لكن تعذرت مزامنة المفضلة: '+friendlyAuthError(error),true);}
  }else{favoriteIds=readFavorites();list();renderFavorites();}
+ await loadStoreAnnouncements();
 }
 $('#accountButton').onclick=()=>{accountStatus.hidden=true;updateAccountUI();accountDialog.showModal();if(currentCustomer)loadCustomerNotifications()};
 $('#accountClose').onclick=()=>accountDialog.close();
