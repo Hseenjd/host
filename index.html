@@ -319,22 +319,31 @@ footer{background:linear-gradient(100deg,#090909,#17130d 55%,#090909);border-top
 const SUPABASE_URL='https://kkfwtskiqgnouselffbd.supabase.co';
 const SUPABASE_KEY='sb_publishable_Os5_xo2Aj-VnENZRpAq-eg_4MJhX1oF';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-// Declare the shared products array before starting the async request to avoid a script-order race.
-var PRODUCTS=[];
-window.__productsReady=db.from('products').select('id,name,category,region,price,image_url,description').order('created_at',{ascending:false}).then(({data,error})=>{
- if(error){console.error('تعذر تحميل المنتجات من قاعدة البيانات:',error);window.__productsError=error.message||'تعذر الاتصال بقاعدة البيانات';return []}
+// Load products directly from Supabase; the old products.js file is no longer used by the storefront.
+window.PRODUCTS=[];
+window.__productsError='جارٍ تحميل المنتجات...';
+window.__productsReady=db.from('products').select('*').order('created_at',{ascending:false}).then(({data,error})=>{
+ if(error){console.error('تعذر تحميل المنتجات من قاعدة البيانات:',error);window.__productsError=error.message||'تعذر الاتصال بقاعدة البيانات';window.PRODUCTS=[];return []}
  window.__productsError='';
- window.PRODUCTS=(data||[]).map(p=>({id:p.id,name:p.name,category:p.category,region:p.region||'عالمي',price:Number(p.price),image:p.image_url||'',description:p.description||''}));
+ window.PRODUCTS=(data||[]).map(p=>({id:p.id,name:p.name||'',category:p.category||'أخرى',region:p.region||'عالمي',price:Number(p.price)||0,image:p.image_url||'',description:p.description||''}));
  return window.PRODUCTS;
+}).catch(error=>{
+ console.error('فشل الاتصال بقاعدة بيانات المنتجات:',error);
+ window.__productsError=error.message||'تعذر الاتصال بقاعدة البيانات';
+ window.PRODUCTS=[];
+ return [];
 });
 </script>
-<script src="products.js"></script>
+
 <script>
 
 async function loadStoreAnnouncements(){
  const board=$('#announcementBoard');if(!board)return;
- const {data,error}=await db.from('announcements').select('id,title,body,kind,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(5);
- if(error){console.warn('Announcements are not available yet:',error.message);return}
+ let result;
+ try{result=await db.from('announcements').select('id,title,body,kind,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(5)}
+ catch(error){console.error('تعذر الاتصال بالإعلانات:',error);board.textContent='تعذر تحميل الإعلانات حالياً.';return}
+ const {data,error}=result;
+ if(error){console.warn('Announcements are not available yet:',error.message);board.textContent='تعذر تحميل الإعلانات: '+error.message;return}
  const items=data||[];board.textContent='';
  if(!items.length)return;
  const labels={update:'تحديث جديد',offer:'عرض خاص',important:'تنبيه مهم'};
@@ -370,12 +379,12 @@ const el=(tag,parent,text='',cls='')=>{const e=document.createElement(tag);e.tex
 const link=(p,text,msg,cls)=>{const a=el('a',p,text,cls);a.href=wa(msg);a.target='_blank';a.rel='noopener';return a};
 const cart=new Map();let cat='';
 $('#ask').href=wa('مرحباً، لدي سؤال');
-if(window.__productsReady){window.__productsReady.then(items=>{PRODUCTS=items||[];buildCategories();list()}).catch(err=>console.error(err))}
-function buildCategories(){$('#cats').textContent='';for(const name of new Set([...Object.keys(CATS),...PRODUCTS.map(p=>p.category)])){const b=el('button',$('#cats'),name);b.style.setProperty('--a',CATS[name]||'#333a80');b.onclick=()=>{cat=cat===name?'':name;document.querySelectorAll('#cats button').forEach(x=>x.classList.toggle('on',x===b&&!!cat));list();$('#list').scrollIntoView({block:'center'})}}}
+if(window.__productsReady){window.__productsReady.then(()=>{buildCategories();list()}).catch(err=>{window.__productsError=err.message||'تعذر تحميل المنتجات';window.PRODUCTS=[];buildCategories();list()})}
+function buildCategories(){$('#cats').textContent='';for(const name of new Set([...Object.keys(CATS),...window.PRODUCTS.map(p=>p.category)])){const b=el('button',$('#cats'),name);b.style.setProperty('--a',CATS[name]||'#333a80');b.onclick=()=>{cat=cat===name?'':name;document.querySelectorAll('#cats button').forEach(x=>x.classList.toggle('on',x===b&&!!cat));list();$('#list').scrollIntoView({block:'center'})}}}
 buildCategories();
 function list(){const box=$('#list'),q=$('#q').value.toLowerCase();box.textContent='';
  if(window.__productsError){const d=el('div',box,'','empty');el('h3',d,'تعذر تحميل المنتجات من قاعدة البيانات');el('p',d,window.__productsError);el('p',d,'تأكد من صلاحية قراءة جدول products في Supabase.');return}
- const found=PRODUCTS.filter(p=>p.name.toLowerCase().includes(q)&&(!cat||p.category===cat));
+ const found=window.PRODUCTS.filter(p=>p.name.toLowerCase().includes(q)&&(!cat||p.category===cat));
  if(!found.length){const d=el('div',box,'','empty');el('h3',d,'لا توجد منتجات معروضة هنا حالياً');el('p',d,'أرسل لنا ما تبحث عنه ونخبرك بتوفره.');link(d,'اسأل على واتساب','مرحباً، أبحث عن '+(cat||q||'منتج'),'btn main')}
  for(const p of found){const a=el('article',box);a.classList.add('product-card');a.tabIndex=0;a.setAttribute('role','button');a.setAttribute('aria-label','عرض تفاصيل '+p.name);a.onclick=()=>showProduct(p);a.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showProduct(p)}};const c=el(p.image?'img':'div',a,p.image?'':p.name,'cover');if(p.image){c.src=p.image;c.alt=p.name}c.style.setProperty('--a',CATS[p.category]||'#333a80');
   const i=el('div',a,'','info');el('h3',i,p.name);el('p',i,p.category+'، '+p.region);el('b',i,money(p.price));const detail=el('button',i,'عرض التفاصيل');detail.type='button';detail.onclick=e=>{e.stopPropagation();showProduct(p)};const add=el('button',i,'أضف إلى السلة','main');add.type='button';add.setAttribute('aria-label','أضف '+p.name+' إلى السلة');add.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();cart.set(p,(cart.get(p)||0)+1);draw();showToast(p.name);add.textContent='تمت الإضافة ✓';add.disabled=true;setTimeout(()=>{add.textContent='أضف إلى السلة';add.disabled=false},900)})}
