@@ -283,8 +283,25 @@ footer{background:linear-gradient(100deg,#090909,#17130d 55%,#090909);border-top
 #toast{border-color:#d5a84c99;background:linear-gradient(135deg,#3a2a12f5,#17130df5)}
 @media(max-width:650px){.hero{background:radial-gradient(ellipse at 80% 10%,#b9892a2b,transparent 38%),linear-gradient(115deg,#090909,#1a1711 60%,#090909)}}
 
+
+/* Store announcements and visitor update notice */
+.announcement-board{width:min(1280px,100%);margin:14px auto 0;padding:0 clamp(16px,3vw,34px);display:grid;gap:9px}
+.announcement-item{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;border:1px solid #d5a84c66;border-radius:12px;background:linear-gradient(110deg,#2b2112,#15120d);cursor:pointer;box-shadow:0 8px 25px #0003}
+.announcement-symbol{width:34px;height:34px;flex:0 0 34px;border-radius:10px;display:grid;place-items:center;background:#594019;color:#f5d47d;font-size:17px}
+.announcement-item strong{display:block;color:#f2d17e;font-size:12px}
+.announcement-item p{margin:2px 0 0;color:#d4c8ae;font-size:11px;line-height:1.8;white-space:pre-wrap}
+.announcement-item small{display:block;color:#9e8d6e;font-size:9px;margin-top:3px}
+#announcementPopup{width:min(520px,calc(100% - 24px));height:auto;max-height:85vh;margin:auto;padding:23px;border:1px solid #d5a84c88;border-radius:18px;background:linear-gradient(155deg,#211b11,#101010);color:var(--text);box-shadow:0 24px 80px #000b}
+#announcementPopup::backdrop{background:#000c;backdrop-filter:blur(5px)}
+.announcement-popup-kicker{color:#e5bd63;font-size:10px;font-weight:800;letter-spacing:1px}
+#announcementPopup h2{font-size:21px;margin:9px 0}
+#announcementPopup p{color:#d4c8ae;white-space:pre-wrap;line-height:2;font-size:13px}
+.announcement-popup-actions{display:flex;justify-content:flex-end;margin-top:18px}
+@media(max-width:650px){.announcement-board{margin-top:10px;gap:7px}.announcement-item{padding:11px}.announcement-item p{font-size:10px}#announcementPopup{padding:18px}}
+
 </style></head><body>
 <header><div class="wrap"><a class="logo" href="#" aria-label="نبض - الصفحة الرئيسية">نبض <span>متجر الألعاب الرقمية</span></a><nav class="nav-links"><a href="#store">المتجر</a><a href="#how">طريقة الشراء</a><a href="#faq">الأسئلة الشائعة</a><a href="#team">فريق العمل</a></nav><div class="header-actions"><button id="install">تنزيل التطبيق</button><button id="open" class="cart-btn">السلة (0)</button></div></div></header>
+<div class="announcement-board" id="announcementBoard" aria-live="polite"></div>
 <section class="hero"><div class="wrap"><div class="hero-copy"><span class="eyebrow">✦ وجهتك للألعاب الرقمية</span><h1>اللعب يبدأ من <em>هنا.</em></h1><p>اكتشف ألعابك المفضلة للكمبيوتر وPlayStation وXbox. تصفّح المنتجات، اعرف تفاصيلها، وأرسل طلبك بسهولة.</p><div class="hero-actions"><a class="btn main" href="#store">تصفّح المتجر ←</a><a class="btn" id="ask" target="_blank" rel="noopener">تواصل معنا</a></div><div class="hero-badges"><span>منتجات رقمية</span><span>تفاصيل واضحة</span><span>طلب سهل وسريع</span></div></div><div class="hero-art" role="img" aria-label="مساحة ألعاب حديثة"><div class="hero-photo"></div><div class="hero-glass"><span>HSEENJD / GAME STORE</span><strong>PLAY<br>YOUR WAY.</strong><small>اكتشف عالمك القادم</small></div><div class="hero-chip chip-one">✦ ألعاب رقمية</div><div class="hero-chip chip-two">⌁ تجربة تسوّق أسهل</div></div></div></section>
 <div class="wrap feature-strip"><div class="feature"><span class="feature-icon">◈</span><div><b>ألعاب رقمية متنوعة</b><small>تصفح الأقسام والمنتجات</small></div></div><div class="feature"><span class="feature-icon">⌕</span><div><b>ابحث بسهولة</b><small>اعثر على اللعبة التي تريدها</small></div></div><div class="feature"><span class="feature-icon">✓</span><div><b>طلب منظم</b><small>احفظ طلبك وتابع تفاصيله</small></div></div></div>
 <main class="wrap"><section class="section" id="store"><div class="section-head"><div><span class="section-kicker">DISCOVER</span><h2>تسوّق حسب القسم</h2><p>اختر المنصة لعرض الألعاب المتوفرة.</p></div></div><div class="cats" id="cats"></div></section>
@@ -294,6 +311,7 @@ footer{background:linear-gradient(100deg,#090909,#17130d 55%,#090909);border-top
 <section class="section team-section" id="team"><div class="section-head"><div><span class="section-kicker">THE TEAM / BUILDING NABD</span><h2>العقول التي تصنع التجربة</h2><p>فريق العمل والتطوير خلف متجر نبض.</p></div><span class="team-stamp">NABD STUDIO <b>✦</b></span></div><div class="team-grid"><article class="team-card"><div class="team-topline"><span>01 / CORE TEAM</span><span class="team-online">● فريق المشروع</span></div><div class="team-profile"><div class="team-avatar">ح</div><div><h3>حسين محمود</h3><p>صاحب المتجر · المبرمج والمطوّر</p></div></div><div class="team-tags"><span>تطوير الويب</span><span>برمجة الواجهة</span><span>إدارة المشروع</span></div><div class="team-bottom"><span>PRODUCT & DEVELOPMENT</span><b>H</b></div></article><article class="team-card"><div class="team-topline"><span>02 / CREATIVE TEAM</span><span class="team-online">● فريق المشروع</span></div><div class="team-profile"><div class="team-avatar">أ</div><div><h3>أحمد علي</h3><p>مطوّر الألعاب</p></div></div><div class="team-tags"><span>تطوير الألعاب</span><span>تجربة اللعب</span><span>الإبداع التقني</span></div><div class="team-bottom"><span>GAME DEVELOPMENT</span><b>A</b></div></article></div></section></main>
 <footer><div class="wrap"><span>نبض · متجر الألعاب الرقمية © <span id="year"></span></span><span>للتواصل عبر واتساب: <bdi>0771 275 0497</bdi></span></div></footer>
 <div id="toast" role="status" aria-live="polite" aria-atomic="true"><span class="toast-mark">✓</span><span><strong>تمت الإضافة إلى السلة</strong><small id="toast-message">يمكنك متابعة التسوق أو فتح السلة.</small></span></div>
+<dialog id="announcementPopup"><div class="announcement-popup-kicker">HSEENJD STORE · UPDATE</div><h2 id="announcementPopupTitle"></h2><p id="announcementPopupBody"></p><div class="announcement-popup-actions"><button type="button" class="main" id="closeAnnouncementPopup">حسناً، فهمت</button></div></dialog>
 <dialog id="cart"></dialog>
 <dialog id="productDetail" class="product-detail"></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -310,6 +328,37 @@ window.__productsReady=db.from('products').select('id,name,category,region,price
 </script>
 <script src="products.js"></script>
 <script>
+
+async function loadStoreAnnouncements(){
+ const board=$('#announcementBoard');if(!board)return;
+ const {data,error}=await db.from('announcements').select('id,title,body,kind,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(5);
+ if(error){console.warn('Announcements are not available yet:',error.message);return}
+ const items=data||[];board.textContent='';
+ if(!items.length)return;
+ const labels={update:'تحديث جديد',offer:'عرض خاص',important:'تنبيه مهم'};
+ items.slice(0,3).forEach(a=>{
+  const card=document.createElement('article');card.className='announcement-item';card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label','فتح الإعلان: '+a.title);
+  const icon=document.createElement('span');icon.className='announcement-symbol';icon.textContent=a.kind==='offer'?'✦':a.kind==='important'?'!':'↗';card.append(icon);
+  const copy=document.createElement('div');const title=document.createElement('strong');title.textContent=(labels[a.kind]||'إعلان')+' — '+a.title;copy.append(title);
+  const body=document.createElement('p');body.textContent=a.body;copy.append(body);
+  const date=document.createElement('small');date.textContent=new Date(a.created_at).toLocaleDateString('ar-IQ');copy.append(date);card.append(copy);
+  const open=()=>showStoreAnnouncement(a);card.addEventListener('click',open);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+  board.append(card);
+ });
+ const latest=items[0];let seen='';
+ try{seen=localStorage.getItem('hseenjd_seen_announcement')||''}catch(_){}
+ if(String(latest.id)!==seen){
+  showStoreAnnouncement(latest);
+  try{localStorage.setItem('hseenjd_seen_announcement',String(latest.id))}catch(_){}
+ }
+}
+function showStoreAnnouncement(a){
+ $('#announcementPopupTitle').textContent=a.title;
+ $('#announcementPopupBody').textContent=a.body;
+ const d=$('#announcementPopup');if(!d.open)d.showModal();
+}
+$('#closeAnnouncementPopup').onclick=()=>$('#announcementPopup').close();
+
 const PHONE='9647712750497';
 // المنتجات في ملف products.js، وتضاف من صفحة admin.html
 let PRODUCTS=window.PRODUCTS||[];
