@@ -64,6 +64,7 @@ begin
     raise exception 'سلة المشتريات غير صحيحة';
   end if;
 
+  -- First pass: calculate subtotal from authoritative database prices.
   for v_item in select value from jsonb_array_elements(p_items)
   loop
     v_count := v_count + 1;
@@ -71,15 +72,11 @@ begin
     begin v_quantity := (v_item->>'quantity')::integer;
     exception when others then raise exception 'كمية المنتج غير صحيحة'; end;
     if v_quantity < 1 or v_quantity > 20 then raise exception 'كمية المنتج يجب أن تكون بين 1 و20'; end if;
-    select p.name, p.price into v_product_name, v_price
-      from public.products p where p.id::text = v_product_id;
+    select p.price into v_price from public.products p where p.id::text = v_product_id;
     if not found then raise exception 'أحد المنتجات لم يعد متوفراً'; end if;
     if v_price is null or v_price < 0 then raise exception 'سعر المنتج غير صالح'; end if;
-    insert into public.order_items(order_id,product_id,product_name,unit_price,quantity,line_total)
-    values (null, v_product_id, v_product_name, v_price, v_quantity, v_price * v_quantity);
     v_subtotal := v_subtotal + (v_price * v_quantity);
   end loop;
-
   if v_count = 0 then raise exception 'السلة فارغة'; end if;
 
   if v_code is not null then
@@ -101,10 +98,16 @@ begin
   values(trim(p_customer_name),trim(p_phone),trim(p_address),coalesce(p_notes,''),v_total,v_code,v_discount)
   returning id into v_order_id;
 
-  -- Attach lines to the newly-created order.
-  update public.order_items set order_id=v_order_id
-  where order_id is null and created_at >= now() - interval '1 minute'
-    and product_id in (select value->>'id' from jsonb_array_elements(p_items));
+  -- Second pass: store immutable product/price snapshots against this order.
+  for v_item in select value from jsonb_array_elements(p_items)
+  loop
+    v_product_id := coalesce(v_item->>'id', '');
+    v_quantity := (v_item->>'quantity')::integer;
+    select p.name,p.price into v_product_name,v_price
+      from public.products p where p.id::text=v_product_id;
+    insert into public.order_items(order_id,product_id,product_name,unit_price,quantity,line_total)
+    values(v_order_id,v_product_id,v_product_name,v_price,v_quantity,v_price*v_quantity);
+  end loop;
 
   if v_code is not null then
     update public.coupons set used_count=used_count+1 where id=v_coupon.id;
