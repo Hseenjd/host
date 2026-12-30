@@ -213,9 +213,9 @@ async function beginAdminMfaEnrollment(){
  try{
   const {data,error}=await db.auth.mfa.enroll({factorType:'totp',friendlyName:'Hseenjd Admin'});
   if(error)throw error;
-  if(!data?.id||!data?.totp?.qr||!data?.totp?.secret)throw new Error('MFA enrollment response incomplete');
+  if(!data?.id||!(data?.totp?.qr_code||data?.totp?.qr)||!data?.totp?.secret)throw new Error('MFA enrollment response incomplete');
   pendingMfaEnrollment={factorId:data.id};
-  const qr=data.totp.qr;
+  const qr=data.totp.qr_code||data.totp.qr;
   $('mfaQr').src=qr.startsWith('data:')?qr:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(qr);
   $('mfaSecret').textContent=data.totp.secret;
   $('mfaEnrollSetup').hidden=false;
