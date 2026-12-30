@@ -112,6 +112,7 @@ async function publishAnnouncement(){
 }
 
 $('loginBtn').addEventListener('click',login);$('password').addEventListener('keydown',e=>{if(e.key==='Enter')login()});$('save').addEventListener('click',saveProduct);$('cancel').addEventListener('click',resetForm);$('cancelForm').addEventListener('click',resetForm);$('newProduct').addEventListener('click',openForm);$('logout').addEventListener('click',async()=>{await db.auth.signOut();setLoggedIn(false);resetForm();loginMessage('تم تسجيل الخروج')});$('refresh').addEventListener('click',async()=>{await Promise.all([loadProducts(),loadOrders(),loadAnnouncements()])});$('productSearch').addEventListener('input',renderProducts);$('orderSearch').addEventListener('input',renderOrders);$('orderFilter').addEventListener('change',renderOrders);document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.view)));document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
-$('publishAnnouncement').addEventListener('click',publishAnnouncement);$('refreshAnnouncements').addEventListener('click',loadAnnouncements);\n$('today').textContent=new Date().toLocaleDateString('ar-IQ',{weekday:'long',day:'numeric',month:'long'});$('year').textContent=new Date().getFullYear();
+$('publishAnnouncement').addEventListener('click',publishAnnouncement);$('refreshAnnouncements').addEventListener('click',loadAnnouncements);
+$('today').textContent=new Date().toLocaleDateString('ar-IQ',{weekday:'long',day:'numeric',month:'long'});$('year').textContent=new Date().getFullYear();
 (async()=>{const {data:{session}}=await db.auth.getSession();if(session)await checkAdmin()})();
 </script></body></html>
