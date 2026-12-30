@@ -209,8 +209,17 @@ function resetForm(){editingId=null;oldImage='';$('name').value='';$('region').v
 function openForm(){resetForm();$('productForm').hidden=false;$('formTitle').textContent='إضافة منتج جديد';$('save').textContent='حفظ المنتج';$('name').focus();window.scrollTo({top:0,behavior:'smooth'})}
 let pendingMfaEnrollment=null;
 async function beginAdminMfaEnrollment(){
- const button=$('mfaEnrollStart');button.disabled=true;$('mfaEnrollHint').textContent='جارٍ إنشاء إعداد المصادقة...';
+ const button=$('mfaEnrollStart');button.disabled=true;$('mfaEnrollHint').textContent='جارٍ فحص إعدادات المصادقة السابقة...';
  try{
+  // Clean up only unfinished enrollments left by an interrupted setup.
+  const {data:factorData,error:factorError}=await db.auth.mfa.listFactors();
+  if(factorError)throw factorError;
+  const staleFactors=(factorData?.totp||[]).filter(f=>f.friendly_name==='Hseenjd Admin'&&f.status!=='verified');
+  for(const factor of staleFactors){
+   const {error:removeError}=await db.auth.mfa.unenroll({factorId:factor.id});
+   if(removeError)throw removeError;
+  }
+  $('mfaEnrollHint').textContent='جارٍ إنشاء إعداد المصادقة...';
   const {data,error}=await db.auth.mfa.enroll({factorType:'totp',friendlyName:'Hseenjd Admin'});
   if(error)throw error;
   if(!data?.id||!(data?.totp?.qr_code||data?.totp?.qr)||!data?.totp?.secret)throw new Error('MFA enrollment response incomplete');
