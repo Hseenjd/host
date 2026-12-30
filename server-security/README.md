@@ -34,3 +34,9 @@ Do not claim the site is “unhackable”. Have the deployed host reviewed and t
 
 ## Hseenjd storefront integration warning
 The current `admin.html` uses Supabase Auth `signInWithPassword` and checks the `is_admin()` RPC before loading the dashboard. This standalone PHP login does **not** protect that existing page and must not be treated as a drop-in replacement. For the live GitHub Pages + Supabase site, the effective security boundary is Supabase Auth, correctly restricted `is_admin()` function permissions, Row Level Security policies on every table, and Storage policies. Keep the publishable key public by design; never expose a service-role/secret key. Enable MFA for the administrator in Supabase Auth settings and review `security-audit.sql` and `security-hardening.sql` before applying anything. Do not run the SQL migration blindly: it assumes all referenced tables, sequences, and RPC signatures already exist.
+
+
+## Existing Supabase admin panel update
+The existing `admin.html` now prompts for a TOTP challenge when the signed-in administrator has a verified TOTP factor, clears the password field after sign-in, uses generic login errors, and signs out after 15 minutes of inactivity in that browser tab. This does not create or enroll a TOTP factor automatically. If no verified factor exists, the page displays a warning and allows the current password-only flow so the owner is not unexpectedly locked out.
+
+**Important:** A browser-side MFA prompt is not sufficient by itself. Supabase RLS policies and any SECURITY DEFINER admin functions must also require an AAL2 JWT for privileged actions. Run the new checks in `security-audit.sql` (sections 16–17), inspect the exact current `is_admin()` definition and all policies, then enforce AAL2 in the database policies before treating MFA as mandatory. The SQL audit is read-only; it does not change policies.
