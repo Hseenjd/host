@@ -1242,7 +1242,39 @@ function renderFavorites(){
   const remove=el('button',card,'إزالة ♥','favorite-toggle is-favorite');remove.type='button';remove.onclick=()=>toggleFavorite(p.id);
  });
 }
-function showProduct(p){const d=$('#productDetail');d.textContent='';const close=el('button',d,'إغلاق');close.type='button';close.onclick=()=>d.close();if(p.image){const img=el('img',d,'','detail-image');img.src=p.image;img.alt=p.name}el('h2',d,p.name);el('p',d,p.category+' • '+p.region);el('h3',d,money(p.price));el('p',d,p.description||'لا يوجد وصف إضافي لهذا المنتج حالياً.','detail-copy');const actions=el('div',d,'','detail-actions');const favorite=el('button',actions,isFavorite(p.id)?'♥ إزالة من المفضلة':'♡ أضف للمفضلة','favorite-toggle'+(isFavorite(p.id)?' is-favorite':''));favorite.onclick=()=>{toggleFavorite(p.id);d.close()};const add=el('button',actions,'أضف إلى السلة','main');add.onclick=()=>{cart.set(p,(cart.get(p)||0)+1);draw();d.close();showToast(p.name)};d.showModal()}
+async function loadProductReviews(productId,box){
+ box.textContent='جارٍ تحميل التقييمات...';
+ const {data,error}=await db.from('product_reviews').select('id,rating,review_text,status,created_at').eq('product_id',String(productId)).order('created_at',{ascending:false}).limit(30);
+ box.textContent='';
+ if(error){box.textContent='تعذر تحميل التقييمات. تأكد من تشغيل product-reviews.sql.';return}
+ if(!data?.length){const empty=el('p',box,'لا توجد تقييمات لهذا المنتج حتى الآن.');empty.className='detail-copy';return}
+ data.forEach(r=>{const card=el('article',box,'','account-order');el('strong',card,'★'.repeat(Number(r.rating))+'☆'.repeat(5-Number(r.rating)));el('p',card,r.review_text);if(r.status==='pending')el('small',card,'تقييمك بانتظار مراجعة الإدارة');el('small',card,new Date(r.created_at).toLocaleDateString('ar-IQ'));});
+}
+function showProduct(p){
+ const d=$('#productDetail');d.textContent='';
+ const close=el('button',d,'إغلاق');close.type='button';close.onclick=()=>d.close();
+ if(p.image){const img=el('img',d,'','detail-image');img.src=p.image;img.alt=p.name}
+ el('h2',d,p.name);el('p',d,p.category+' • '+p.region);el('h3',d,money(p.price));el('p',d,p.description||'لا يوجد وصف إضافي لهذا المنتج حالياً.','detail-copy');
+ const actions=el('div',d,'','detail-actions');
+ const favorite=el('button',actions,isFavorite(p.id)?'♥ إزالة من المفضلة':'♡ أضف للمفضلة','favorite-toggle'+(isFavorite(p.id)?' is-favorite':''));favorite.onclick=()=>{toggleFavorite(p.id);d.close()};
+ const add=el('button',actions,'أضف إلى السلة','main');add.onclick=()=>{cart.set(p,(cart.get(p)||0)+1);draw();d.close();showToast(p.name)};
+ const reviewSection=el('section',d,'','product-reviews');el('h3',reviewSection,'تقييمات الزبائن');
+ const reviewList=el('div',reviewSection,'','account-history');loadProductReviews(p.id,reviewList);
+ const form=el('form',reviewSection,'','account-form');
+ const heading=el('p',form,currentCustomer?'شاركنا رأيك بالمنتج':'سجّل الدخول حتى تتمكن من كتابة تقييم.');
+ heading.className='detail-copy';
+ if(currentCustomer){
+  const ratingLabel=el('label',form,'التقييم من نجمة إلى خمس نجوم');
+  const rating=document.createElement('select');rating.required=true;rating.innerHTML='<option value="5">5 نجوم</option><option value="4">4 نجوم</option><option value="3">3 نجوم</option><option value="2">نجمتان</option><option value="1">نجمة واحدة</option>';ratingLabel.append(rating);
+  const reviewLabel=el('label',form,'اكتب تقييمك');
+  const review=document.createElement('textarea');review.required=true;review.minLength=5;review.maxLength=1000;review.placeholder='اكتب رأيك عن المنتج...';reviewLabel.append(review);
+  const submit=el('button',form,'إرسال التقييم','main');submit.type='submit';
+  form.addEventListener('submit',async event=>{event.preventDefault();submit.disabled=true;submit.textContent='جارٍ إرسال التقييم...';const {error}=await db.from('product_reviews').insert({product_id:String(p.id),user_id:currentCustomer.id,rating:Number(rating.value),review_text:review.value.trim(),status:'pending'});if(error){accountMessage(error.code==='23505'?'سبق أن أرسلت تقييماً لهذا المنتج.':'تعذر إرسال التقييم: '+error.message,true)}else{accountMessage('وصل تقييمك وهو بانتظار مراجعة الإدارة.');review.value='';await loadProductReviews(p.id,reviewList)}submit.disabled=false;submit.textContent='إرسال التقييم';});
+ }else{
+  const login=el('button',form,'فتح تسجيل الدخول','main');login.type='button';login.onclick=()=>{$('#accountButton').click()};
+ }
+ d.showModal();
+}
 
 
 // Customer authentication: Supabase Auth manages passwords securely.
