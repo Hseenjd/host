@@ -142,3 +142,28 @@ where n.nspname = 'public' and c.relkind = 'r'
   )
   and not c.relrowsecurity
 order by c.relname;
+
+
+-- 16) MFA assurance review for admin-related RLS policies.
+-- Policies that call is_admin() but do not require JWT aal2 may still allow
+-- password-only API access even when the admin page asks for a TOTP code.
+select schemaname, tablename, policyname, cmd,
+       qual as using_expression, with_check
+from pg_policies
+where schemaname = 'public'
+  and (
+    coalesce(qual,'') ilike '%is_admin%'
+    or coalesce(with_check,'') ilike '%is_admin%'
+  )
+  and (
+    coalesce(qual,'') not ilike '%aal2%'
+    and coalesce(with_check,'') not ilike '%aal2%'
+  )
+order by tablename, policyname;
+
+-- 17) Inspect the exact admin authorization function before changing it.
+select p.proname, p.prosecdef, p.proconfig,
+       pg_get_functiondef(p.oid) as definition
+from pg_proc p
+join pg_namespace n on n.oid = p.pronamespace
+where n.nspname = 'public' and p.proname = 'is_admin';
