@@ -51,6 +51,29 @@ article:hover{border-color:#4b9db6;box-shadow:0 16px 34px #0006}
 .team-avatar{background:linear-gradient(145deg,#183d53,#233e68);color:#69d7ed}
 footer{background:#070d17;border-top-color:#26374b}
 @media(max-width:650px){.hero{padding:39px 0 30px}.hero-art{width:min(88%,360px);height:235px;margin-top:12px}.hero-glass{right:12px;bottom:12px;padding:12px 14px;min-width:150px}.hero-glass strong{font-size:24px}.chip-one{left:-8px;top:12px}.chip-two{left:-8px;bottom:12px}}
+
+/* Subtle color balance: realistic, not overly neon */
+:root{--cyan:#55c5dc;--blue:#477fce;--pink:#a18bd0;--green:#69b99a}
+.hero{background:radial-gradient(ellipse at 82% 18%,#315d8230,transparent 36%),radial-gradient(ellipse at 12% 90%,#8c68401c,transparent 32%),linear-gradient(105deg,#0b1421 0%,#142238 52%,#0b1420 100%)}
+.hero-photo{background-image:linear-gradient(90deg,#07111d12,#07111d55),url('https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=1200&q=85');border-color:#7796b34d}
+.hero-photo:after{background:linear-gradient(135deg,#102d4820 10%,#07111d00 48%,#07111dcc 100%)}
+.hero-glass{background:linear-gradient(145deg,#10233adf,#111827eF);border-color:#8ba9c044}
+.hero-glass span{color:#7bd4e4}
+.hero-chip{background:#101f30eF;border-color:#7895ad55}
+.feature:nth-child(2) .feature-icon{background:#2b2a42;color:#b6a4ed}
+.feature:nth-child(3) .feature-icon{background:#20392f;color:#83c9a6}
+.cats button:nth-child(4n+1){--a:#55bcd2!important}
+.cats button:nth-child(4n+2){--a:#8d82ce!important}
+.cats button:nth-child(4n+3){--a:#d49b63!important}
+.cats button:nth-child(4n){--a:#65b58d!important}
+.cats button:after{height:3px;width:30px;opacity:.9}
+.section-kicker{color:#77c9d9}
+.info b{color:#78cde0}
+.primary,.main{background:linear-gradient(110deg,#5bc6d8,#5689d5);color:#071522}
+article:hover{border-color:#598ba5}
+.team-avatar{background:linear-gradient(145deg,#28566a,#4c4a79);color:#d3f5fa}
+footer{background:linear-gradient(100deg,#080e18,#111b2a 55%,#0a111c)}
+@media(max-width:650px){.hero{background:radial-gradient(ellipse at 80% 10%,#315d8230,transparent 38%),linear-gradient(115deg,#0b1421,#142238 60%,#0b1420)}}
 </style></head><body>
 <header><div class="wrap"><a class="logo" href="#" aria-label="نبض - الصفحة الرئيسية">نبض <span>متجر الألعاب الرقمية</span></a><nav class="nav-links"><a href="#store">المتجر</a><a href="#how">طريقة الشراء</a><a href="#faq">الأسئلة الشائعة</a><a href="#team">فريق العمل</a></nav><div class="header-actions"><button id="install">تنزيل التطبيق</button><button id="open" class="cart-btn">السلة (0)</button></div></div></header>
 <section class="hero"><div class="wrap"><div class="hero-copy"><span class="eyebrow">✦ وجهتك للألعاب الرقمية</span><h1>اللعب يبدأ من <em>هنا.</em></h1><p>اكتشف ألعابك المفضلة للكمبيوتر وPlayStation وXbox. تصفّح المنتجات، اعرف تفاصيلها، وأرسل طلبك بسهولة.</p><div class="hero-actions"><a class="btn main" href="#store">تصفّح المتجر ←</a><a class="btn" id="ask" target="_blank" rel="noopener">تواصل معنا</a></div><div class="hero-badges"><span>منتجات رقمية</span><span>تفاصيل واضحة</span><span>طلب سهل وسريع</span></div></div><div class="hero-art" role="img" aria-label="مساحة ألعاب حديثة"><div class="hero-photo"></div><div class="hero-glass"><span>HSEENJD / GAME STORE</span><strong>PLAY<br>YOUR WAY.</strong><small>اكتشف عالمك القادم</small></div><div class="hero-chip chip-one">✦ ألعاب رقمية</div><div class="hero-chip chip-two">⌁ تجربة تسوّق أسهل</div></div></div></section>
