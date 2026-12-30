@@ -16,14 +16,44 @@ dialog{margin:0 auto 0 0;height:100%;max-height:100%;width:min(430px,100%);backg
 @media(max-width:850px){.nav-links{gap:12px}.hero .wrap{grid-template-columns:1fr .75fr}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){header .wrap{min-height:65px;gap:8px;padding:0 12px}.logo{font-size:1.15rem}.logo:before{width:34px;height:34px}.nav-links{display:none}.header-actions button{font-size:10px;padding:8px 10px}.hero{padding:43px 0 34px}.hero .wrap{grid-template-columns:1fr;gap:10px;min-height:0}.hero h1{font-size:2.35rem}.hero p{font-size:12px}.hero-art{width:min(76%,280px);margin-top:10px}.hero-badges{gap:10px;font-size:9px}.feature-strip{grid-template-columns:1fr;gap:8px;padding:13px 0}.feature{padding:10px}.section{padding-top:34px}.section-head{align-items:flex-start}.cats{gap:8px}.cats button{min-height:83px;padding:11px;font-size:11px}#list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cover{aspect-ratio:1/1}.info{padding:10px}.info h3{font-size:11px}.info b{font-size:13px}.info button{font-size:9px;padding:8px 5px}.steps{grid-template-columns:1fr}.faq-grid,.team-grid{grid-template-columns:1fr}footer .wrap{justify-content:center;text-align:center}dialog{padding:17px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Premium storefront refinement */
+:root{--bg:#070b13;--panel:#101827;--panel2:#142033;--line:#25354b;--text:#f4f7fb;--muted:#9baabd;--cyan:#42c8e8;--blue:#2875dc;--pink:#8e72d9}
+body{background:#080d16}
+header{background:rgba(7,12,21,.94);border-bottom-color:#1d2b3e;box-shadow:0 8px 28px #0005}
+.logo:before{border-radius:11px;background:linear-gradient(145deg,#42c8e8,#2875dc);box-shadow:0 5px 18px #2875dc30}
+.hero{padding:62px 0 54px;background:linear-gradient(105deg,#091321 0%,#101d30 52%,#0a111d 100%);border-bottom-color:#24354a}
+.hero:before{opacity:.42;background-size:56px 56px}
+.hero h1{letter-spacing:-1.6px}
+.hero p{color:#b4c0d0;line-height:2}
+.hero-art{position:relative;width:min(100%,470px);height:315px;justify-self:center;overflow:visible;filter:none;animation:none;border-radius:22px}
+.hero-photo{position:absolute;inset:0;border-radius:22px;overflow:hidden;background:linear-gradient(90deg,#07111d22,#07111d88),url('https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=1200&q=85') center/cover;box-shadow:0 24px 55px #0008;border:1px solid #6b819733}
+.hero-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#07111d22 15%,#07111d00 48%,#07111dcc 100%)}
+.hero-glass{position:absolute;z-index:1;right:22px;bottom:22px;padding:17px 20px;min-width:190px;border-radius:15px;background:#081321c9;border:1px solid #d5e8ff30;backdrop-filter:blur(14px);box-shadow:0 12px 30px #0006}
+.hero-glass span{display:block;color:#62d4ec;font-size:9px;letter-spacing:2px;font-weight:800}
+.hero-glass strong{display:block;font:800 31px/1.05 Arial,sans-serif;letter-spacing:1px;color:#fff;margin:7px 0}
+.hero-glass small{font-size:10px;color:#c0ccda}
+.hero-chip{position:absolute;z-index:2;padding:9px 13px;border-radius:10px;background:#0a1728e8;border:1px solid #6d849b55;color:#e9f4ff;font-size:10px;box-shadow:0 8px 22px #0005;backdrop-filter:blur(10px)}
+.chip-one{top:18px;left:-15px}.chip-two{bottom:25px;left:-25px}
+.feature{background:#101a29;border-color:#26374c}
+.feature-icon{background:#172b3e;color:#54cbe8}
+.cats button{background:linear-gradient(145deg,#121f31,#0e1725);border-color:#293a50}
+.cats button.on,.cats button:hover{background:#17283c}
+#q{background:#0d1725;border-color:#293a50}
+article{background:#101a29;border-color:#29394d;border-radius:13px}
+article:hover{border-color:#4b9db6;box-shadow:0 16px 34px #0006}
+.cover{background-color:#0b1524}
+.info{padding:15px}
+.info b{color:#55cce9}
+.info button{border-radius:9px}
+.primary,.main{background:linear-gradient(110deg,#48cce6,#347fe2);color:#061321;box-shadow:0 6px 18px #2875dc2b}
+.steps div,.team-card,details{background:#101a29;border-color:#29394d}
+.team-avatar{background:linear-gradient(145deg,#183d53,#233e68);color:#69d7ed}
+footer{background:#070d17;border-top-color:#26374b}
+@media(max-width:650px){.hero{padding:39px 0 30px}.hero-art{width:min(88%,360px);height:235px;margin-top:12px}.hero-glass{right:12px;bottom:12px;padding:12px 14px;min-width:150px}.hero-glass strong{font-size:24px}.chip-one{left:-8px;top:12px}.chip-two{left:-8px;bottom:12px}}
 </style></head><body>
 <header><div class="wrap"><a class="logo" href="#" aria-label="نبض - الصفحة الرئيسية">نبض <span>متجر الألعاب الرقمية</span></a><nav class="nav-links"><a href="#store">المتجر</a><a href="#how">طريقة الشراء</a><a href="#faq">الأسئلة الشائعة</a><a href="#team">فريق العمل</a></nav><div class="header-actions"><button id="install">تنزيل التطبيق</button><button id="open" class="cart-btn">السلة (0)</button></div></div></header>
-<section class="hero"><img class="art" src="hero.jpg" alt="" hidden onload="this.hidden=false" onerror="this.remove()"><div class="wrap"><div class="hero-copy"><span class="eyebrow">✦ وجهتك للألعاب الرقمية</span><h1>اللعب يبدأ من <em>هنا.</em></h1><p>اكتشف ألعابك المفضلة للكمبيوتر وPlayStation وXbox. تصفّح المنتجات، اعرف تفاصيلها، وأرسل طلبك بسهولة.</p><div class="hero-actions"><a class="btn main" href="#store">تصفّح المتجر ←</a><a class="btn" id="ask" target="_blank" rel="noopener">تواصل معنا</a></div><div class="hero-badges"><span>منتجات رقمية</span><span>تفاصيل واضحة</span><span>طلب سهل وسريع</span></div></div><svg class="hero-art" viewBox="0 0 520 390" role="img" aria-label="رسم توضيحي لعالم الألعاب الرقمية" xmlns="http://www.w3.org/2000/svg">
-<defs><linearGradient id="neon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#25d9ef"/><stop offset=".55" stop-color="#3978ff"/><stop offset="1" stop-color="#b34cff"/></linearGradient><radialGradient id="orb"><stop stop-color="#25d9ef" stop-opacity=".35"/><stop offset="1" stop-color="#25d9ef" stop-opacity="0"/></radialGradient><filter id="glow"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-<circle cx="280" cy="185" r="178" fill="url(#orb)"/><circle cx="280" cy="185" r="130" stroke="#25d9ef" stroke-opacity=".2" stroke-width="1.5" stroke-dasharray="5 9"/><circle cx="280" cy="185" r="105" stroke="#8c63ff" stroke-opacity=".35" stroke-width="2"/>
-<g transform="translate(95 54) rotate(-8 180 130)"><rect x="42" y="12" width="275" height="185" rx="22" fill="#111f38" stroke="url(#neon)" stroke-width="3"/><rect x="55" y="25" width="249" height="158" rx="13" fill="#081426"/><path d="M55 142l72-61 47 39 48-57 82 75v45H55z" fill="#1b4770" opacity=".8"/><circle cx="230" cy="72" r="19" fill="#25d9ef" opacity=".8"/><path d="M20 205h320l34 25H-12z" fill="#243d60" stroke="#4d83bd" stroke-width="2"/></g>
-<g transform="translate(130 202)" filter="url(#glow)"><path d="M48 22h52l14 14h43l14-14h52c39 0 59 55 65 96 4 31-24 44-44 24l-35-36H62l-35 36c-20 20-48 7-44-24 6-41 26-96 65-96z" fill="#172944" stroke="url(#neon)" stroke-width="5"/><path d="M72 58h13v13h13v13H85v13H72V84H59V71h13z" fill="#25d9ef"/><g fill="#c18aff"><circle cx="226" cy="58" r="9"/><circle cx="248" cy="80" r="9"/><circle cx="204" cy="80" r="9"/></g><circle cx="147" cy="84" r="11" fill="#3978ff"/><circle cx="178" cy="84" r="11" fill="#3978ff"/></g>
-<g fill="#25d9ef"><path d="M52 74l5 14 14 5-14 5-5 14-5-14-14-5 14-5z"/><path d="M432 90l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/></g><circle cx="425" cy="270" r="7" fill="#b34cff"/><circle cx="70" cy="280" r="5" fill="#3978ff"/></svg></div></section>
+<section class="hero"><div class="wrap"><div class="hero-copy"><span class="eyebrow">✦ وجهتك للألعاب الرقمية</span><h1>اللعب يبدأ من <em>هنا.</em></h1><p>اكتشف ألعابك المفضلة للكمبيوتر وPlayStation وXbox. تصفّح المنتجات، اعرف تفاصيلها، وأرسل طلبك بسهولة.</p><div class="hero-actions"><a class="btn main" href="#store">تصفّح المتجر ←</a><a class="btn" id="ask" target="_blank" rel="noopener">تواصل معنا</a></div><div class="hero-badges"><span>منتجات رقمية</span><span>تفاصيل واضحة</span><span>طلب سهل وسريع</span></div></div><div class="hero-art" role="img" aria-label="مساحة ألعاب حديثة"><div class="hero-photo"></div><div class="hero-glass"><span>HSEENJD / GAME STORE</span><strong>PLAY<br>YOUR WAY.</strong><small>اكتشف عالمك القادم</small></div><div class="hero-chip chip-one">✦ ألعاب رقمية</div><div class="hero-chip chip-two">⌁ تجربة تسوّق أسهل</div></div></div></section>
 <div class="wrap feature-strip"><div class="feature"><span class="feature-icon">◈</span><div><b>ألعاب رقمية متنوعة</b><small>تصفح الأقسام والمنتجات</small></div></div><div class="feature"><span class="feature-icon">⌕</span><div><b>ابحث بسهولة</b><small>اعثر على اللعبة التي تريدها</small></div></div><div class="feature"><span class="feature-icon">✓</span><div><b>طلب منظم</b><small>احفظ طلبك وتابع تفاصيله</small></div></div></div>
 <main class="wrap"><section class="section" id="store"><div class="section-head"><div><span class="section-kicker">DISCOVER</span><h2>تسوّق حسب القسم</h2><p>اختر المنصة لعرض الألعاب المتوفرة.</p></div></div><div class="cats" id="cats"></div></section>
 <section class="section"><div class="section-head"><div><span class="section-kicker">OUR COLLECTION</span><h2>استكشف المنتجات</h2><p>تفاصيل وأسعار المنتجات المتوفرة في المتجر.</p></div></div><input id="q" placeholder="⌕  ابحث عن لعبة أو منتج..." aria-label="ابحث عن منتج"><div id="list"></div></section>
