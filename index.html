@@ -917,8 +917,41 @@ html[data-theme="light"] dialog,html[data-theme="light"] .product-detail{backgro
 html[data-theme="light"] #mainNav.open{background:#fff!important}
 html[data-theme="light"] #mainNav.open a{color:#294d73!important}
 
+
+/* Notification bell and announcements inbox */
+.announcement-board{display:none!important}
+.notifications-button{position:relative;min-width:42px;padding:9px 12px!important;border:1px solid #6aa9c755!important;background:linear-gradient(145deg,#172b43,#101d30)!important;color:#d9f4ff!important;border-radius:12px!important}
+.notification-bell{font-size:19px;line-height:1}
+.notification-label{font-size:10px}
+.notification-count{position:absolute;top:-7px;right:-7px;min-width:19px;height:19px;padding:0 5px;border-radius:20px;background:#ed5b75;color:#fff;font:800 10px/19px Arial,sans-serif;text-align:center;border:2px solid #0b1421}
+.notifications-dialog{width:min(510px,calc(100% - 22px));height:min(690px,88vh);max-height:88vh;margin:auto;padding:0;border:1px solid #527b9b66;border-radius:20px;background:linear-gradient(155deg,#14243a,#0b1422);color:#edf6ff;box-shadow:0 25px 90px #000b;overflow:hidden}
+.notifications-dialog::backdrop{background:#020814c9;backdrop-filter:blur(6px)}
+.notifications-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:22px 22px 17px;border-bottom:1px solid #ffffff16;background:linear-gradient(110deg,#1b3550,#142239)}
+.notifications-heading h2{font-size:19px;margin:6px 0 2px}
+.notifications-heading p{font-size:10px;color:#a9bdd1}
+.notification-close{width:34px;height:34px;padding:0!important;border-radius:10px!important}
+.announcement-list{max-height:calc(88vh - 105px);overflow:auto;padding:10px}
+.notification-item{width:100%;display:flex;align-items:flex-start;gap:12px;text-align:right;padding:14px 12px;margin:0 0 7px;border:1px solid #ffffff12;border-radius:13px;background:#ffffff06;color:#edf6ff;cursor:pointer}
+.notification-item:hover{background:#203750;border-color:#65c7dd66}
+.notification-item.unread{background:linear-gradient(110deg,#1a354c,#14243a);border-color:#5bbbd34d}
+.notification-symbol{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:11px;background:#24445b;color:#8ce0ed;font-size:17px}
+.notification-copy{min-width:0;display:block;flex:1}
+.notification-copy strong{display:block;font-size:11px;color:#e8f7ff;margin-bottom:3px}
+.notification-preview{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#aebfd1;font-size:10px;line-height:1.9;white-space:pre-wrap}
+.notification-copy small{display:block;color:#8096ad;font-size:9px;margin-top:5px}
+.notifications-empty{padding:30px 12px;text-align:center;color:#a9bdd1;font-size:12px}
+html[data-theme="light"] .notifications-dialog{background:#f7fbff!important;color:#203b5e!important;border-color:#c8d9eb!important}
+html[data-theme="light"] .notifications-heading{background:linear-gradient(110deg,#e3f1ff,#e9e9fb)!important;border-color:#d6e3f1!important}
+html[data-theme="light"] .notifications-heading p,html[data-theme="light"] .notification-preview{color:#607995!important}
+html[data-theme="light"] .notification-item{background:#fff!important;color:#203b5e!important;border-color:#dce7f3!important}
+html[data-theme="light"] .notification-item.unread{background:#eaf5ff!important;border-color:#9fc6e5!important}
+html[data-theme="light"] .notification-copy strong{color:#25486d!important}
+html[data-theme="light"] .notification-symbol{background:#e2f1fb!important;color:#397ba9!important}
+html[data-theme="light"] .notification-count{border-color:#f8fbff}
+@media(max-width:650px){.notifications-button{padding:8px 9px!important;min-width:38px}.notification-label{display:none}.notifications-dialog{height:84vh;max-height:84vh}.announcement-list{max-height:calc(84vh - 105px)}.notifications-heading{padding:18px}}
+
 </style></head><body>
-<header><div class="wrap"><a class="logo" href="#" aria-label="نبض - الصفحة الرئيسية">نبض <span>متجر الألعاب الرقمية</span></a><nav class="nav-links" id="mainNav"><a href="#store">المتجر</a><a href="#how">طريقة الشراء</a><a href="#faq">الأسئلة الشائعة</a><a href="#team">فريق العمل</a></nav><div class="header-actions"><button id="menuToggle" class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button><button id="themeToggle" class="theme-toggle" type="button" aria-label="تفعيل الوضع الفاتح"><span class="theme-icon">☀</span><span class="theme-label">الوضع الفاتح</span></button><button id="install">تنزيل التطبيق</button><button id="open" class="cart-btn">السلة (0)</button></div></div></header>
+<header><div class="wrap"><a class="logo" href="#" aria-label="نبض - الصفحة الرئيسية">نبض <span>متجر الألعاب الرقمية</span></a><nav class="nav-links" id="mainNav"><a href="#store">المتجر</a><a href="#how">طريقة الشراء</a><a href="#faq">الأسئلة الشائعة</a><a href="#team">فريق العمل</a></nav><div class="header-actions"><button id="menuToggle" class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button><button id="notificationsButton" class="notifications-button" type="button" aria-label="فتح الإشعارات" aria-haspopup="dialog" aria-controls="announcementsDialog"><span class="notification-bell">♧</span><span class="notification-label">الإشعارات</span><span id="notificationCount" class="notification-count" hidden>0</span></button><button id="themeToggle" class="theme-toggle" type="button" aria-label="تفعيل الوضع الفاتح"><span class="theme-icon">☀</span><span class="theme-label">الوضع الفاتح</span></button><button id="install">تنزيل التطبيق</button><button id="open" class="cart-btn">السلة (0)</button></div></div></header>
 <div class="announcement-board" id="announcementBoard" aria-live="polite"></div>
 <section class="hero hero-cinema"><div class="hero-index">NABD <span>—</span> DIGITAL WORLDS / 2026</div><div class="wrap"><div class="hero-copy"><span class="eyebrow"><i></i> PLAY BEYOND THE ORDINARY</span><h1>مو مجرد لعبة،<br><em>هذا عالمك.</em></h1><p>ادخل إلى عوالمك المفضلة. اكتشف ألعاباً وأكواداً رقمية مختارة، بتجربة واضحة وسريعة من أول استكشاف إلى إرسال طلبك.</p><div class="hero-actions"><a class="btn main" href="#store">اكتشف المجموعة <span>↙</span></a><a class="btn" id="ask" target="_blank" rel="noopener">تواصل مع نبض <span>↗</span></a></div><div class="hero-badges"><span>PC & STEAM</span><span>PLAYSTATION</span><span>XBOX</span></div><div class="hero-edition"><span>01</span><i></i><small>YOUR NEXT<br>LEVEL STARTS HERE</small></div></div><div class="hero-art hero-art-stage" role="img" aria-label="مشهد ألعاب سينمائي"><div class="hero-photo"></div><div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div><div class="hero-art-label">THE PLAY<br><b>UNIVERSE</b></div><div class="hero-glass"><span>HSEENJD / NABD STORE</span><strong>LEVEL<br>UP.</strong><small>اختَر عالمك القادم</small></div><div class="hero-chip chip-one">✦ CURATED DIGITAL PICKS</div><div class="hero-chip chip-two">N° 001 — GAME CULTURE</div><div class="hero-side-note">DISCOVER · CHOOSE · PLAY</div></div></div><div class="hero-bottomline"><span>BUILT FOR PLAYERS</span><span>SCROLL TO EXPLORE ↓</span><span>HSEENJD / 001</span></div></section>
 <div class="wrap feature-strip"><div class="feature"><span class="feature-icon">◈</span><div><b>ألعاب رقمية متنوعة</b><small>تصفح الأقسام والمنتجات</small></div></div><div class="feature"><span class="feature-icon">⌕</span><div><b>ابحث بسهولة</b><small>اعثر على اللعبة التي تريدها</small></div></div><div class="feature"><span class="feature-icon">✓</span><div><b>طلب منظم</b><small>احفظ طلبك وتابع تفاصيله</small></div></div></div>
@@ -929,6 +962,7 @@ html[data-theme="light"] #mainNav.open a{color:#294d73!important}
 <section class="section team-section" id="team"><div class="section-head"><div><span class="section-kicker">MEET THE CREATORS / NABD STUDIO</span><h2>المبرمجون وصنّاع التجربة</h2><p>تعرف على فريق التطوير والإبداع خلف متجر نبض.</p></div><span class="team-stamp">THE PEOPLE BEHIND NABD <b>✦</b></span></div><div class="creator-grid"><article class="creator-card creator-main"><div class="creator-kicker">01 / FOUNDER & LEAD DEVELOPER</div><div class="creator-identity"><div class="creator-avatar">ح</div><div><h3>حسين محمود</h3><p>صاحب المشروع · المبرمج والمطوّر الرئيسي</p></div></div><p class="creator-bio">مسؤول عن بناء المتجر وتطوير الواجهة وربط الخدمات والأنظمة.</p><div class="creator-skills"><span>برمجة الويب</span><span>تطوير الواجهة</span><span>قواعد البيانات</span><span>إدارة المشروع</span></div><div class="creator-foot"><span>LEAD DEVELOPER</span><b>H</b></div></article><article class="creator-card"><div class="creator-kicker">02 / GAME CREATION</div><div class="creator-identity"><div class="creator-avatar creator-avatar-alt">أ</div><div><h3>أحمد علي</h3><p>مطوّر الألعاب</p></div></div><p class="creator-bio">يهتم بتطوير الألعاب وتجربة اللعب والإبداع التقني.</p><div class="creator-skills"><span>تطوير الألعاب</span><span>تجربة اللعب</span><span>الإبداع التقني</span></div><div class="creator-foot"><span>GAME DEVELOPER</span><b>A</b></div></article><article class="creator-card creator-design"><div class="creator-kicker">03 / CREATIVE DIRECTION</div><div class="creator-identity"><div class="creator-avatar creator-avatar-design">✦</div><div><h3>NABD Creative</h3><p>هوية وتصميم المتجر</p></div></div><p class="creator-bio">مساحة مخصصة لعرض هوية المتجر والتصميم البصري وتجربة المستخدم.</p><div class="creator-skills"><span>تصميم الواجهة</span><span>الهوية البصرية</span><span>تجربة المستخدم</span></div><div class="creator-foot"><span>DESIGN & EXPERIENCE</span><b>✦</b></div></article></div></section></main>
 <footer><div class="wrap"><span>نبض · متجر الألعاب الرقمية © <span id="year"></span></span><span>للتواصل عبر واتساب: <bdi>0771 275 0497</bdi></span></div></footer>
 <div id="toast" role="status" aria-live="polite" aria-atomic="true"><span class="toast-mark">✓</span><span><strong>تمت الإضافة إلى السلة</strong><small id="toast-message">يمكنك متابعة التسوق أو فتح السلة.</small></span></div>
+<dialog id="announcementsDialog" class="announcements-dialog"><div class="notifications-heading"><div><span class="announcement-popup-kicker">NABD STORE · NOTIFICATIONS</span><h2>الإشعارات والإعلانات</h2><p>آخر أخبار وتحديثات متجر نبض.</p></div><button type="button" id="closeAnnouncements" class="notification-close" aria-label="إغلاق">✕</button></div><div id="announcementList" class="announcement-list"><p class="notifications-empty">جارٍ تحميل الإعلانات...</p></div></dialog>
 <dialog id="announcementPopup"><div class="announcement-popup-kicker">HSEENJD STORE · UPDATE</div><h2 id="announcementPopupTitle"></h2><p id="announcementPopupBody"></p><div class="announcement-popup-actions"><button type="button" class="main" id="closeAnnouncementPopup">حسناً، فهمت</button></div></dialog>
 <dialog id="cart"></dialog>
 <dialog id="productDetail" class="product-detail"></dialog>
@@ -965,37 +999,51 @@ try{
 <script>
 
 async function loadStoreAnnouncements(){
- const board=$('#announcementBoard');if(!board)return;
- if(!db){board.textContent='الإعلانات غير متاحة حالياً؛ تعذر الاتصال بقاعدة البيانات.';return}
+ const listBox=$('#announcementList'),badge=$('#notificationCount'),button=$('#notificationsButton');
+ if(!listBox||!badge||!button)return;
+ if(!db){listBox.textContent='الإعلانات غير متاحة حالياً؛ تعذر الاتصال بقاعدة البيانات.';return}
  let result;
- try{result=await db.from('announcements').select('id,title,body,kind,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(5)}
- catch(error){console.error('تعذر الاتصال بالإعلانات:',error);board.textContent='تعذر تحميل الإعلانات حالياً.';return}
+ try{result=await db.from('announcements').select('id,title,body,kind,created_at').eq('is_published',true).order('created_at',{ascending:false}).limit(30)}
+ catch(error){console.error('تعذر الاتصال بالإعلانات:',error);listBox.textContent='تعذر تحميل الإعلانات حالياً.';return}
  const {data,error}=result;
- if(error){console.warn('Announcements are not available yet:',error.message);board.textContent='تعذر تحميل الإعلانات: '+error.message;return}
- const items=data||[];board.textContent='';
- if(!items.length)return;
+ if(error){console.warn('Announcements are not available yet:',error.message);listBox.textContent='تعذر تحميل الإعلانات: '+error.message;return}
+ const items=data||[];
+ window.__storeAnnouncements=items;
+ listBox.textContent='';
+ if(!items.length){el('p',listBox,'ماكو إعلانات جديدة حالياً.','notifications-empty');badge.hidden=true;return}
+ let seen=[];
+ try{seen=JSON.parse(localStorage.getItem('hseenjd_seen_announcements')||'[]')}catch(_){}
+ if(!Array.isArray(seen))seen=[];
+ const unread=items.filter(a=>!seen.includes(String(a.id))).length;
+ badge.textContent=unread>99?'99+':String(unread);
+ badge.hidden=unread===0;
+ button.setAttribute('aria-label',unread?'الإشعارات، '+unread+' غير مقروء':'الإشعارات');
  const labels={update:'تحديث جديد',offer:'عرض خاص',important:'تنبيه مهم'};
- items.slice(0,3).forEach(a=>{
-  const card=document.createElement('article');card.className='announcement-item';card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label','فتح الإعلان: '+a.title);
-  const icon=document.createElement('span');icon.className='announcement-symbol';icon.textContent=a.kind==='offer'?'✦':a.kind==='important'?'!':'↗';card.append(icon);
-  const copy=document.createElement('div');const title=document.createElement('strong');title.textContent=(labels[a.kind]||'إعلان')+' — '+a.title;copy.append(title);
-  const body=document.createElement('p');body.textContent=a.body;copy.append(body);
-  const date=document.createElement('small');date.textContent=new Date(a.created_at).toLocaleDateString('ar-IQ');copy.append(date);card.append(copy);
-  const open=()=>showStoreAnnouncement(a);card.addEventListener('click',open);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
-  board.append(card);
+ items.forEach(a=>{
+  const card=document.createElement('button');card.type='button';card.className='notification-item'+(seen.includes(String(a.id))?'':' unread');
+  const symbol=document.createElement('span');symbol.className='notification-symbol';symbol.textContent=a.kind==='offer'?'✦':a.kind==='important'?'!':'↗';card.append(symbol);
+  const copy=document.createElement('span');copy.className='notification-copy';
+  const title=document.createElement('strong');title.textContent=(labels[a.kind]||'إعلان')+' — '+a.title;copy.append(title);
+  const body=document.createElement('span');body.className='notification-preview';body.textContent=a.body;copy.append(body);
+  const date=document.createElement('small');date.textContent=new Date(a.created_at).toLocaleDateString('ar-IQ');copy.append(date);
+  card.append(copy);
+  card.addEventListener('click',()=>{ $('#announcementsDialog').close();showStoreAnnouncement(a); });
+  listBox.append(card);
  });
- const latest=items[0];let seen='';
- try{seen=localStorage.getItem('hseenjd_seen_announcement')||''}catch(_){}
- if(String(latest.id)!==seen){
-  showStoreAnnouncement(latest);
-  try{localStorage.setItem('hseenjd_seen_announcement',String(latest.id))}catch(_){}
- }
 }
-function showStoreAnnouncement(a){
- $('#announcementPopupTitle').textContent=a.title;
- $('#announcementPopupBody').textContent=a.body;
- const d=$('#announcementPopup');if(!d.open)d.showModal();
-}
+document.querySelector('#notificationsButton').addEventListener('click',()=>{
+ const dialog=document.querySelector('#announcementsDialog');
+ if(!dialog.open)dialog.showModal();
+ let seen=[];
+ try{seen=JSON.parse(localStorage.getItem('hseenjd_seen_announcements')||'[]')}catch(_){}
+ if(!Array.isArray(seen))seen=[];
+ document.querySelectorAll('.notification-item').forEach(item=>item.classList.remove('unread'));
+ const ids=Array.from(document.querySelectorAll('.notification-item')).map((_,i)=>String((window.__storeAnnouncements||[])[i]?.id||'')).filter(Boolean);
+ try{localStorage.setItem('hseenjd_seen_announcements',JSON.stringify([...new Set([...seen,...ids])]))}catch(_){}
+ const badge=document.querySelector('#notificationCount');badge.hidden=true;
+ document.querySelector('#notificationsButton').setAttribute('aria-label','الإشعارات');
+});
+document.querySelector('#closeAnnouncements').addEventListener('click',()=>document.querySelector('#announcementsDialog').close());
 document.querySelector('#closeAnnouncementPopup').onclick=()=>document.querySelector('#announcementPopup').close();
 
 const PHONE='9647712750497';
