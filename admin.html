@@ -14,6 +14,88 @@
 /* Announcements management */
 .announcement-form{display:grid;grid-template-columns:1fr 190px;gap:12px}.announcement-form .full{grid-column:1/-1}.announcement-form label{display:grid;gap:6px;color:#aebdd0;font-size:12px}.announcement-form textarea{min-height:120px;resize:vertical}.announcement-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.announcement-card{padding:17px;border:1px solid var(--line);border-radius:15px;background:#111e30;margin:12px 0}.announcement-card h3{margin:0 0 6px;font-size:16px}.announcement-card p{color:#bdc9d9;white-space:pre-wrap;margin:8px 0}.announcement-meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:11px}.announcement-card .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.announcement-card .actions button{border:1px solid var(--line);border-radius:9px;padding:8px 12px;background:#172941;color:var(--text)}.announcement-card .actions button.danger{color:#ff9b9b;border-color:#70404a;background:#2c1820}.published-pill{color:#78d5a5}.draft-pill{color:#e5bc69}
 @media(max-width:650px){.announcement-form{grid-template-columns:1fr}.announcement-form .full{grid-column:auto}}
+
+/* Mobile-first Android admin controls */
+html{overflow-x:hidden;-webkit-text-size-adjust:100%;touch-action:pan-y}
+body{overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}
+button,.btn,.nav-btn,.soft-btn{min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+input,select,textarea{font-size:16px;min-height:46px}
+img{max-width:100%}
+@media(max-width:720px){
+  .sidebar{
+    position:relative;top:auto;inset:auto;width:100%;height:auto;
+    padding:12px 12px calc(12px + env(safe-area-inset-top));
+    display:flex;flex-direction:column;align-items:stretch;gap:10px;
+    overflow:visible
+  }
+  .brand{width:100%;padding:0 3px 4px;gap:10px}
+  .brand-mark{flex:0 0 40px;width:40px;height:40px}
+  .nav-area{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:7px;width:100%;min-width:0;overflow:visible;flex:none
+  }
+  .nav-label{display:block;grid-column:1/-1;padding:2px 4px 4px}
+  .nav-btn{
+    width:100%;min-width:0;min-height:46px;margin:0;padding:10px 11px;
+    display:flex;justify-content:flex-start;gap:9px;white-space:normal;
+    border-radius:12px;font-size:12px;line-height:1.35
+  }
+  .nav-btn .ico{width:22px;flex:0 0 22px}
+  .side-bottom{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    width:100%;margin:0;padding:9px 0 0;border-top:1px solid var(--line)
+  }
+  .admin-chip{padding:3px 2px;min-width:0}
+  .side-bottom>#logout{width:auto;min-width:132px;justify-content:center}
+  .main{width:100%;min-width:0;margin:0;padding:16px 12px calc(30px + env(safe-area-inset-bottom))}
+  .topbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+  .topbar>div:first-child{min-width:0;flex:1 1 100%}
+  .top-actions{width:100%;display:flex;gap:8px}
+  .top-actions .soft-btn{flex:1;min-width:0;min-height:44px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .stat{min-width:0;padding:12px}
+  .stat strong{font-size:clamp(19px,6vw,24px);overflow-wrap:anywhere}
+  .quick-grid{grid-template-columns:1fr}
+  .section-head{align-items:flex-start;flex-wrap:wrap}
+  .section-head>.btn,.section-head>.soft-btn{width:100%}
+  .panel{min-width:0;padding:13px}
+  .form-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .field,.field.full{grid-column:1;min-width:0}
+  .form-actions{display:grid;grid-template-columns:1fr 1fr}
+  .form-actions .btn{width:100%;min-height:46px}
+  .toolbar{display:grid;grid-template-columns:minmax(0,1fr);width:100%}
+  .search{width:100%;min-width:0}
+  .toolbar select{width:100%!important}
+  .products-grid,.order-list{grid-template-columns:minmax(0,1fr)}
+  .product-card{min-width:0;align-items:flex-start;gap:10px;padding:10px}
+  .product-card img{width:68px;height:68px;flex:0 0 68px}
+  .product-info{min-width:0}
+  .product-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .product-actions .btn{min-height:42px;padding:8px 6px}
+  .order-card,.announcement-card{min-width:0;overflow-wrap:anywhere}
+  .announcement-form{grid-template-columns:minmax(0,1fr)}
+  .announcement-form .full{grid-column:1}
+  .announcement-actions{align-items:stretch}
+  .announcement-actions>#publishAnnouncement{width:100%;min-height:46px}
+  .announcement-actions>#announceMessage{width:100%}
+  .login-wrap{padding:16px}
+  .login-card{padding:22px 18px}
+  .login-card .btn{min-height:48px}
+}
+@media(max-width:380px){
+  .nav-area{grid-template-columns:minmax(0,1fr)}
+  .nav-label{grid-column:1}
+  .stats{gap:7px}
+  .stat{padding:10px}
+  .stat-top{font-size:10px}
+  .stat-icon{width:28px;height:28px}
+  .product-card img{width:58px;height:58px;flex-basis:58px}
+  .side-bottom>#logout{min-width:116px;padding-inline:8px}
+}
+@media(hover:none){
+  .btn-primary:hover,.quick:hover,.soft-btn:hover{transform:none;filter:none}
+}
+
 </style></head>
 <body>
 <section id="login" class="login-wrap"><div class="login-card"><div class="login-brand"><div class="brand-mark">H</div><h1>Hseenjd Admin</h1></div><p>مركز إدارة المتجر والتحكم بالطلبات</p><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" placeholder="admin@example.com"><label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" placeholder="••••••••"><button class="btn btn-primary" id="loginBtn">تسجيل الدخول إلى اللوحة</button><p id="loginMsg" role="status"></p><div class="foot">منطقة مخصصة لإدارة المتجر · Hseenjd</div></div></section>
