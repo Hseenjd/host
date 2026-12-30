@@ -253,8 +253,8 @@ async function exportAllOrders(){
  finally{button.disabled=false;setTimeout(()=>{button.textContent='⇩ تصدير CSV'},1800)}
 }
 function parseCSVRows(source){
- const text=String(source||'').replace(/^\\uFEFF/,'');const rows=[];let row=[],cell='',quoted=false;
- for(let i=0;i<text.length;i++){const ch=text[i],next=text[i+1];if(quoted){if(ch==='"'&&next==='"'){cell+='"';i++}else if(ch==='"')quoted=false;else cell+=ch}else if(ch==='"')quoted=true;else if(ch===','){row.push(cell);cell=''}else if(ch==='\\n'){row.push(cell);rows.push(row);row=[];cell=''}else if(ch!=='\\r')cell+=ch}
+ const text=String(source||'').replace(/^\uFEFF/,'');const rows=[];let row=[],cell='',quoted=false;
+ for(let i=0;i<text.length;i++){const ch=text[i],next=text[i+1];if(quoted){if(ch==='"'&&next==='"'){cell+='"';i++}else if(ch==='"')quoted=false;else cell+=ch}else if(ch==='"')quoted=true;else if(ch===','){row.push(cell);cell=''}else if(ch==='\n'){row.push(cell);rows.push(row);row=[];cell=''}else if(ch!=='\r')cell+=ch}
  if(cell.length||row.length){row.push(cell);rows.push(row)}return rows.filter(r=>r.some(v=>String(v).trim()!==''));
 }
 async function importProductsCSV(file){
@@ -269,7 +269,7 @@ async function importProductsCSV(file){
   if(nameCol<0||priceCol<0)throw new Error('الأعمدة المطلوبة: اسم المنتج والسعر بالدينار.');
   let added=0,updated=0,skipped=0;
   for(const row of rows.slice(1)){
-   const name=String(row[nameCol]||'').trim(),price=Number(String(row[priceCol]||'').replace(/[,\\s]/g,''));
+   const name=String(row[nameCol]||'').trim(),price=Number(String(row[priceCol]||'').replace(/[,\s]/g,''));
    if(!name||!Number.isFinite(price)||price<=0){skipped++;continue}
    const product={name,category:catCol>=0?String(row[catCol]||'أخرى').trim()||'أخرى':'أخرى',region:regionCol>=0?String(row[regionCol]||'عالمي').trim()||'عالمي':'عالمي',price,description:descCol>=0?String(row[descCol]||'').trim():'',image_url:imageCol>=0?String(row[imageCol]||'').trim():''};
    const id=idCol>=0?String(row[idCol]||'').trim():'';
