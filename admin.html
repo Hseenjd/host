@@ -220,7 +220,8 @@ async function beginAdminMfaEnrollment(){
    if(removeError)throw removeError;
   }
   $('mfaEnrollHint').textContent='جارٍ إنشاء إعداد المصادقة...';
-  const {data,error}=await db.auth.mfa.enroll({factorType:'totp',friendlyName:'Hseenjd Admin'});
+  const enrollmentName='Hseenjd Admin '+Date.now().toString();
+  const {data,error}=await db.auth.mfa.enroll({factorType:'totp',friendlyName:enrollmentName});
   if(error)throw error;
   if(!data?.id||!(data?.totp?.qr_code||data?.totp?.qr)||!data?.totp?.secret)throw new Error('MFA enrollment response incomplete');
   pendingMfaEnrollment={factorId:data.id};
