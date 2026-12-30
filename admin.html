@@ -223,7 +223,8 @@ async function beginAdminMfaEnrollment(){
   $('mfaEnrollCode').value='';
  }catch(error){
   console.error('MFA enrollment failed',error);
-  $('mfaEnrollHint').textContent='تعذر بدء الإعداد. تأكد من تسجيل الدخول وأن TOTP مفعّل في إعدادات Supabase.';
+  const detail=[error?.message,error?.code,error?.status].filter(Boolean).join(' · ');
+  $('mfaEnrollHint').textContent='تعذر بدء الإعداد: '+(detail||'خطأ غير معروف')+' — راجع إعدادات Supabase Auth.';
  }finally{button.disabled=false}
 }
 async function confirmAdminMfaEnrollment(){
