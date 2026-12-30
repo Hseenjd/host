@@ -1068,8 +1068,11 @@ dialog{overscroll-behavior:contain}
 .tracking-result li{margin:4px 0}
 @media(max-width:650px){.tracking-panel{padding:13px}.tracking-form{grid-template-columns:1fr}.tracking-form label{grid-column:1}.tracking-form button{width:100%}}
  .favorites-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:13px}.favorite-item{padding:16px;display:grid;gap:7px}.favorite-item p{font-size:11px;color:var(--muted)}.favorite-item strong{color:var(--cyan)}.favorite-product-name{justify-content:flex-start;text-align:right;background:transparent;border:0;padding:0;font-weight:800}.favorite-toggle{width:100%;min-height:39px;margin:5px 0;color:#e5b6c8;border-color:#70465c;background:#2b1b2a}.favorite-toggle.is-favorite{color:#ff9fbd;background:#3a2030;border-color:#92516b}@media(max-width:650px){.favorites-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.favorite-item{padding:11px}.favorite-product-name{font-size:11px}}
+
+/* Customer account experience */
+.account-button{white-space:nowrap;border-color:#3978ff;background:#142746}.account-dialog{width:min(520px,calc(100% - 24px));max-height:88dvh;overflow:auto;margin:auto;border:1px solid #315174;border-radius:22px;padding:24px;background:var(--panel);color:var(--text);box-shadow:0 25px 80px #0009}.account-dialog::backdrop{background:#020817bb;backdrop-filter:blur(5px)}.account-dialog h2{margin:8px 0}.account-dialog p{color:var(--muted);font-size:13px}.account-form{display:grid;gap:12px;margin-top:18px}.account-form label{display:grid;gap:5px;color:var(--muted);font-size:12px}.account-form input{width:100%;min-height:46px}.account-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.account-status{padding:10px;border-radius:12px;background:#18304a;margin-top:12px;overflow-wrap:anywhere}.account-history{display:grid;gap:10px}.account-order{padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--panel2)}.account-order small{color:var(--muted)}@media(max-width:700px){.account-button{padding:9px 11px;font-size:12px}.account-dialog{padding:18px}.account-actions>*{flex:1}}
 </style></head><body>
-<header><div class="wrap"><a class="logo" href="#" aria-label="نبض - الصفحة الرئيسية">نبض <span>متجر الألعاب الرقمية</span></a><nav class="nav-links" id="mainNav"><a href="#store">المتجر</a><a href="#favorites">المفضلة ♥</a><a href="#how">طريقة الشراء</a><a href="#faq">الأسئلة الشائعة</a><a href="#team">فريق العمل</a></nav><div class="header-actions"><button id="menuToggle" class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button><button id="notificationsButton" class="notifications-button" type="button" aria-label="فتح الإشعارات" aria-haspopup="dialog" aria-controls="announcementsDialog"><span class="notification-bell">🔔</span><span class="notification-label">الإشعارات</span><span id="notificationCount" class="notification-count" hidden>0</span></button><button id="themeToggle" class="theme-toggle" type="button" aria-label="تفعيل الوضع الفاتح"><span class="theme-icon">☀</span><span class="theme-label">الوضع الفاتح</span></button><button id="install">تنزيل التطبيق</button><button id="open" class="cart-btn">السلة (0)</button></div></div></header>
+<header><div class="wrap"><a class="logo" href="#" aria-label="نبض - الصفحة الرئيسية">نبض <span>متجر الألعاب الرقمية</span></a><nav class="nav-links" id="mainNav"><a href="#store">المتجر</a><a href="#favorites">المفضلة ♥</a><a href="#how">طريقة الشراء</a><a href="#faq">الأسئلة الشائعة</a><a href="#team">فريق العمل</a></nav><div class="header-actions"><button id="menuToggle" class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button><button id="notificationsButton" class="notifications-button" type="button" aria-label="فتح الإشعارات" aria-haspopup="dialog" aria-controls="announcementsDialog"><span class="notification-bell">🔔</span><span class="notification-label">الإشعارات</span><span id="notificationCount" class="notification-count" hidden>0</span></button><button id="themeToggle" class="theme-toggle" type="button" aria-label="تفعيل الوضع الفاتح"><span class="theme-icon">☀</span><span class="theme-label">الوضع الفاتح</span></button><button id="accountButton" class="account-button" type="button">حسابي</button><button id="install">تنزيل التطبيق</button><button id="open" class="cart-btn">السلة (0)</button></div></div></header>
 <div class="announcement-board" id="announcementBoard" aria-live="polite"></div>
 <section class="hero hero-cinema"><div class="hero-index">NABD <span>—</span> DIGITAL WORLDS / 2026</div><div class="wrap"><div class="hero-copy"><span class="eyebrow"><i></i> PLAY BEYOND THE ORDINARY</span><h1>مو مجرد لعبة،<br><em>هذا عالمك.</em></h1><p>ادخل إلى عوالمك المفضلة. اكتشف ألعاباً وأكواداً رقمية مختارة، بتجربة واضحة وسريعة من أول استكشاف إلى إرسال طلبك.</p><div class="hero-actions"><a class="btn main" href="#store">اكتشف المجموعة <span>↙</span></a><a class="btn" id="ask" target="_blank" rel="noopener">تواصل مع نبض <span>↗</span></a></div><div class="hero-badges"><span>PC & STEAM</span><span>PLAYSTATION</span><span>XBOX</span></div><div class="hero-edition"><span>01</span><i></i><small>YOUR NEXT<br>LEVEL STARTS HERE</small></div></div><div class="hero-art hero-art-stage" role="img" aria-label="مشهد ألعاب سينمائي"><div class="hero-photo"></div><div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div><div class="hero-art-label">THE PLAY<br><b>UNIVERSE</b></div><div class="hero-glass"><span>HSEENJD / NABD STORE</span><strong>LEVEL<br>UP.</strong><small>اختَر عالمك القادم</small></div><div class="hero-chip chip-one">✦ CURATED DIGITAL PICKS</div><div class="hero-chip chip-two">N° 001 — GAME CULTURE</div><div class="hero-side-note">DISCOVER · CHOOSE · PLAY</div></div></div><div class="hero-bottomline"><span>BUILT FOR PLAYERS</span><span>SCROLL TO EXPLORE ↓</span><span>HSEENJD / 001</span></div></section>
 <div class="wrap feature-strip"><div class="feature"><span class="feature-icon">⌕</span><div><b>ابحث بسهولة</b><small>اعثر على اللعبة التي تريدها</small></div></div><div class="feature"><span class="feature-icon">✓</span><div><b>طلب منظم</b><small>احفظ طلبك وتابع تفاصيله</small></div></div></div>
@@ -1094,6 +1097,7 @@ dialog{overscroll-behavior:contain}
 <div id="toast" role="status" aria-live="polite" aria-atomic="true"><span class="toast-mark">✓</span><span><strong>تمت الإضافة إلى السلة</strong><small id="toast-message">يمكنك متابعة التسوق أو فتح السلة.</small></span></div>
 <dialog id="announcementsDialog" class="announcements-dialog"><div class="notifications-heading"><div><span class="announcement-popup-kicker">NABD STORE · NOTIFICATIONS</span><h2>الإشعارات والإعلانات</h2><p>آخر أخبار وتحديثات متجر نبض.</p></div><button type="button" id="closeAnnouncements" class="notification-close" aria-label="إغلاق">✕</button></div><div id="announcementList" class="announcement-list"><p class="notifications-empty">جارٍ تحميل الإعلانات...</p></div></dialog>
 <dialog id="announcementPopup"><div class="announcement-popup-kicker">HSEENJD STORE · UPDATE</div><h2 id="announcementPopupTitle"></h2><p id="announcementPopupBody"></p><div class="announcement-popup-actions"><button type="button" class="main" id="closeAnnouncementPopup">حسناً، فهمت</button></div></dialog>
+<dialog id="accountDialog" class="account-dialog" aria-labelledby="accountTitle"><button type="button" id="accountClose" aria-label="إغلاق">إغلاق</button><span class="section-kicker">NABD CUSTOMER ACCOUNT</span><h2 id="accountTitle">حسابك في نبض</h2><p id="accountIntro">أنشئ حساباً لحفظ مفضلتك ومتابعة طلباتك من أي جهاز.</p><form id="accountForm" class="account-form"><label>البريد الإلكتروني<input id="accountEmail" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com"></label><label>كلمة المرور<input id="accountPassword" type="password" autocomplete="current-password" required minlength="8" maxlength="72" placeholder="8 أحرف على الأقل"></label><div class="account-actions"><button class="main" id="accountSubmit" type="submit">تسجيل الدخول</button><button type="button" id="accountSignup">إنشاء حساب</button></div></form><div id="accountStatus" class="account-status" role="status" aria-live="polite" hidden></div><section id="accountSignedIn" hidden><p id="accountIdentity"></p><div class="account-actions"><button type="button" id="accountOrders">طلباتي</button><button type="button" id="accountLogout">تسجيل الخروج</button></div><div id="accountHistory" class="account-history"></div></section></dialog>
 <dialog id="cart"></dialog>
 <dialog id="productDetail" class="product-detail"></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1200,12 +1204,31 @@ function list(){const box=$('#list'),q=$('#q').value.toLowerCase();box.textConte
 const FAVORITES_KEY='nabd_favorite_product_ids';
 function readFavorites(){try{const value=JSON.parse(localStorage.getItem(FAVORITES_KEY)||'[]');return Array.isArray(value)?value.map(String):[]}catch(_){return []}}
 let favoriteIds=readFavorites();
+let currentCustomer=null;
+let favoriteSyncReady=false;
 function isFavorite(id){return favoriteIds.includes(String(id))}
-function toggleFavorite(id){
- const key=String(id);
- favoriteIds=isFavorite(key)?favoriteIds.filter(x=>x!==key):[...favoriteIds,key];
- try{localStorage.setItem(FAVORITES_KEY,JSON.stringify(favoriteIds))}catch(_){}
- list();renderFavorites();
+function saveLocalFavorites(){try{localStorage.setItem(FAVORITES_KEY,JSON.stringify(favoriteIds))}catch(_){}}
+async function syncFavoritesFromCloud(){
+ if(!db||!currentCustomer)return;
+ const {data,error}=await db.from('customer_favorites').select('product_id').eq('user_id',currentCustomer.id);
+ if(error)throw error;
+ const cloud=(data||[]).map(x=>String(x.product_id));
+ const merged=[...new Set([...cloud,...favoriteIds])];
+ favoriteIds=merged;saveLocalFavorites();
+ const missing=merged.filter(id=>!cloud.includes(id));
+ if(missing.length){const rows=missing.map(product_id=>({user_id:currentCustomer.id,product_id}));const result=await db.from('customer_favorites').upsert(rows,{onConflict:'user_id,product_id'});if(result.error)throw result.error;}
+ favoriteSyncReady=true;list();renderFavorites();
+}
+async function toggleFavorite(id){
+ const key=String(id),wasFavorite=isFavorite(key);
+ favoriteIds=wasFavorite?favoriteIds.filter(x=>x!==key):[...favoriteIds,key];
+ saveLocalFavorites();list();renderFavorites();
+ if(currentCustomer&&db&&favoriteSyncReady){
+  const result=wasFavorite
+   ?await db.from('customer_favorites').delete().eq('user_id',currentCustomer.id).eq('product_id',key)
+   :await db.from('customer_favorites').upsert({user_id:currentCustomer.id,product_id:key},{onConflict:'user_id,product_id'});
+  if(result.error){favoriteIds=wasFavorite?[...favoriteIds,key]:favoriteIds.filter(x=>x!==key);saveLocalFavorites();list();renderFavorites();showToast('تعذر حفظ المفضلة في الحساب');console.error(result.error);}
+ }
 }
 function renderFavorites(){
  const box=$('#favoritesList');if(!box)return;box.textContent='';
@@ -1220,6 +1243,72 @@ function renderFavorites(){
  });
 }
 function showProduct(p){const d=$('#productDetail');d.textContent='';const close=el('button',d,'إغلاق');close.type='button';close.onclick=()=>d.close();if(p.image){const img=el('img',d,'','detail-image');img.src=p.image;img.alt=p.name}el('h2',d,p.name);el('p',d,p.category+' • '+p.region);el('h3',d,money(p.price));el('p',d,p.description||'لا يوجد وصف إضافي لهذا المنتج حالياً.','detail-copy');const actions=el('div',d,'','detail-actions');const favorite=el('button',actions,isFavorite(p.id)?'♥ إزالة من المفضلة':'♡ أضف للمفضلة','favorite-toggle'+(isFavorite(p.id)?' is-favorite':''));favorite.onclick=()=>{toggleFavorite(p.id);d.close()};const add=el('button',actions,'أضف إلى السلة','main');add.onclick=()=>{cart.set(p,(cart.get(p)||0)+1);draw();d.close();showToast(p.name)};d.showModal()}
+
+
+// Customer authentication: Supabase Auth manages passwords securely.
+const accountDialog=$('#accountDialog'),accountForm=$('#accountForm'),accountStatus=$('#accountStatus');
+function accountMessage(message,isError=false){accountStatus.hidden=false;accountStatus.textContent=message;accountStatus.style.border=isError?'1px solid #d66':'1px solid #32d49a'}
+function updateAccountUI(){
+ const signed=!!currentCustomer;
+ $('#accountButton').textContent=signed?'حسابي ✓':'حسابي';
+ $('#accountForm').hidden=signed;
+ $('#accountSignedIn').hidden=!signed;
+ $('#accountIdentity').textContent=signed?'مسجل الدخول: '+currentCustomer.email:'';
+ $('#accountIntro').textContent=signed?'حسابك متصل، ويمكنك إدارة مفضلتك وطلباتك.':'أنشئ حساباً لحفظ مفضلتك ومتابعة طلباتك من أي جهاز.';
+ if(signed){$('#accountSubmit').textContent='أنت مسجل الدخول';}
+ else $('#accountSubmit').textContent='تسجيل الدخول';
+}
+async function applyCustomerSession(session){
+ currentCustomer=session?.user||null;favoriteSyncReady=false;updateAccountUI();
+ if(currentCustomer){
+  try{await syncFavoritesFromCloud();accountMessage('تم ربط المفضلة بحسابك بنجاح.');}
+  catch(error){console.error('Favorite sync failed',error);accountMessage('تم تسجيل الدخول، لكن تعذرت مزامنة المفضلة: '+(error.message||'خطأ غير معروف'),true);}
+ }else{favoriteIds=readFavorites();list();renderFavorites();}
+}
+$('#accountButton').onclick=()=>{accountStatus.hidden=true;updateAccountUI();accountDialog.showModal()};
+$('#accountClose').onclick=()=>accountDialog.close();
+$('#accountForm').addEventListener('submit',async event=>{
+ event.preventDefault();if(!db){accountMessage('الاتصال بقاعدة البيانات غير متاح.',true);return}
+ const button=$('#accountSubmit');button.disabled=true;button.textContent='جارٍ تسجيل الدخول...';
+ try{
+  const {data,error}=await db.auth.signInWithPassword({email:$('#accountEmail').value.trim(),password:$('#accountPassword').value});
+  if(error)throw error;
+  await applyCustomerSession(data.session);accountMessage('تم تسجيل الدخول بنجاح.');$('#accountPassword').value='';
+ }catch(error){accountMessage(error.message||'تعذر تسجيل الدخول.',true);}
+ finally{button.disabled=false;updateAccountUI();}
+});
+$('#accountSignup').onclick=async()=>{
+ if(!db)return accountMessage('الاتصال بقاعدة البيانات غير متاح.',true);
+ const email=$('#accountEmail').value.trim(),password=$('#accountPassword').value;
+ if(!email||password.length<8){accountMessage('أدخل بريداً صحيحاً وكلمة مرور من 8 أحرف على الأقل.',true);return}
+ const button=$('#accountSignup');button.disabled=true;button.textContent='جارٍ إنشاء الحساب...';
+ try{
+  const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});
+  if(error)throw error;
+  if(data.session)await applyCustomerSession(data.session);
+  accountMessage(data.session?'تم إنشاء الحساب وتسجيل الدخول.':'تم إنشاء الحساب. راجع بريدك الإلكتروني لتأكيده ثم سجّل الدخول.');
+  if(data.session)$('#accountPassword').value='';
+ }catch(error){accountMessage(error.message||'تعذر إنشاء الحساب.',true);}
+ finally{button.disabled=false;button.textContent='إنشاء حساب';}
+};
+$('#accountLogout').onclick=async()=>{
+ const {error}=await db.auth.signOut();if(error){accountMessage(error.message,true);return}
+ currentCustomer=null;favoriteSyncReady=false;favoriteIds=readFavorites();updateAccountUI();list();renderFavorites();accountMessage('تم تسجيل الخروج.');
+};
+$('#accountOrders').onclick=async()=>{
+ const box=$('#accountHistory');box.textContent='جارٍ تحميل طلباتك...';
+ const {data,error}=await db.from('orders').select('id,status,total,created_at,coupon_code,discount_amount').eq('customer_id',currentCustomer.id).order('created_at',{ascending:false}).limit(30);
+ if(error){box.textContent='تعذر تحميل الطلبات: '+error.message;return}
+ box.textContent='';
+ if(!data?.length){box.textContent='ما عندك طلبات مرتبطة بهذا الحساب حتى الآن.';return}
+ data.forEach(order=>{
+  const item=el('article',box,'','account-order');el('strong',item,'طلب '+order.id);el('p',item,'الحالة: '+(orderStatusLabels[order.status]||order.status));el('p',item,'المجموع: '+money(Number(order.total||0))+' د.ع');el('small',item,new Date(order.created_at).toLocaleString('ar-IQ'));
+ });
+};
+if(db?.auth){
+ db.auth.getSession().then(({data,error})=>{if(error)throw error;return applyCustomerSession(data.session)}).catch(error=>{console.error('Session restore failed',error);});
+ db.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>applyCustomerSession(session),0)});
+}
 
 function drawButtonOnly(){let n=0;for(const quantity of cart.values())n+=quantity;$('#open').textContent='السلة ('+n+')'}
 let toastTimer;
