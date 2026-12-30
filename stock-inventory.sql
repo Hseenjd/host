@@ -98,3 +98,6 @@ $$;
 
 revoke all on function public.create_store_order(text,text,text,text,jsonb,text) from public;
 grant execute on function public.create_store_order(text,text,text,text,jsonb,text) to anon, authenticated;
+
+-- Remove the legacy five-argument checkout RPC so it cannot bypass inventory checks.
+drop function if exists public.create_store_order(text,text,text,text,jsonb);
