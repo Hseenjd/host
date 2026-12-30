@@ -378,7 +378,7 @@ function showStoreAnnouncement(a){
  $('#announcementPopupBody').textContent=a.body;
  const d=$('#announcementPopup');if(!d.open)d.showModal();
 }
-$('#closeAnnouncementPopup').onclick=()=>$('#announcementPopup').close();
+document.querySelector('#closeAnnouncementPopup').onclick=()=>document.querySelector('#announcementPopup').close();
 
 const PHONE='9647712750497';
 // المنتجات في ملف products.js، وتضاف من صفحة admin.html
