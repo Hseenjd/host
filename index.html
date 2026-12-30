@@ -1071,7 +1071,7 @@ dialog{overscroll-behavior:contain}
 
 /* Customer account experience */
 .account-button{white-space:nowrap;border-color:#3978ff;background:#142746}.account-dialog{width:min(520px,calc(100% - 24px));max-height:88dvh;overflow:auto;margin:auto;border:1px solid #315174;border-radius:22px;padding:24px;background:var(--panel);color:var(--text);box-shadow:0 25px 80px #0009}.account-dialog::backdrop{background:#020817bb;backdrop-filter:blur(5px)}.account-dialog h2{margin:8px 0}.account-dialog p{color:var(--muted);font-size:13px}.account-form{display:grid;gap:12px;margin-top:18px}.account-form label{display:grid;gap:5px;color:var(--muted);font-size:12px}.account-form input{width:100%;min-height:46px}.account-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.account-status{padding:10px;border-radius:12px;background:#18304a;margin-top:12px;overflow-wrap:anywhere}.account-history{display:grid;gap:10px}.account-order{padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--panel2)}.account-order small{color:var(--muted)}@media(max-width:700px){.account-button{padding:9px 11px;font-size:12px}.account-dialog{padding:18px}.account-actions>*{flex:1}}
-</style></head><body>
+.cart-quantity-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.cart-quantity-controls button{min-width:34px;min-height:36px;padding:5px 9px}.cart-quantity-controls strong{min-width:22px;text-align:center;color:var(--cyan)}</style></head><body>
 <header><div class="wrap"><a class="logo" href="#" aria-label="نبض - الصفحة الرئيسية">نبض <span>متجر الألعاب الرقمية</span></a><nav class="nav-links" id="mainNav"><a href="#store">المتجر</a><a href="#favorites">المفضلة ♥</a><a href="#how">طريقة الشراء</a><a href="#faq">الأسئلة الشائعة</a><a href="#team">فريق العمل</a></nav><div class="header-actions"><button id="menuToggle" class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button><button id="notificationsButton" class="notifications-button" type="button" aria-label="فتح الإشعارات" aria-haspopup="dialog" aria-controls="announcementsDialog"><span class="notification-bell">🔔</span><span class="notification-label">الإشعارات</span><span id="notificationCount" class="notification-count" hidden>0</span></button><button id="themeToggle" class="theme-toggle" type="button" aria-label="تفعيل الوضع الفاتح"><span class="theme-icon">☀</span><span class="theme-label">الوضع الفاتح</span></button><button id="accountButton" class="account-button" type="button">حسابي</button><button id="install">تنزيل التطبيق</button><button id="open" class="cart-btn">السلة (0)</button></div></div></header>
 <div class="announcement-board" id="announcementBoard" aria-live="polite"></div>
 <section class="hero hero-cinema"><div class="hero-index">NABD <span>—</span> DIGITAL WORLDS / 2026</div><div class="wrap"><div class="hero-copy"><span class="eyebrow"><i></i> PLAY BEYOND THE ORDINARY</span><h1>مو مجرد لعبة،<br><em>هذا عالمك.</em></h1><p>ادخل إلى عوالمك المفضلة. اكتشف ألعاباً وأكواداً رقمية مختارة، بتجربة واضحة وسريعة من أول استكشاف إلى إرسال طلبك.</p><div class="hero-actions"><a class="btn main" href="#store">اكتشف المجموعة <span>↙</span></a><a class="btn" id="ask" target="_blank" rel="noopener">تواصل مع نبض <span>↗</span></a></div><div class="hero-badges"><span>PC & STEAM</span><span>PLAYSTATION</span><span>XBOX</span></div><div class="hero-edition"><span>01</span><i></i><small>YOUR NEXT<br>LEVEL STARTS HERE</small></div></div><div class="hero-art hero-art-stage" role="img" aria-label="مشهد ألعاب سينمائي"><div class="hero-photo"></div><div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div><div class="hero-art-label">THE PLAY<br><b>UNIVERSE</b></div><div class="hero-glass"><span>HSEENJD / NABD STORE</span><strong>LEVEL<br>UP.</strong><small>اختَر عالمك القادم</small></div><div class="hero-chip chip-one">✦ CURATED DIGITAL PICKS</div><div class="hero-chip chip-two">N° 001 — GAME CULTURE</div><div class="hero-side-note">DISCOVER · CHOOSE · PLAY</div></div></div><div class="hero-bottomline"><span>BUILT FOR PLAYERS</span><span>SCROLL TO EXPLORE ↓</span><span>HSEENJD / 001</span></div></section>
@@ -1190,8 +1190,18 @@ const wa=t=>'https://wa.me/'+PHONE+'?text='+encodeURIComponent(t);
 const el=(tag,parent,text='',cls='')=>{const e=document.createElement(tag);e.textContent=text;e.className=cls;parent.append(e);return e};
 const link=(p,text,msg,cls)=>{const a=el('a',p,text,cls);a.href=wa(msg);a.target='_blank';a.rel='noopener';return a};
 const cart=new Map();let cat='';
+const CART_KEY='nabd_cart_v1';
+function saveCart(){try{localStorage.setItem(CART_KEY,JSON.stringify(Array.from(cart,([p,quantity])=>({id:String(p.id),quantity}))));}catch(_){}}
+function restoreCart(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(CART_KEY)||'[]');
+  const byId=new Map((window.PRODUCTS||[]).map(p=>[String(p.id),p]));
+  if(Array.isArray(saved))saved.forEach(item=>{const p=byId.get(String(item.id)),quantity=Math.max(1,Math.min(99,Number(item.quantity)||1));if(p)cart.set(p,quantity)});
+ }catch(_){}
+ drawButtonOnly();
+}
 $('#ask').href=wa('مرحباً، لدي سؤال');
-if(window.__productsReady){window.__productsReady.then(()=>{buildCategories();list();renderFavorites()}).catch(err=>{window.__productsError=err.message||'تعذر تحميل المنتجات';window.PRODUCTS=[];buildCategories();list()})}
+if(window.__productsReady){window.__productsReady.then(()=>{restoreCart();buildCategories();list();renderFavorites()}).catch(err=>{window.__productsError=err.message||'تعذر تحميل المنتجات';window.PRODUCTS=[];buildCategories();list()})}
 function buildCategories(){$('#cats').textContent='';for(const name of new Set([...Object.keys(CATS),...window.PRODUCTS.map(p=>p.category)])){const b=el('button',$('#cats'),name);b.style.setProperty('--a',CATS[name]||'#333a80');b.onclick=()=>{cat=cat===name?'':name;document.querySelectorAll('#cats button').forEach(x=>x.classList.toggle('on',x===b&&!!cat));list();$('#list').scrollIntoView({block:'center'})}}}
 buildCategories();
 function list(){const box=$('#list'),q=$('#q').value.toLowerCase();box.textContent='';
@@ -1199,7 +1209,7 @@ function list(){const box=$('#list'),q=$('#q').value.toLowerCase();box.textConte
  const found=window.PRODUCTS.filter(p=>p.name.toLowerCase().includes(q)&&(!cat||p.category===cat));
  if(!found.length){const d=el('div',box,'','empty');el('h3',d,'لا توجد منتجات معروضة هنا حالياً');el('p',d,'أرسل لنا ما تبحث عنه ونخبرك بتوفره.');link(d,'اسأل على واتساب','مرحباً، أبحث عن '+(cat||q||'منتج'),'btn main')}
  for(const p of found){const a=el('article',box);a.classList.add('product-card');a.tabIndex=0;a.setAttribute('role','button');a.setAttribute('aria-label','عرض تفاصيل '+p.name);a.onclick=()=>showProduct(p);a.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showProduct(p)}};const c=el(p.image?'img':'div',a,p.image?'':p.name,'cover');if(p.image){c.src=p.image;c.alt=p.name}c.style.setProperty('--a',CATS[p.category]||'#333a80');
-  const i=el('div',a,'','info');el('h3',i,p.name);el('p',i,p.category+'، '+p.region);el('b',i,money(p.price));const fav=el('button',i,isFavorite(p.id)?'♥ محفوظ بالمفضلة':'♡ أضف للمفضلة','favorite-toggle'+(isFavorite(p.id)?' is-favorite':''));fav.type='button';fav.setAttribute('aria-pressed',String(isFavorite(p.id)));fav.onclick=e=>{e.stopPropagation();toggleFavorite(p.id)};const detail=el('button',i,'عرض التفاصيل');detail.type='button';detail.onclick=e=>{e.stopPropagation();showProduct(p)};const add=el('button',i,'أضف إلى السلة','main');add.type='button';add.setAttribute('aria-label','أضف '+p.name+' إلى السلة');add.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();cart.set(p,(cart.get(p)||0)+1);draw();showToast(p.name);add.textContent='تمت الإضافة ✓';add.disabled=true;setTimeout(()=>{add.textContent='أضف إلى السلة';add.disabled=false},900)})}
+  const i=el('div',a,'','info');el('h3',i,p.name);el('p',i,p.category+'، '+p.region);el('b',i,money(p.price));const fav=el('button',i,isFavorite(p.id)?'♥ محفوظ بالمفضلة':'♡ أضف للمفضلة','favorite-toggle'+(isFavorite(p.id)?' is-favorite':''));fav.type='button';fav.setAttribute('aria-pressed',String(isFavorite(p.id)));fav.onclick=e=>{e.stopPropagation();toggleFavorite(p.id)};const detail=el('button',i,'عرض التفاصيل');detail.type='button';detail.onclick=e=>{e.stopPropagation();showProduct(p)};const add=el('button',i,'أضف إلى السلة','main');add.type='button';add.setAttribute('aria-label','أضف '+p.name+' إلى السلة');add.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();cart.set(p,(cart.get(p)||0)+1);saveCart();draw();showToast(p.name);add.textContent='تمت الإضافة ✓';add.disabled=true;setTimeout(()=>{add.textContent='أضف إلى السلة';add.disabled=false},900)})}
 }
 const FAVORITES_KEY='nabd_favorite_product_ids';
 function readFavorites(){try{const value=JSON.parse(localStorage.getItem(FAVORITES_KEY)||'[]');return Array.isArray(value)?value.map(String):[]}catch(_){return []}}
@@ -1257,7 +1267,7 @@ function showProduct(p){
  el('h2',d,p.name);el('p',d,p.category+' • '+p.region);el('h3',d,money(p.price));el('p',d,p.description||'لا يوجد وصف إضافي لهذا المنتج حالياً.','detail-copy');
  const actions=el('div',d,'','detail-actions');
  const favorite=el('button',actions,isFavorite(p.id)?'♥ إزالة من المفضلة':'♡ أضف للمفضلة','favorite-toggle'+(isFavorite(p.id)?' is-favorite':''));favorite.onclick=()=>{toggleFavorite(p.id);d.close()};
- const add=el('button',actions,'أضف إلى السلة','main');add.onclick=()=>{cart.set(p,(cart.get(p)||0)+1);draw();d.close();showToast(p.name)};
+ const add=el('button',actions,'أضف إلى السلة','main');add.onclick=()=>{cart.set(p,(cart.get(p)||0)+1);saveCart();draw();d.close();showToast(p.name)};
  const reviewSection=el('section',d,'','product-reviews');el('h3',reviewSection,'تقييمات الزبائن');
  const reviewList=el('div',reviewSection,'','account-history');loadProductReviews(p.id,reviewList);
  const form=el('form',reviewSection,'','account-form');
@@ -1400,7 +1410,17 @@ function showToast(productName=''){
 }
 function draw(){const s=$('#cart');s.textContent='';el('button',s,'إغلاق').onclick=()=>s.close();el('h2',s,'السلة');
  let total=0,count=0;const lines=[];
- for(const [p,n] of cart){total+=p.price*n;count+=n;lines.push('- '+p.name+' × '+n);const r=el('div',s,'','row');el('span',r,p.name+' × '+n);el('button',r,'حذف').onclick=()=>{cart.delete(p);draw()}}
+ for(const [p,n] of cart){
+  total+=p.price*n;count+=n;lines.push('- '+p.name+' × '+n);
+  const r=el('div',s,'','row');el('span',r,p.name+' × '+n);
+  const controls=el('div',r,'','cart-quantity-controls');
+  const minus=el('button',controls,'−');minus.type='button';minus.setAttribute('aria-label','تقليل كمية '+p.name);
+  minus.onclick=()=>{if(n<=1)cart.delete(p);else cart.set(p,n-1);saveCart();draw()};
+  const qty=el('strong',controls,String(n));qty.setAttribute('aria-live','polite');
+  const plus=el('button',controls,'+');plus.type='button';plus.setAttribute('aria-label','زيادة كمية '+p.name);
+  plus.onclick=()=>{if(n<99)cart.set(p,n+1);saveCart();draw()};
+  const remove=el('button',controls,'حذف');remove.type='button';remove.onclick=()=>{cart.delete(p);saveCart();draw()};
+ }
  $('#open').textContent='السلة ('+count+')';
  if(!count) return el('p',s,'السلة فارغة.');
  el('h3',s,'المجموع: '+money(total));
@@ -1413,7 +1433,7 @@ function draw(){const s=$('#cart');s.textContent='';el('button',s,'إغلاق').
  const coupon=field('كود الخصم (اختياري)','text','اكتب كود الخصم إن وجد',false);coupon.autocomplete='off';coupon.maxLength=32;coupon.style.textTransform='uppercase';
  const submit=el('button',form,'إرسال الطلب وحفظه','main');submit.type='submit';
  el('p',s,'سيتم حفظ بيانات الطلب في قاعدة بيانات المتجر، ثم يمكنك إرسال تفاصيله عبر واتساب.','privacy-note');
- form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValidity())return;submit.disabled=true;submit.textContent='جارٍ حفظ الطلب...';try{const {data:orderId,error}=await db.rpc('create_store_order',{p_customer_name:customer.value.trim(),p_phone:phone.value.trim(),p_address:address.value.trim(),p_notes:notes.value.trim(),p_items:Array.from(cart,([p,quantity])=>({id:String(p.id),quantity})),p_coupon_code:coupon.value.trim().toUpperCase()||null});if(error)throw error;if(!orderId)throw new Error('لم يتم استلام رقم الطلب');const msg='مرحباً، تم تسجيل طلبي في المتجر. رقم الطلب: '+orderId+'\\n'+lines.join('\\n')+'\\nالمجموع التقريبي: '+money(total)+'\\nالاسم: '+customer.value.trim()+'\\nالهاتف: '+phone.value.trim()+'\\nالعنوان: '+address.value.trim();form.textContent='';el('h3',form,'تم حفظ طلبك بنجاح');el('p',form,'رقم الطلب: '+orderId);if(coupon.value.trim())el('p',form,'تم إرسال كود الخصم مع طلبك. ستظهر قيمة الخصم والمجموع النهائي عند تتبع الطلب.');link(form,'إرسال تفاصيل الطلب عبر واتساب',msg,'btn main');cart.clear();drawButtonOnly();}catch(err){submit.disabled=false;submit.textContent='إرسال الطلب وحفظه';el('p',form,'تعذر حفظ الطلب: '+(err.message||'خطأ غير معروف')+' — تأكد من تشغيل ملف orders.sql في Supabase.');}});
+ form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValidity())return;submit.disabled=true;submit.textContent='جارٍ حفظ الطلب...';try{const {data:orderId,error}=await db.rpc('create_store_order',{p_customer_name:customer.value.trim(),p_phone:phone.value.trim(),p_address:address.value.trim(),p_notes:notes.value.trim(),p_items:Array.from(cart,([p,quantity])=>({id:String(p.id),quantity})),p_coupon_code:coupon.value.trim().toUpperCase()||null});if(error)throw error;if(!orderId)throw new Error('لم يتم استلام رقم الطلب');const msg='مرحباً، تم تسجيل طلبي في المتجر. رقم الطلب: '+orderId+'\\n'+lines.join('\\n')+'\\nالمجموع التقريبي: '+money(total)+'\\nالاسم: '+customer.value.trim()+'\\nالهاتف: '+phone.value.trim()+'\\nالعنوان: '+address.value.trim();form.textContent='';el('h3',form,'تم حفظ طلبك بنجاح');el('p',form,'رقم الطلب: '+orderId);if(coupon.value.trim())el('p',form,'تم إرسال كود الخصم مع طلبك. ستظهر قيمة الخصم والمجموع النهائي عند تتبع الطلب.');link(form,'إرسال تفاصيل الطلب عبر واتساب',msg,'btn main');cart.clear();saveCart();drawButtonOnly();}catch(err){submit.disabled=false;submit.textContent='إرسال الطلب وحفظه';el('p',form,'تعذر حفظ الطلب: '+(err.message||'خطأ غير معروف')+' — تأكد من تشغيل ملف orders.sql في Supabase.');}});
 }
 $('#open').onclick=()=>{draw();$('#cart').showModal()};$('#q').oninput=list;list();draw();loadStoreAnnouncements();
 
