@@ -587,8 +587,45 @@ dialog h3{color:#c6d9bb}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 
+
+/* Final navigation and storefront polish */
+header .wrap{position:relative}
+.nav-links a{position:relative;padding:9px 0;transition:color .2s ease}
+.nav-links a:after{content:"";position:absolute;right:0;bottom:2px;width:0;height:2px;border-radius:4px;background:var(--cyan);transition:width .2s ease}
+.nav-links a:hover:after{width:100%}
+.header-actions{gap:8px}
+.header-actions button{min-height:42px;border-radius:10px;font-size:11px}
+.menu-toggle{display:none!important}
+#install{background:#ffffff08;border-color:#ffffff20;color:#dce7f3}
+.cart-btn{background:linear-gradient(135deg,#182c43,#142237)!important;border-color:#5b829b!important;color:#eaf5fc!important}
+.announcement-board{width:min(1280px,calc(100% - 32px));margin:16px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.announcement-item{display:flex;align-items:flex-start;gap:11px;padding:13px 15px;border:1px solid #ffffff17;border-radius:12px;background:linear-gradient(135deg,#142338,#101a29);cursor:pointer;min-width:0}
+.announcement-item:hover{border-color:#69bdcf66;transform:translateY(-2px)}
+.announcement-symbol{flex:0 0 30px;width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#244456;color:#8bd8e4;font-weight:800}
+.announcement-item strong{display:block;font-size:11px;color:#eaf3fa}
+.announcement-item p{font-size:10px;line-height:1.8;color:#aab8c8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.announcement-item small{display:block;color:#7790a8;font-size:9px;margin-top:4px}
+#toast{position:fixed;z-index:80;bottom:22px;right:22px;display:flex;align-items:center;gap:12px;max-width:min(390px,calc(100vw - 32px));padding:14px 17px;border:1px solid #79c9d477;border-radius:13px;background:#102338f5;box-shadow:0 16px 45px #0009;opacity:0;visibility:hidden;transform:translateY(12px);transition:.25s ease;pointer-events:none}
+#toast.show{opacity:1;visibility:visible;transform:translateY(0)}
+.toast-mark{width:31px;height:31px;display:grid;place-items:center;border-radius:50%;background:#244f49;color:#9be0bd;font-weight:900}
+#toast strong{display:block;font-size:11px}#toast small{display:block;color:#aabccc;font-size:10px;margin-top:2px}
+@media(max-width:850px){.announcement-board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){
+ header .wrap{min-height:66px;gap:7px}
+ .menu-toggle{display:inline-flex!important;min-width:39px;min-height:39px!important;padding:7px!important;font-size:17px!important;background:#ffffff09!important;border-color:#ffffff20!important}
+ .header-actions{gap:6px}
+ .header-actions button{min-height:38px!important;padding:7px 9px!important;font-size:9px!important}
+ .nav-links{display:none;position:absolute;top:calc(100% + 1px);right:12px;left:12px;z-index:40;padding:10px;gap:4px;flex-direction:column;align-items:stretch;background:#0d1929;border:1px solid #526b82;border-radius:0 0 13px 13px;box-shadow:0 18px 35px #0009}
+ .nav-links.open{display:flex}
+ .nav-links a{padding:10px 12px;border-radius:8px;font-size:11px}
+ .nav-links a:hover{background:#ffffff0b}
+ .nav-links a:after{display:none}
+ .announcement-board{grid-template-columns:1fr;width:calc(100% - 24px);margin-top:10px;gap:7px}
+ .announcement-item{padding:10px 12px}
+ #toast{right:12px;bottom:12px;padding:12px 14px}
+}
 </style></head><body>
-<div class="nabd-topline"><div class="wrap"><span>متجر نبض الرقمي</span><span class="topline-center">GAMES · DIGITAL CODES · NEW EXPERIENCES</span><span>تسوّق عالمك القادم <b>✦</b></span></div></div><header><div class="wrap"><a class="logo" href="#" aria-label="نبض - الصفحة الرئيسية">نبض <span>متجر الألعاب الرقمية</span></a><nav class="nav-links"><a href="#store">المتجر</a><a href="#how">طريقة الشراء</a><a href="#faq">الأسئلة الشائعة</a><a href="#team">فريق العمل</a></nav><div class="header-actions"><button id="install">تنزيل التطبيق</button><button id="open" class="cart-btn">السلة (0)</button></div></div></header>
+<div class="nabd-topline"><div class="wrap"><span>متجر نبض الرقمي</span><span class="topline-center">GAMES · DIGITAL CODES · NEW EXPERIENCES</span><span>تسوّق عالمك القادم <b>✦</b></span></div></div><header><div class="wrap"><a class="logo" href="#" aria-label="نبض - الصفحة الرئيسية">نبض <span>متجر الألعاب الرقمية</span></a><nav class="nav-links" id="mainNav"><a href="#store">المتجر</a><a href="#how">طريقة الشراء</a><a href="#faq">الأسئلة الشائعة</a><a href="#team">فريق العمل</a></nav><div class="header-actions"><button id="menuToggle" class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button><button id="install">تنزيل التطبيق</button><button id="open" class="cart-btn">السلة (0)</button></div></div></header>
 <div class="announcement-board" id="announcementBoard" aria-live="polite"></div>
 <section class="hero"><div class="wrap"><div class="hero-copy"><span class="eyebrow"><i></i> تجربة ألعاب بطابع مختلف</span><h1>كل عالمك<br><em>يبدأ من نبض.</em></h1><p>من ألعاب الكمبيوتر إلى PlayStation وXbox، اكتشف اختياراتك الرقمية بتجربة تسوّق مرتبة، تفاصيل واضحة، وطلب سهل من مكان واحد.</p><div class="hero-actions"><a class="btn main" href="#store">تصفّح المتجر ←</a><a class="btn" id="ask" target="_blank" rel="noopener">تواصل معنا</a></div><div class="hero-badges"><span>اختيارات رقمية</span><span>تفاصيل قبل الطلب</span><span>تجربة بسيطة</span></div></div><div class="hero-art" role="img" aria-label="مساحة ألعاب حديثة"><div class="hero-photo"></div><div class="hero-glass"><span>HSEENJD / GAME STORE</span><strong>PLAY<br>YOUR WAY.</strong><small>اكتشف عالمك القادم</small></div><div class="hero-chip chip-one">✦ ألعاب رقمية</div><div class="hero-chip chip-two">⌁ تجربة تسوّق أسهل</div></div></div></section>
 <div class="wrap feature-strip"><div class="feature"><span class="feature-icon">◈</span><div><b>ألعاب رقمية متنوعة</b><small>تصفح الأقسام والمنتجات</small></div></div><div class="feature"><span class="feature-icon">⌕</span><div><b>ابحث بسهولة</b><small>اعثر على اللعبة التي تريدها</small></div></div><div class="feature"><span class="feature-icon">✓</span><div><b>طلب منظم</b><small>احفظ طلبك وتابع تفاصيله</small></div></div></div>
@@ -672,6 +709,8 @@ const PHONE='9647712750497';
 // المنتجات في ملف products.js، وتضاف من صفحة admin.html
 const CATS={'ألعاب PC':'#7a2ff0','ألعاب Steam':'#1b4fd8','ألعاب PlayStation':'#2438c9','ألعاب Xbox':'#0f8a4b'};
 const $=s=>document.querySelector(s),money=n=>n.toLocaleString('en')+' د.ع';
+document.querySelector('#menuToggle').addEventListener('click',()=>{const nav=document.querySelector('#mainNav');const open=nav.classList.toggle('open');document.querySelector('#menuToggle').setAttribute('aria-expanded',String(open));document.querySelector('#menuToggle').textContent=open?'✕':'☰'});
+document.querySelectorAll('#mainNav a').forEach(a=>a.addEventListener('click',()=>{document.querySelector('#mainNav').classList.remove('open');document.querySelector('#menuToggle').setAttribute('aria-expanded','false');document.querySelector('#menuToggle').textContent='☰'}));
 const wa=t=>'https://wa.me/'+PHONE+'?text='+encodeURIComponent(t);
 const el=(tag,parent,text='',cls='')=>{const e=document.createElement(tag);e.textContent=text;e.className=cls;parent.append(e);return e};
 const link=(p,text,msg,cls)=>{const a=el('a',p,text,cls);a.href=wa(msg);a.target='_blank';a.rel='noopener';return a};
