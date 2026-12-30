@@ -319,6 +319,8 @@ footer{background:linear-gradient(100deg,#090909,#17130d 55%,#090909);border-top
 const SUPABASE_URL='https://kkfwtskiqgnouselffbd.supabase.co';
 const SUPABASE_KEY='sb_publishable_Os5_xo2Aj-VnENZRpAq-eg_4MJhX1oF';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+// Declare the shared products array before starting the async request to avoid a script-order race.
+var PRODUCTS=[];
 window.__productsReady=db.from('products').select('id,name,category,region,price,image_url,description').order('created_at',{ascending:false}).then(({data,error})=>{
  if(error){console.error('تعذر تحميل المنتجات من قاعدة البيانات:',error);window.__productsError=error.message||'تعذر الاتصال بقاعدة البيانات';return []}
  window.__productsError='';
@@ -361,7 +363,6 @@ $('#closeAnnouncementPopup').onclick=()=>$('#announcementPopup').close();
 
 const PHONE='9647712750497';
 // المنتجات في ملف products.js، وتضاف من صفحة admin.html
-let PRODUCTS=window.PRODUCTS||[];
 const CATS={'ألعاب PC':'#7a2ff0','ألعاب Steam':'#1b4fd8','ألعاب PlayStation':'#2438c9','ألعاب Xbox':'#0f8a4b'};
 const $=s=>document.querySelector(s),money=n=>n.toLocaleString('en')+' د.ع';
 const wa=t=>'https://wa.me/'+PHONE+'?text='+encodeURIComponent(t);
