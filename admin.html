@@ -214,7 +214,7 @@ async function beginAdminMfaEnrollment(){
   // Remove only unverified TOTP enrollments for the currently signed-in user.
   const {data:before,error:beforeError}=await db.auth.mfa.listFactors();
   if(beforeError)throw beforeError;
-  const staleFactors=(before?.totp||[]).filter(f=>f.status==='unverified');
+  const staleFactors=(before?.all||[]).filter(f=>f.factor_type==='totp'&&f.status==='unverified');
   if(staleFactors.length){
    $('mfaEnrollHint').textContent='جارٍ تنظيف '+staleFactors.length+' إعدادات غير مكتملة...';
    for(const factor of staleFactors){
@@ -224,7 +224,7 @@ async function beginAdminMfaEnrollment(){
   }
   const {data:after,error:afterError}=await db.auth.mfa.listFactors();
   if(afterError)throw afterError;
-  const remaining=(after?.totp||[]).filter(f=>f.status==='unverified');
+  const remaining=(after?.all||[]).filter(f=>f.factor_type==='totp'&&f.status==='unverified');
   if(remaining.length)throw new Error('بقيت '+remaining.length+' عوامل غير مؤكدة. أوقفنا إنشاء QR جديد؛ حدّث حالة العوامل في Supabase قبل المتابعة.');
   $('mfaEnrollHint').textContent='تم فحص العوامل. جارٍ إنشاء إعداد مصادقة جديد...';
   const enrollmentName='Hseenjd Admin '+Date.now().toString();
