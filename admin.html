@@ -238,13 +238,17 @@ async function beginAdminMfaEnrollment(){
  }finally{button.disabled=false}
 }
 async function confirmAdminMfaEnrollment(){
- if(!pendingMfaEnrollment){$('mfaEnrollHint').textContent='انتهت جلسة إعداد المصادقة. اضغط «إعداد تطبيق المصادقة» لإنشاء رمز QR جديد، ولا تحدّث الصفحة بعد ظهوره.';return;}
+ const button=$('mfaEnrollVerify');
+ if(!pendingMfaEnrollment){$('mfaEnrollHint').textContent='انتهت جلسة إعداد المصادقة. اضغط «إعداد تطبيق المصادقة» لإنشاء QR جديد، ولا تحدّث الصفحة بعد ظهوره.';return;}
  const code=$('mfaEnrollCode').value.trim();
- if(!/^[0-9]{6}$/.test(code)){$('mfaEnrollHint').textContent='أدخل الرمز المكوّن من 6 أرقام من تطبيق Authenticator.';return}
- const button=$('mfaEnrollVerify');button.disabled=true;
+ if(!/^[0-9]{6}$/.test(code)){$('mfaEnrollHint').textContent='أدخل الرمز المكوّن من 6 أرقام من تطبيق Authenticator.';$('mfaEnrollCode').focus();return}
+ button.disabled=true;button.textContent='جارٍ التحقق...';
+ $('mfaEnrollHint').textContent='جارٍ إرسال الرمز إلى Supabase للتحقق. انتظر ظهور النتيجة ولا تغلق الصفحة.';
  try{
   const {data:challenge,error:challengeError}=await db.auth.mfa.challenge({factorId:pendingMfaEnrollment.factorId});
   if(challengeError)throw challengeError;
+  if(!challenge?.id)throw new Error('لم يرجع خادم المصادقة معرّف طلب التحقق');
+  $('mfaEnrollHint').textContent='تم إنشاء طلب التحقق. جارٍ تأكيد الرمز...';
   const {error}=await db.auth.mfa.verify({factorId:pendingMfaEnrollment.factorId,challengeId:challenge.id,code});
   if(error)throw error;
   pendingMfaEnrollment=null;$('mfaEnrollSetup').hidden=true;$('mfaEnrollBox').hidden=true;
@@ -253,8 +257,8 @@ async function confirmAdminMfaEnrollment(){
  }catch(error){
   console.error('MFA enrollment verification failed',error);
   const detail=[error?.message,error?.code,error?.status].filter(Boolean).join(' · ');
-  $('mfaEnrollHint').textContent='فشل تأكيد المصادقة: '+(detail||'خطأ غير معروف')+'. استخدم الرمز الحالي وتأكد من عدم تحديث الصفحة بعد مسح QR.';
- }finally{button.disabled=false}
+  $('mfaEnrollHint').textContent='فشل تأكيد المصادقة: '+(detail||'خطأ غير معروف')+'. لا تنشئ QR جديداً الآن؛ اقرأ الخطأ أولاً.';
+ }finally{button.disabled=false;button.textContent='تأكيد وتفعيل المصادقة'}
 }
 async function requireAdminMfa(){try{const {data,error}=await db.auth.mfa.listFactors();if(error)throw error;const factor=(data?.totp||[]).find(f=>f.status==='verified');if(!factor){$('securityNotice').textContent='تم تسجيل الدخول، لكن يجب إكمال تفعيل المصادقة الثنائية قبل فتح لوحة الإدارة. انزل إلى أسفل بطاقة تسجيل الدخول واضغط «إعداد تطبيق المصادقة».';$('securityNotice').hidden=false;$('mfaEnrollBox').hidden=false;loginMessage('تم تسجيل الدخول بنجاح. أكمل إعداد المصادقة الثنائية الظاهر أسفل هذه الرسالة لفتح لوحة الإدارة.');return false}$('mfaEnrollBox').hidden=true;const {data:aal,error:aalError}=await db.auth.mfa.getAuthenticatorAssuranceLevel();if(aalError)throw aalError;if(aal?.currentLevel==='aal2')return true;const {data:challenge,error:challengeError}=await db.auth.mfa.challenge({factorId:factor.id});if(challengeError)throw challengeError;pendingMfa={factorId:factor.id,challengeId:challenge.id};$('mfaBox').hidden=false;$('mfaHint').textContent='تم إرسال طلب تحقق. أدخل الرمز الحالي من تطبيق المصادقة.';$('mfaCode').value='';$('mfaCode').focus();$('loginBtn').disabled=true;loginMessage('يلزم التحقق بخطوتين قبل فتح لوحة الإدارة.');return false}catch(error){console.error('MFA check failed',error);loginMessage('تعذر التحقق الأمني. راجع إعدادات المصادقة الثنائية في Supabase.');return false}}
 async function verifyAdminMfa(){if(!pendingMfa){loginMessage('لم يبدأ طلب التحقق. سجّل الدخول من جديد.');return}const code=$('mfaCode').value.trim();if(!/^[0-9]{6}$/.test(code)){loginMessage('أدخل رمزاً من 6 أرقام.');return}$('mfaBtn').disabled=true;$('mfaBtn').textContent='جارٍ التحقق...';loginMessage('جارٍ التحقق من الرمز مع خادم المصادقة...');try{const {error}=await db.auth.mfa.verify({factorId:pendingMfa.factorId,challengeId:pendingMfa.challengeId,code});if(error)throw error;pendingMfa=null;$('mfaBox').hidden=true;$('loginBtn').disabled=false;loginMessage('تم التحقق بنجاح. جارٍ فحص صلاحية الأدمن...');await checkAdmin()}catch(error){console.error('MFA verification failed',error);loginMessage('فشل التحقق: '+(error?.message||'الرمز غير صحيح أو انتهت صلاحيته')+'. سجّل الدخول مجدداً إذا انتهت جلسة التحقق.')}finally{$('mfaBtn').disabled=false;$('mfaBtn').textContent='تحقق'}}
