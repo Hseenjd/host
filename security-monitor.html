@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#080d1b">
+<title>درع الحماية | HSEENJD</title>
+<style>
+:root{color-scheme:dark;--bg:#080d1b;--panel:#111d31;--line:#293d59;--text:#edf5ff;--muted:#91a2bc;--cyan:#25d9ef;--red:#ff647c;--green:#32d49a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#14385866,transparent 45%),var(--bg);color:var(--text);font:15px/1.7 Tahoma,Arial,sans-serif;padding:22px}
+main{max-width:1150px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+h1{font-size:26px;margin:0}.sub,.muted{color:var(--muted);font-size:13px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#0c1729;border:1px solid var(--line);border-radius:13px;padding:15px}.stat b{display:block;font-size:24px}
+button{border:1px solid #34506e;border-radius:10px;background:#172941;color:var(--text);padding:10px 15px;cursor:pointer;min-height:42px}
+button.primary{background:linear-gradient(110deg,#20cde2,#3477ff);color:#061321;border:0;font-weight:bold}
+input{background:#0b1526;color:var(--text);border:1px solid #30435f;border-radius:10px;padding:11px;width:100%;min-height:43px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row input{max-width:220px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:right;padding:11px;border-bottom:1px solid var(--line);vertical-align:top}th{color:#9bb0ca}
+.pill{display:inline-block;border-radius:20px;padding:2px 9px;background:#3a202c;color:#ff9bad;font-size:11px}
+#login{max-width:420px;margin:10vh auto}label{display:block;margin:10px 0 5px;color:#b8c8dc}
+.notice{border:1px solid #6c5630;background:#2b2518;color:#f3d99b;padding:13px;border-radius:12px;font-size:13px}
+#message{min-height:22px;color:var(--cyan);font-size:13px}
+@media(max-width:650px){body{padding:13px}.stats{grid-template-columns:1fr}.table-wrap{overflow:auto}table{min-width:700px}}
+</style></head>
+<body><main>
+<section id="login" class="panel">
+<h1>درع الحماية</h1><p class="sub">سجّل دخولك بحساب الأدمن لعرض سجل الأحداث.</p>
+<label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username">
+<label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password">
+<div class="row" style="margin-top:14px"><button id="signIn" class="primary">تسجيل الدخول</button></div><p id="loginMsg"></p>
+</section>
+<section id="app" hidden>
+<header class="top"><div><div class="muted">HSEENJD / SECURITY CENTER</div><h1>درع الحماية — سجل الأحداث</h1><div class="sub">أحداث أمنية مسجلة من مصادر الخادم المتصلة.</div></div><div class="row"><button id="refresh">تحديث</button><button id="logout">خروج</button></div></header>
+<div class="notice">تنبيه: هذه الصفحة لا تستطيع اكتشاف كل محاولات الاختراق وحدها. ستظهر عناوين IP فقط بعد ربط مصدر سجلات فعلي مثل WAF أو سجلات الخادم/المصادقة. لا تعتبر كل IP ظاهر مهاجماً مؤكداً، فقد يكون مستخدماً عادياً أو VPN أو شبكة مشتركة.</div>
+<div class="stats">
+<div class="stat"><span class="muted">الأحداث المسجلة</span><b id="total">—</b></div>
+<div class="stat"><span class="muted">عناوين IP مميزة</span><b id="ips">—</b></div>
+<div class="stat"><span class="muted">أحداث آخر 24 ساعة</span><b id="recent">—</b></div>
+</div>
+<section class="panel"><div class="top"><div><b>سجل محاولات الوصول والأحداث الأمنية</b><div class="sub">الأحدث أولاً — آخر 200 حدث</div></div><input id="filter" placeholder="ابحث عن IP أو نوع الحدث" style="max-width:260px"></div>
+<div id="message">جارٍ التحقق من الجلسة...</div><div class="table-wrap"><table><thead><tr><th>الوقت</th><th>عنوان IP</th><th>نوع الحدث</th><th>المسار</th><th>مصدر التسجيل</th><th>معلومات المتصفح</th></tr></thead><tbody id="events"><tr><td colspan="6" class="muted">لا توجد بيانات بعد.</td></tr></tbody></table></div></section>
+</section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+'use strict';
+const db=window.supabase.createClient('https://kkfwtskiqgnouselffbd.supabase.co','sb_publishable_Os5_xo2Aj-VnENZRpAq-eg_4MJhX1oF');
+const $=id=>document.getElementById(id);let rows=[];
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function enter(){
+ const {data:{user},error}=await db.auth.getUser();
+ if(error||!user)return false;
+ const {data:admin,error:adminError}=await db.rpc('is_admin');
+ if(adminError||admin!==true){await db.auth.signOut();$('loginMsg').textContent='هذا الحساب غير مخوّل.';return false}
+ $('login').hidden=true;$('app').hidden=false;await load();return true;
+}
+async function load(){
+ $('message').textContent='جارٍ تحميل الأحداث...';
+ const {data,error}=await db.from('security_events').select('id,occurred_at,source_ip,event_type,path,source,user_agent').order('occurred_at',{ascending:false}).limit(200);
+ if(error){$('message').textContent='تعذر تحميل السجل: '+error.message+' — تأكد من تنفيذ ملف SQL.';return}
+ rows=data||[];render();
+}
+function render(){
+ const q=$('filter').value.trim().toLowerCase(),shown=rows.filter(r=>[r.source_ip,r.event_type,r.path,r.source,r.user_agent].join(' ').toLowerCase().includes(q));
+ $('total').textContent=rows.length;
+ $('ips').textContent=new Set(rows.map(r=>r.source_ip).filter(Boolean)).size;
+ $('recent').textContent=rows.filter(r=>Date.now()-new Date(r.occurred_at).getTime()<86400000).length;
+ $('events').innerHTML=shown.length?shown.map(r=>'<tr><td>'+esc(new Date(r.occurred_at).toLocaleString('ar-IQ'))+'</td><td dir="ltr">'+esc(r.source_ip||'غير متوفر')+'</td><td><span class="pill">'+esc(r.event_type)+'</span></td><td dir="ltr">'+esc(r.path||'—')+'</td><td>'+esc(r.source||'—')+'</td><td>'+esc(r.user_agent||'—')+'</td></tr>').join(''):'<tr><td colspan="6" class="muted">لا توجد أحداث مسجلة مطابقة.</td></tr>';
+ $('message').textContent=rows.length?'تم تحميل السجل.':'لا توجد أحداث مسجلة حالياً. يلزم ربط مصدر تسجيل بالخادم حتى تظهر المحاولات.';
+}
+$('signIn').onclick=async()=>{ $('signIn').disabled=true;$('loginMsg').textContent='جارٍ تسجيل الدخول...';const {error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error){$('loginMsg').textContent='تعذر تسجيل الدخول: '+error.message;$('signIn').disabled=false;return}await enter();$('signIn').disabled=false};
+$('refresh').onclick=load;$('filter').oninput=render;$('logout').onclick=async()=>{await db.auth.signOut();location.reload()};
+db.auth.getSession().then(({data})=>{if(data.session)enter();});
+</script></body></html>
