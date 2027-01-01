@@ -325,26 +325,64 @@ async function requireAdminMfa(){
 }
 async function verifyAdminMfa(){if(!pendingMfa){loginMessage('لم يبدأ طلب التحقق. سجّل الدخول من جديد.');return}const code=$('mfaCode').value.trim();if(!/^[0-9]{6}$/.test(code)){loginMessage('أدخل رمزاً من 6 أرقام.');return}$('mfaBtn').disabled=true;$('mfaBtn').textContent='جارٍ التحقق...';loginMessage('جارٍ التحقق من الرمز مع خادم المصادقة...');try{const {error}=await db.auth.mfa.verify({factorId:pendingMfa.factorId,challengeId:pendingMfa.challengeId,code});if(error)throw error;pendingMfa=null;$('mfaBox').hidden=true;$('loginBtn').disabled=false;loginMessage('تم التحقق بنجاح. جارٍ فحص صلاحية الأدمن...');await checkAdmin()}catch(error){console.error('MFA verification failed',error);loginMessage('فشل التحقق: '+(error?.message||'الرمز غير صحيح أو انتهت صلاحيته')+'. سجّل الدخول مجدداً إذا انتهت جلسة التحقق.')}finally{$('mfaBtn').disabled=false;$('mfaBtn').textContent='تحقق'}}
 async function checkAdmin(){if(!(await requireAdminMfa()))return false;const {data,error}=await db.rpc('is_admin');if(error||data!==true){console.error('Admin authorization check failed',error);await db.auth.signOut();setLoggedIn(false);loginMessage('هذا الحساب غير مخوّل لإدارة المتجر أو تعذر التحقق من الصلاحية.');return false}setLoggedIn(true);loginMessage('');lastAdminActivity=Date.now();if(idleGuard)clearInterval(idleGuard);idleGuard=setInterval(async()=>{if(!$('dashboard').hidden&&Date.now()-lastAdminActivity>15*60*1000){clearInterval(idleGuard);idleGuard=null;if(orderPollTimer){clearInterval(orderPollTimer);orderPollTimer=null}await db.auth.signOut();setLoggedIn(false);resetForm();loginMessage('انتهت الجلسة بسبب عدم النشاط. سجّل الدخول مجدداً.')}},30000);await Promise.all([loadProducts(),loadOrders(),loadAnnouncements(),loadCoupons(),loadReviews()]);knownOrderIds=new Set(ordersCache.map(o=>String(o.id)));startOrderPolling();return true}
+let orderSoundEnabled=false,orderAudioContext=null;
+function playOrderSound(){
+ if(!orderSoundEnabled)return;
+ try{
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return;
+  if(!orderAudioContext)orderAudioContext=new AudioCtx();
+  if(orderAudioContext.state==='suspended')orderAudioContext.resume();
+  const ctx=orderAudioContext,now=ctx.currentTime;
+  [880,1175,880].forEach((hz,i)=>{
+   const osc=ctx.createOscillator(),gain=ctx.createGain(),start=now+i*.19;
+   osc.type='sine';osc.frequency.setValueAtTime(hz,start);
+   gain.gain.setValueAtTime(.0001,start);
+   gain.gain.exponentialRampToValueAtTime(.16,start+.025);
+   gain.gain.exponentialRampToValueAtTime(.0001,start+.15);
+   osc.connect(gain);gain.connect(ctx.destination);osc.start(start);osc.stop(start+.16);
+  });
+ }catch(e){console.warn('Order sound unavailable',e)}
+}
 function showOrderAlert(fresh){
  const latest=fresh[0],count=fresh.length,customer=latest.customer_name||'زبون جديد';
  $('orderAlertText').textContent=count===1?'طلب جديد من '+customer+' · '+money(latest.total)+' د.ع · #'+String(latest.id).slice(0,8):'وصلت '+money(count)+' طلبات جديدة. آخر طلب من '+customer+' · '+money(latest.total)+' د.ع';
  $('orderAlert').classList.add('show');
- if('Notification' in window && Notification.permission==='granted'){try{new Notification('طلب جديد — متجر نبض',{body:'من: '+customer+' | المبلغ: '+money(latest.total)+' د.ع | الطلب #'+String(latest.id).slice(0,8),tag:'nabd-order-'+latest.id})}catch(e){console.warn('Notification unavailable',e)}}
+ playOrderSound();
+ if('Notification' in window && Notification.permission==='granted'){
+  const title='طلب جديد — متجر نبض',body='من: '+customer+' | المبلغ: '+money(latest.total)+' د.ع | الطلب #'+String(latest.id).slice(0,8);
+  try{
+   if('serviceWorker' in navigator)navigator.serviceWorker.getRegistration().then(reg=>reg?reg.showNotification(title,{body,tag:'nabd-order-'+latest.id,icon:'icon-192.png'}):new Notification(title,{body,tag:'nabd-order-'+latest.id})).catch(()=>new Notification(title,{body,tag:'nabd-order-'+latest.id}));
+   else new Notification(title,{body,tag:'nabd-order-'+latest.id});
+  }catch(e){console.warn('Notification unavailable',e)}
+ }
 }
 $('enableOrderNotifications').onclick=async()=>{
- if(!('Notification' in window)){alert('هذا المتصفح لا يدعم إشعارات الجهاز.');return}
- try{const permission=await Notification.requestPermission();$('enableOrderNotifications').textContent=permission==='granted'?'✓ الإشعارات مفعّلة':permission==='denied'?'الإشعارات محظورة':'تفعيل إشعارات الطلبات';if(permission==='granted')alert('تم تفعيل إشعارات الطلبات لهذا المتصفح.');else if(permission==='denied')alert('الإشعارات محظورة من إعدادات المتصفح. يمكنك السماح بها من إعدادات الموقع.')}catch(e){alert('تعذر تفعيل الإشعارات في هذا المتصفح.')}
+ const button=$('enableOrderNotifications');
+ try{
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(AudioCtx){if(!orderAudioContext)orderAudioContext=new AudioCtx();await orderAudioContext.resume();orderSoundEnabled=true;playOrderSound()}
+  let permission='unsupported';
+  if('Notification' in window)permission=await Notification.requestPermission();
+  button.textContent=(permission==='granted'?'✓ الإشعارات والصوت مفعّلان':permission==='denied'?'الإشعارات محظورة — الصوت مفعّل':'✓ الصوت مفعّل');
+  if(permission==='denied')alert('تم تفعيل صوت التنبيه، لكن إشعارات الجهاز محظورة. اسمح بها من إعدادات الموقع.');
+  else if(permission==='unsupported')alert('تم تفعيل صوت التنبيه. هذا المتصفح لا يدعم إشعارات الجهاز.');
+  else if(permission==='granted')alert('تم تفعيل إشعارات الطلبات والصوت. اترك لوحة الإدارة مفتوحة لاستقبال التنبيهات.');
+ }catch(e){alert('تعذر تفعيل الصوت أو الإشعارات. جرّب السماح بالصوت والإشعارات من إعدادات المتصفح.');console.warn(e)}
 };
+async function checkForNewOrders(){
+ if($('dashboard').hidden||document.visibilityState==='prerender')return;
+ const {data,error}=await db.from('orders').select('id,customer_name,total,created_at').order('created_at',{ascending:false}).limit(50);
+ if(error){console.warn('Order notification check failed',error);return}
+ const fresh=(data||[]).filter(o=>!knownOrderIds.has(String(o.id)));
+ (data||[]).forEach(o=>knownOrderIds.add(String(o.id)));
+ if(fresh.length){showOrderAlert(fresh);await loadOrders()}
+}
 function startOrderPolling(){
  if(orderPollTimer)clearInterval(orderPollTimer);
- orderPollTimer=setInterval(async()=>{
-  if($('dashboard').hidden)return;
-  const {data,error}=await db.from('orders').select('id,customer_name,total,created_at').order('created_at',{ascending:false}).limit(30);
-  if(error){console.warn('Order notification check failed',error);return}
-  const fresh=(data||[]).filter(o=>!knownOrderIds.has(String(o.id)));
-  (data||[]).forEach(o=>knownOrderIds.add(String(o.id)));
-  if(fresh.length){showOrderAlert(fresh);await loadOrders()}
- },30000)
+ orderPollTimer=setInterval(checkForNewOrders,10000);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkForNewOrders()});
+ checkForNewOrders();
 }
 $('orderAlertOpen').onclick=()=>{showPage('orders');$('orderAlert').classList.remove('show');loadOrders()};
 let loginInProgress=false;async function login(){if(loginInProgress)return;const email=$('email').value.trim(),password=$('password').value;if(!email||!password){loginMessage('اكتب البريد وكلمة المرور');return}loginInProgress=true;$('loginBtn').disabled=true;loginMessage('جارٍ الاتصال بخادم تسجيل الدخول...');try{const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;$('password').value='';loginMessage('تم قبول بيانات الدخول. جارٍ فحص صلاحية الأدمن...');await checkAdmin()}catch(e){console.warn('Sign-in failed',e);loginMessage('تعذر إكمال تسجيل الدخول: '+(e?.message||'تحقق من الاتصال وبيانات الحساب ثم حاول مجدداً.'))}finally{loginInProgress=false;$('loginBtn').disabled=!!pendingMfa}}
