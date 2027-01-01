@@ -109,7 +109,53 @@ img{max-width:100%}
 .order-card-actions .btn{min-height:42px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .order-items>strong{display:block;margin-bottom:8px}
 @media(max-width:520px){.order-detail-grid{grid-template-columns:1fr}.order-card-actions .btn{flex:1 1 42%;}}
-</style></head>
+</style>
+<style>
+/* NABD Admin — black & neon red */
+:root{color-scheme:dark;--bg:#09090d;--panel:#151116;--panel2:#21151c;--line:#48202b;--text:#fff2f4;--muted:#bdaab0;--cyan:#ff334f;--blue:#ff1744;--pink:#ff5275;--green:#31c98a;--red:#ff334f;--shadow:0 18px 50px #0009}
+body{background:radial-gradient(ellipse at 82% -10%,#68101e55,transparent 42%),radial-gradient(ellipse at 5% 45%,#3a071333,transparent 38%),var(--bg);color:var(--text)}
+.sidebar{background:linear-gradient(180deg,#130b10f5,#09090df5);border-left:1px solid #4c1825;box-shadow:8px 0 35px #0008}
+.brand-mark{background:linear-gradient(135deg,#ff5268,#c9002d 65%,#6f071f);color:#fff;box-shadow:0 8px 28px #ff174455}
+.brand small,.nav-label{color:#c08b98}
+.nav-btn{color:#d7c5ca;border-radius:13px}
+.nav-btn:hover,.nav-btn.active{background:linear-gradient(100deg,#68132699,#291019);border-color:#8b2039;color:#fff}
+.nav-btn.active{box-shadow:inset -3px 0 #ff294d}
+.avatar{background:#4b1424;color:#ff9bad}
+.eyebrow,.product-price,#msg,#loginMsg{color:#ff526b}
+.date-chip,.soft-btn{background:#1a1116;border-color:#512330;color:#f1dce1}
+.soft-btn:hover{border-color:#ff526b;color:#fff}
+.welcome{background:linear-gradient(110deg,#3a101b,#1b1018 62%,#260b15);border-color:#7d1b32;box-shadow:0 16px 42px #0008}
+.welcome p{color:#e0b9c3}.welcome:after{background:#ff234522}.welcome-mark{color:#ff526b;opacity:.22}
+.stat,.panel,.quick,.product-card,.order-card,.announcement-card{background:linear-gradient(145deg,#1c1319,#100d12);border-color:#48202b;box-shadow:0 8px 25px #0005;color:var(--text)}
+.stat{border-radius:17px}.stat strong,.section-head h2{color:#fff2f4}
+.stat-icon{background:#401421;color:#ff526b}
+.stat:nth-child(4n+1) .stat-icon{background:#471321;color:#ff4d67}
+.stat:nth-child(4n+2) .stat-icon{background:#3c1721;color:#ff7186}
+.stat:nth-child(4n+3) .stat-icon{background:#4a1b25;color:#ff9b58}
+.stat:nth-child(4n) .stat-icon{background:#38202a;color:#ffc05c}
+.stat small,.stat-top,.section-head p,.muted,.hint{color:#bdaab0}
+.quick{border-radius:15px}.quick:hover{border-color:#a72a46;background:#28131c}
+.quick span{color:#ff526b}
+input,select,textarea{background:#100d12;border-color:#512330;color:#fff0f3}
+input:focus,select:focus,textarea:focus{border-color:#ff526b;box-shadow:0 0 0 3px #ff334522}
+input::placeholder,textarea::placeholder{color:#947c84}
+.field label,.login-card label{color:#e0c5cc}
+.btn{border-radius:11px}
+.btn-primary{background:linear-gradient(110deg,#ff526b,#d60032);color:white;box-shadow:0 7px 20px #e0003544}
+.btn-ghost{background:#21131a;border-color:#5a2735;color:#f4dce2}
+.btn-danger{background:#3b101d;border-color:#85263c;color:#ff9bad}
+.order-card.is-new{border-color:#ff526b;box-shadow:0 0 0 1px #ff334522,0 10px 28px #0005;background:linear-gradient(145deg,#39121e,#171016)}
+.new-order-flag{background:#17442f;color:#81e6b7}
+.order-card p,.order-items{color:#d0bbc1}
+.status{background:#173d2e;color:#80e5b5}
+.empty,.loading{border-color:#663044;color:#bdaab0}
+.login-wrap{background:radial-gradient(ellipse at 50% 0%,#67132666,transparent 55%),var(--bg)}
+.login-card{background:linear-gradient(145deg,#21131a,#100d12);border:1px solid #602438;box-shadow:0 18px 55px #0009;color:var(--text)}
+.login-card>p,.foot{color:#bdaab0}
+.login-brand .brand-mark{background:linear-gradient(135deg,#ff5268,#c9002d 65%,#6f071f);color:#fff}
+@media(max-width:720px){.sidebar{background:linear-gradient(90deg,#170b11,#0b090d);box-shadow:0 5px 22px #0008}.nav-area{scrollbar-width:thin}.nav-btn{font-size:11px}.welcome{border-radius:17px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
 <body>
 <section id="login" class="login-wrap"><div class="login-card"><div class="login-brand"><div class="brand-mark">ن</div><h1>إدارة نبض</h1></div><p>مركز إدارة المتجر والتحكم بالطلبات</p><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" placeholder="admin@example.com"><label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" placeholder="••••••••"><button class="btn btn-primary" id="loginBtn">تسجيل الدخول إلى اللوحة</button><p id="loginMsg" role="status"></p><div id="mfaBox" hidden style="margin-top:14px;padding:14px;border:1px solid #8ab8d6;border-radius:12px;background:#f0f7fc"><strong>التحقق بخطوتين</strong><p id="mfaHint">أدخل الرمز من تطبيق المصادقة.</p><label for="mfaCode">رمز التحقق</label><input id="mfaCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000"><button class="btn btn-primary" id="mfaBtn" type="button">تحقق</button></div><div id="mfaEnrollBox" hidden style="margin-top:14px;padding:14px;border:1px solid #31506a;border-radius:12px;background:#101e31;color:#eef5ff"><strong>تفعيل المصادقة الثنائية (TOTP)</strong><p id="mfaEnrollHint" class="hint">اربط حساب الأدمن بتطبيق Authenticator عبر رمز QR.</p><button class="btn btn-ghost" id="mfaEnrollStart" type="button">إعداد تطبيق المصادقة</button><div id="mfaEnrollSetup" hidden><p class="hint">امسح هذا الرمز داخل تطبيق Authenticator:</p><img id="mfaQr" alt="رمز QR لإعداد المصادقة الثنائية" style="display:block;width:220px;max-width:100%;margin:12px auto;background:white;padding:10px;border-radius:10px"><p class="hint">إذا لم تستطع مسح الرمز، أدخل المفتاح السري يدوياً في التطبيق:</p><code id="mfaSecret" style="display:block;direction:ltr;overflow-wrap:anywhere;background:#07111f;padding:10px;border-radius:8px;user-select:all"></code><label for="mfaEnrollCode">رمز الستة أرقام من التطبيق</label><input id="mfaEnrollCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000"><button class="btn btn-primary" id="mfaEnrollVerify" type="button">تأكيد وتفعيل المصادقة</button></div></div><p id="securityNotice" role="status" style="font-size:12px;color:#9a6b12;margin-top:10px">تأكد من تفعيل المصادقة الثنائية لحساب الأدمن في Supabase Auth.</p><div class="foot">منطقة مخصصة لإدارة المتجر · Hseenjd</div></div></section>
 <div id="dashboard" hidden>
@@ -545,56 +591,3 @@ $('refreshReports').addEventListener('click',loadReports);$('applyReport').addEv
 $('today').textContent=new Date().toLocaleDateString('ar-IQ',{weekday:'long',day:'numeric',month:'long'});$('year').textContent=new Date().getFullYear();
 (async()=>{const {data:{session}}=await db.auth.getSession();if(session)await checkAdmin()})();
 </script></body></html>
-
-/* NABD Admin — playful cartoon theme (design 4) */
-:root{color-scheme:light;--bg:#f7f9ff;--panel:#fff;--panel2:#f1f5ff;--line:#e2e8f4;--text:#182746;--muted:#71809c;--cyan:#13b8d6;--blue:#3978f6;--pink:#f08bb5;--green:#28b985;--red:#e85e72;--shadow:0 10px 28px rgba(48,75,130,.09)}
-body{background:radial-gradient(circle at 8% 8%,#fff0d8 0,transparent 24%),radial-gradient(circle at 90% 15%,#e7eaff 0,transparent 28%),var(--bg);color:var(--text)}
-.sidebar{background:linear-gradient(180deg,#263b70,#1d2d59);border-left:0;box-shadow:5px 0 28px rgba(35,54,105,.12)}
-.brand-mark{background:linear-gradient(135deg,#ffd36e,#ff9c85 52%,#9b8bff);color:#24345d;box-shadow:0 7px 18px #11152a25;border-radius:15px}
-.brand small{color:#c6d3f1}.nav-label{color:#a9b9df}
-.nav-btn{color:#dce6ff;border-radius:14px}
-.nav-btn:hover,.nav-btn.active{background:linear-gradient(100deg,#ffffff24,#ffffff12);border-color:#ffffff30;color:#fff}
-.nav-btn.active{box-shadow:inset -4px 0 #ffd36e}
-.avatar{background:#ffe3a9;color:#79552a}
-.main{color:var(--text)}
-.eyebrow{color:#5278d9}
-.date-chip,.soft-btn{background:#fff;border-color:var(--line);color:#435579;box-shadow:0 3px 10px #30477a0a}
-.soft-btn:hover{border-color:#8ba6ef;color:#315fce}
-.welcome{background:linear-gradient(110deg,#fff0d5,#eaf2ff 58%,#f4eaff);border:1px solid #e4e8f5;box-shadow:var(--shadow);color:#23345b}
-.welcome p{color:#657797}
-.welcome:after{background:#ffb5a533}
-.welcome-mark{opacity:.25;color:#5b75d5}
-.stat,.panel,.quick,.product-card,.order-card,.announcement-card{background:#fff;border-color:var(--line);box-shadow:0 5px 18px rgba(48,75,130,.055);color:var(--text)}
-.stat{border-radius:19px}
-.stat:nth-child(4n+1) .stat-icon{background:#e2f4ff;color:#2586d9}
-.stat:nth-child(4n+2) .stat-icon{background:#e7f8ee;color:#28a976}
-.stat:nth-child(4n+3) .stat-icon{background:#f1eaff;color:#8b63d7}
-.stat:nth-child(4n) .stat-icon{background:#fff1d9;color:#d99428}
-.stat strong{color:#20365f}
-.stat small,.stat-top,.section-head p,.muted,.hint{color:var(--muted)}
-.section-head h2{color:#25375e}
-.quick{border-radius:17px}
-.quick:hover{border-color:#a9baf0;background:#f8faff;transform:translateY(-1px)}
-.quick span{color:#5278df}
-input,select,textarea{background:#fbfcff;border-color:#dce4f2;color:#203253}
-input:focus,select:focus,textarea:focus{border-color:#7698f0;box-shadow:0 0 0 3px #7698f022}
-input::placeholder,textarea::placeholder{color:#9aa7bd}
-.field label,.login-card label{color:#526482}
-.btn{border-radius:13px}
-.btn-primary{background:linear-gradient(110deg,#55c8e9,#6388f4);color:#fff;box-shadow:0 6px 15px #648de533}
-.btn-ghost{background:#f3f6ff;border-color:#dce4f2;color:#405477}
-.btn-danger{background:#fff0f1;border-color:#f6d1d6;color:#c94b60}
-.product-card img{background:#f2f5fc}
-.product-price,#msg,#loginMsg{color:#3477d8}
-.status{background:#e6f8ef;color:#16875c}
-.order-card.is-new{background:linear-gradient(145deg,#f0f8ff,#fff);border-color:#9ccdf0;box-shadow:0 7px 22px #7bbbe522}
-.new-order-flag{background:#e1f7ef;color:#16875c}
-.order-card p,.order-items{color:#64738d}
-.empty,.loading{border-color:#d8e1f1;color:#74839c}
-.login-wrap{background:radial-gradient(circle at 15% 12%,#fff0d7,transparent 35%),radial-gradient(circle at 85% 90%,#e7eaff,transparent 35%),var(--bg)}
-.login-card{background:#fff;border:1px solid #e1e8f4;box-shadow:0 18px 50px rgba(48,75,130,.12);color:var(--text)}
-.login-card>p,.foot{color:#7b89a2}
-.login-brand .brand-mark{background:linear-gradient(135deg,#ffd36e,#ff9c85 52%,#9b8bff);color:#26345a}
-#msg,#loginMsg{color:#3275d6}
-@media(max-width:720px){.sidebar{background:linear-gradient(90deg,#263b70,#1d2d59);box-shadow:0 5px 18px #263b7020}.nav-area{scrollbar-width:thin}.nav-btn{font-size:11px}.welcome{border-radius:18px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
