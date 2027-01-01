@@ -545,3 +545,56 @@ $('refreshReports').addEventListener('click',loadReports);$('applyReport').addEv
 $('today').textContent=new Date().toLocaleDateString('ar-IQ',{weekday:'long',day:'numeric',month:'long'});$('year').textContent=new Date().getFullYear();
 (async()=>{const {data:{session}}=await db.auth.getSession();if(session)await checkAdmin()})();
 </script></body></html>
+
+/* NABD Admin — playful cartoon theme (design 4) */
+:root{color-scheme:light;--bg:#f7f9ff;--panel:#fff;--panel2:#f1f5ff;--line:#e2e8f4;--text:#182746;--muted:#71809c;--cyan:#13b8d6;--blue:#3978f6;--pink:#f08bb5;--green:#28b985;--red:#e85e72;--shadow:0 10px 28px rgba(48,75,130,.09)}
+body{background:radial-gradient(circle at 8% 8%,#fff0d8 0,transparent 24%),radial-gradient(circle at 90% 15%,#e7eaff 0,transparent 28%),var(--bg);color:var(--text)}
+.sidebar{background:linear-gradient(180deg,#263b70,#1d2d59);border-left:0;box-shadow:5px 0 28px rgba(35,54,105,.12)}
+.brand-mark{background:linear-gradient(135deg,#ffd36e,#ff9c85 52%,#9b8bff);color:#24345d;box-shadow:0 7px 18px #11152a25;border-radius:15px}
+.brand small{color:#c6d3f1}.nav-label{color:#a9b9df}
+.nav-btn{color:#dce6ff;border-radius:14px}
+.nav-btn:hover,.nav-btn.active{background:linear-gradient(100deg,#ffffff24,#ffffff12);border-color:#ffffff30;color:#fff}
+.nav-btn.active{box-shadow:inset -4px 0 #ffd36e}
+.avatar{background:#ffe3a9;color:#79552a}
+.main{color:var(--text)}
+.eyebrow{color:#5278d9}
+.date-chip,.soft-btn{background:#fff;border-color:var(--line);color:#435579;box-shadow:0 3px 10px #30477a0a}
+.soft-btn:hover{border-color:#8ba6ef;color:#315fce}
+.welcome{background:linear-gradient(110deg,#fff0d5,#eaf2ff 58%,#f4eaff);border:1px solid #e4e8f5;box-shadow:var(--shadow);color:#23345b}
+.welcome p{color:#657797}
+.welcome:after{background:#ffb5a533}
+.welcome-mark{opacity:.25;color:#5b75d5}
+.stat,.panel,.quick,.product-card,.order-card,.announcement-card{background:#fff;border-color:var(--line);box-shadow:0 5px 18px rgba(48,75,130,.055);color:var(--text)}
+.stat{border-radius:19px}
+.stat:nth-child(4n+1) .stat-icon{background:#e2f4ff;color:#2586d9}
+.stat:nth-child(4n+2) .stat-icon{background:#e7f8ee;color:#28a976}
+.stat:nth-child(4n+3) .stat-icon{background:#f1eaff;color:#8b63d7}
+.stat:nth-child(4n) .stat-icon{background:#fff1d9;color:#d99428}
+.stat strong{color:#20365f}
+.stat small,.stat-top,.section-head p,.muted,.hint{color:var(--muted)}
+.section-head h2{color:#25375e}
+.quick{border-radius:17px}
+.quick:hover{border-color:#a9baf0;background:#f8faff;transform:translateY(-1px)}
+.quick span{color:#5278df}
+input,select,textarea{background:#fbfcff;border-color:#dce4f2;color:#203253}
+input:focus,select:focus,textarea:focus{border-color:#7698f0;box-shadow:0 0 0 3px #7698f022}
+input::placeholder,textarea::placeholder{color:#9aa7bd}
+.field label,.login-card label{color:#526482}
+.btn{border-radius:13px}
+.btn-primary{background:linear-gradient(110deg,#55c8e9,#6388f4);color:#fff;box-shadow:0 6px 15px #648de533}
+.btn-ghost{background:#f3f6ff;border-color:#dce4f2;color:#405477}
+.btn-danger{background:#fff0f1;border-color:#f6d1d6;color:#c94b60}
+.product-card img{background:#f2f5fc}
+.product-price,#msg,#loginMsg{color:#3477d8}
+.status{background:#e6f8ef;color:#16875c}
+.order-card.is-new{background:linear-gradient(145deg,#f0f8ff,#fff);border-color:#9ccdf0;box-shadow:0 7px 22px #7bbbe522}
+.new-order-flag{background:#e1f7ef;color:#16875c}
+.order-card p,.order-items{color:#64738d}
+.empty,.loading{border-color:#d8e1f1;color:#74839c}
+.login-wrap{background:radial-gradient(circle at 15% 12%,#fff0d7,transparent 35%),radial-gradient(circle at 85% 90%,#e7eaff,transparent 35%),var(--bg)}
+.login-card{background:#fff;border:1px solid #e1e8f4;box-shadow:0 18px 50px rgba(48,75,130,.12);color:var(--text)}
+.login-card>p,.foot{color:#7b89a2}
+.login-brand .brand-mark{background:linear-gradient(135deg,#ffd36e,#ff9c85 52%,#9b8bff);color:#26345a}
+#msg,#loginMsg{color:#3275d6}
+@media(max-width:720px){.sidebar{background:linear-gradient(90deg,#263b70,#1d2d59);box-shadow:0 5px 18px #263b7020}.nav-area{scrollbar-width:thin}.nav-btn{font-size:11px}.welcome{border-radius:18px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
