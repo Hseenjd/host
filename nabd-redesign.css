@@ -155,3 +155,35 @@ header .wrap{min-width:0;gap:clamp(6px,1vw,14px)}
  .header-actions #install{display:none}
  .hero-art-stage{width:min(100%,280px)}
 }
+
+/* Fix low contrast in the development team cards on the light theme */
+.team-section .creator-card{
+ background:#fff!important;
+ color:#303741!important;
+ border:1px solid #e1e5e9!important;
+ box-shadow:0 8px 24px #20242a0b!important;
+}
+.team-section .creator-kicker,
+.team-section .creator-foot{color:#66717d!important}
+.team-section .creator-card h3{color:#202831!important}
+.team-section .creator-card .creator-identity p,
+.team-section .creator-bio{color:#58636f!important}
+.team-section .creator-skills span{
+ background:#f3f5f7!important;
+ border:1px solid #dce1e6!important;
+ color:#46515d!important;
+}
+.team-section .creator-foot{border-top:1px solid #e4e8ec!important}
+.team-section .creator-foot-mark{color:#465565!important}
+.team-section .creator-avatar{color:#fff!important}
+.team-section .creator-card:before{height:3px!important}
+@media(max-width:650px){
+ .steps{grid-template-columns:1fr!important;gap:10px!important}
+ .steps div{padding:15px!important;min-height:0!important}
+ .steps span{margin-bottom:7px!important}
+ .creator-card{padding:17px!important}
+ .creator-identity{gap:12px!important;margin:16px 0 12px!important}
+ .creator-avatar{width:54px!important;height:54px!important;flex-basis:54px!important}
+ .creator-skills{gap:6px!important;margin-top:10px!important}
+ .creator-foot{margin-top:14px!important;padding-top:10px!important}
+}
