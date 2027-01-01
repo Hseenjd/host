@@ -209,21 +209,28 @@ function resetForm(){editingId=null;oldImage='';$('name').value='';$('region').v
 function openForm(){resetForm();$('productForm').hidden=false;$('formTitle').textContent='إضافة منتج جديد';$('save').textContent='حفظ المنتج';$('name').focus();window.scrollTo({top:0,behavior:'smooth'})}
 let pendingMfaEnrollment=null;
 async function beginAdminMfaEnrollment(){
- const button=$('mfaEnrollStart');button.disabled=true;$('mfaEnrollHint').textContent='جارٍ فحص إعدادات المصادقة السابقة...';
+ const button=$('mfaEnrollStart');button.disabled=true;$('mfaEnrollHint').textContent='جارٍ فحص عوامل المصادقة غير المكتملة لهذا الحساب...';
  try{
-  // Clean up only unfinished enrollments left by an interrupted setup.
-  const {data:factorData,error:factorError}=await db.auth.mfa.listFactors();
-  if(factorError)throw factorError;
-  const staleFactors=(factorData?.totp||[]).filter(f=>String(f.friendly_name||'').startsWith('Hseenjd Admin')&&f.status!=='verified');
-  for(const factor of staleFactors){
-   const {error:removeError}=await db.auth.mfa.unenroll({factorId:factor.id});
-   if(removeError)throw removeError;
+  // Remove only unverified TOTP enrollments for the currently signed-in user.
+  const {data:before,error:beforeError}=await db.auth.mfa.listFactors();
+  if(beforeError)throw beforeError;
+  const staleFactors=(before?.totp||[]).filter(f=>f.status==='unverified');
+  if(staleFactors.length){
+   $('mfaEnrollHint').textContent='جارٍ تنظيف '+staleFactors.length+' إعدادات غير مكتملة...';
+   for(const factor of staleFactors){
+    const {error:removeError}=await db.auth.mfa.unenroll({factorId:factor.id});
+    if(removeError)throw new Error('تعذر تنظيف إعداد غير مكتمل: '+(removeError.message||'خطأ من Supabase'));
+   }
   }
-  $('mfaEnrollHint').textContent='جارٍ إنشاء إعداد المصادقة...';
+  const {data:after,error:afterError}=await db.auth.mfa.listFactors();
+  if(afterError)throw afterError;
+  const remaining=(after?.totp||[]).filter(f=>f.status==='unverified');
+  if(remaining.length)throw new Error('بقيت '+remaining.length+' عوامل غير مؤكدة. أوقفنا إنشاء QR جديد؛ حدّث حالة العوامل في Supabase قبل المتابعة.');
+  $('mfaEnrollHint').textContent='تم فحص العوامل. جارٍ إنشاء إعداد مصادقة جديد...';
   const enrollmentName='Hseenjd Admin '+Date.now().toString();
   const {data,error}=await db.auth.mfa.enroll({factorType:'totp',friendlyName:enrollmentName});
   if(error)throw error;
-  if(!data?.id||!(data?.totp?.qr_code||data?.totp?.qr)||!data?.totp?.secret)throw new Error('MFA enrollment response incomplete');
+  if(!data?.id||!(data?.totp?.qr_code||data?.totp?.qr)||!data?.totp?.secret)throw new Error('استجابة إعداد المصادقة غير مكتملة');
   pendingMfaEnrollment={factorId:data.id};
   const qr=data.totp.qr_code||data.totp.qr;
   $('mfaQr').src=qr.startsWith('data:')?qr:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(qr);
@@ -234,7 +241,7 @@ async function beginAdminMfaEnrollment(){
  }catch(error){
   console.error('MFA enrollment failed',error);
   const detail=[error?.message,error?.code,error?.status].filter(Boolean).join(' · ');
-  $('mfaEnrollHint').textContent='تعذر بدء الإعداد: '+(detail||'خطأ غير معروف')+' — راجع إعدادات Supabase Auth.';
+  $('mfaEnrollHint').textContent='تعذر بدء الإعداد: '+(detail||'خطأ غير معروف')+' — لم يتم إنشاء QR جديد.';
  }finally{button.disabled=false}
 }
 async function confirmAdminMfaEnrollment(){
