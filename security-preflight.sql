@@ -51,12 +51,14 @@ from storage.buckets
 order by id;
 
 -- 6. Sequences and their grants (important for inserts).
-select sequence_schema, sequence_name, grantee, privilege_type
+select object_schema as sequence_schema,
+       object_name as sequence_name,
+       grantee, privilege_type
 from information_schema.role_usage_grants
 where object_type = 'SEQUENCE'
   and object_schema = 'public'
   and grantee in ('PUBLIC','anon','authenticated','service_role')
-order by sequence_name, grantee, privilege_type;
+order by object_name, grantee, privilege_type;
 
 -- 7. Default privileges that may silently grant access to future objects.
 select defaclrole::regrole as owner_role,
