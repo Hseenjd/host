@@ -1685,4 +1685,22 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
 /* Real-photo hero carousel. It pauses in hidden tabs and respects reduced motion. */
 (()=>{const slides=[...document.querySelectorAll('.hero-slide')];if(slides.length<2||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let active=0;setInterval(()=>{if(document.hidden)return;slides[active].classList.remove('is-active');active=(active+1)%slides.length;slides[active].classList.add('is-active')},4800)})();
 </script>
+
+<script>
+/* NABD icon-only presentation: remove visible copy while keeping controls and handlers. */
+(()=>{
+ const clean=root=>{
+  if(!root)return;
+  if(root.nodeType===Node.TEXT_NODE){if(root.nodeValue.trim())root.nodeValue='';return}
+  if(root.nodeType!==Node.ELEMENT_NODE)return;
+  const tag=root.tagName;
+  if(['SCRIPT','STYLE','SVG','PATH','TITLE'].includes(tag))return;
+  if(root.matches('input,textarea'))root.setAttribute('placeholder','');
+  if(root.matches('input[type="button"],input[type="submit"],input[type="reset"]'))root.value='';
+  for(const child of [...root.childNodes])clean(child);
+ };
+ const start=()=>{clean(document.body);const observer=new MutationObserver(records=>{for(const record of records){for(const node of record.addedNodes)clean(node);if(record.type==='characterData'&&record.target.nodeType===Node.TEXT_NODE)record.target.nodeValue=''}});observer.observe(document.body,{subtree:true,childList:true,characterData:true});};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+</script>
 </body></html>
