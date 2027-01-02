@@ -1,5 +1,5 @@
-const CACHE_NAME='nabd-shell-v2';
-const APP_SHELL=['./','./index.html','./manifest.json','./icon.svg'];
+const CACHE_NAME='nabd-shell-v3-premium';
+const APP_SHELL=['./','./index.html','./nabd-store.css','./manifest.json','./icon.svg'];
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(CACHE_NAME);
