@@ -1,13 +1,13 @@
 {
-  "name": "نبض | متجر الألعاب",
+  "name": "نبض | متجر الألعاب والأكواد الرقمية",
   "short_name": "نبض",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#07101f",
-  "theme_color": "#101b35",
+  "background_color": "#f4f6fa",
+  "theme_color": "#2459b8",
   "icons": [
     {
       "src": "icon.svg",
