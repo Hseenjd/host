@@ -27,7 +27,7 @@ header{background:rgba(7,12,21,.94);border-bottom-color:#1d2b3e;box-shadow:0 8px
 .hero h1{letter-spacing:-1.6px}
 .hero p{color:#b4c0d0;line-height:2}
 .hero-art{position:relative;width:min(100%,470px);height:315px;justify-self:center;overflow:visible;filter:none;animation:none;border-radius:22px}
-.hero-photo{position:absolute;inset:0;border-radius:22px;overflow:hidden;background:linear-gradient(90deg,#07111d22,#07111d88),url('https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=2560&q=95&dpr=2') center/cover;box-shadow:0 24px 55px #0008;border:1px solid #6b819733}
+.hero-photo{position:absolute;inset:0;border-radius:22px;overflow:hidden;background:linear-gradient(90deg,#07111d22,#07111d88),url('https://images.pexels.com/photos/5688834/pexels-photo-5688834.jpeg?auto=compress&cs=tinysrgb&w=1800') center/cover;box-shadow:0 24px 55px #0008;border:1px solid #6b819733}
 .hero-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#07111d22 15%,#07111d00 48%,#07111dcc 100%)}
 .hero-glass{position:absolute;z-index:1;right:22px;bottom:22px;padding:17px 20px;min-width:190px;border-radius:15px;background:#081321c9;border:1px solid #d5e8ff30;backdrop-filter:blur(14px);box-shadow:0 12px 30px #0006}
 .hero-glass span{display:block;color:#62d4ec;font-size:9px;letter-spacing:2px;font-weight:800}
@@ -1103,6 +1103,11 @@ input::placeholder,textarea::placeholder{color:#aaa0a5!important}
 .notification-badge,.notification-dot,.unread-count,.notification-count,[data-unread="true"]{background:#e51f3d!important;color:#fff!important}
 footer{background:#0b0b0e!important;border-top:1px solid #ff465833!important;color:#c8c1c5!important}
 @media(max-width:650px){.hero{padding:36px 0 30px!important}.hero h1{font-size:clamp(2rem,9vw,2.8rem)!important}.feature,.product-card,.creator-card,.steps div,details{border-radius:16px!important}.section{padding-block:26px!important}}
+</style>
+<style id="nabd-real-photo-refresh">
+.hero-photo{background-image:linear-gradient(90deg,#08080b22,#08080b77),url('https://images.pexels.com/photos/5688834/pexels-photo-5688834.jpeg?auto=compress&cs=tinysrgb&w=1800')!important;background-position:center!important;background-size:cover!important}
+.hero-photo:after{background:linear-gradient(125deg,#09090d12 10%,#09090d22 45%,#09090dcc 100%)!important}
+.hero-art{border:1px solid #ff435766;border-radius:24px;box-shadow:0 22px 65px #000a,0 0 36px #ff263622}
 </style></head><body>
 <header><div class="wrap"><a class="logo" href="#" aria-label="نبض - الصفحة الرئيسية">نبض <span>متجر الألعاب الرقمية</span></a><nav class="nav-links" id="mainNav"><a href="#store">المتجر</a><a href="#favorites">المفضلة ♥</a><a href="#how">طريقة الشراء</a><a href="#faq">الأسئلة الشائعة</a><a href="#team">فريق العمل</a></nav><div class="header-actions"><button id="menuToggle" class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button><button id="notificationsButton" class="notifications-button" type="button" aria-label="فتح الإشعارات" aria-haspopup="dialog" aria-controls="announcementsDialog"><span class="notification-bell">🔔</span><span class="notification-label">الإشعارات</span><span id="notificationCount" class="notification-count" hidden>0</span></button><button id="themeToggle" class="theme-toggle" type="button" aria-label="تفعيل الوضع الفاتح"><span class="theme-icon">☀</span><span class="theme-label">الوضع الفاتح</span></button><button id="accountButton" class="account-button" type="button">حسابي</button><button id="install">تنزيل التطبيق</button><button id="open" class="cart-btn">السلة (0)</button></div></div></header>
 <div class="announcement-board" id="announcementBoard" aria-live="polite"></div>
