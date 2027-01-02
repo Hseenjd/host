@@ -354,3 +354,6 @@ html[data-theme="dark"] #toast{background:#182943!important;border-color:#3c5a82
 .hero-photo .hero-slide.is-active{opacity:1;transform:scale(1)}
 .hero-photo:after{pointer-events:none}
 @media(max-width:650px){.hero-photo .hero-slide{object-position:center}}
+
+#list .cover-placeholder{display:grid;place-items:end start;padding:12px!important;background-position:center!important;background-size:cover!important;color:#fff!important;font-size:9px!important;font-weight:700;text-shadow:0 1px 5px #173b66!important}
+#list .cover-placeholder:after{content:"صورة توضيحية";display:inline-block;padding:5px 8px;border:1px solid #ffffff70;border-radius:20px;background:#173b668c;color:#fff;font-size:8px}
