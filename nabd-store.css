@@ -313,3 +313,37 @@ dialog::backdrop{background:rgba(22,39,66,.48);backdrop-filter:blur(5px)}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
+
+
+/* Optional dark theme remains available from the header toggle */
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"] body{background:#0f1726!important;color:#eaf1fb!important}
+html[data-theme="dark"] .store-ribbon{background:#101e36!important;color:#eaf1fb}
+html[data-theme="dark"] header{background:rgba(13,22,38,.96)!important;border-color:#253750!important}
+html[data-theme="dark"] .logo{color:#edf4ff!important}
+html[data-theme="dark"] .logo span{color:#92a4bd!important}
+html[data-theme="dark"] .nav-links{color:#c0cde0}
+html[data-theme="dark"] .header-actions button{background:#17253b!important;border-color:#314561!important;color:#e3ebf6!important}
+html[data-theme="dark"] .hero.hero-cinema{background:linear-gradient(115deg,#111c2e,#172a47 52%,#122038)!important;border-color:#2c4262!important;color:#edf4fb!important}
+html[data-theme="dark"] .hero h1{color:#f4f7fc!important}
+html[data-theme="dark"] .hero p{color:#b4c2d5!important}
+html[data-theme="dark"] .hero-art-stage{border-color:#3b5272!important;box-shadow:0 24px 55px #0008!important}
+html[data-theme="dark"] .hero-art-caption{background:#14233be6;border-color:#435a7a;color:#edf4fc}
+html[data-theme="dark"] .feature,html[data-theme="dark"] .catalog-tools,html[data-theme="dark"] .steps div,html[data-theme="dark"] details,html[data-theme="dark"] .creator-card,html[data-theme="dark"] .favorite-item,html[data-theme="dark"] .tracking-panel{background:#17243a!important;border-color:#31445e!important;color:#e8eff8!important}
+html[data-theme="dark"] .feature b,html[data-theme="dark"] .section h2,html[data-theme="dark"] .steps h3,html[data-theme="dark"] summary,html[data-theme="dark"] .creator-card h3{color:#ecf3fc!important}
+html[data-theme="dark"] .feature small,html[data-theme="dark"] .section-head p,html[data-theme="dark"] .steps div,html[data-theme="dark"] details p,html[data-theme="dark"] .creator-card p{color:#aab9cd!important}
+html[data-theme="dark"] .catalog-tools input,html[data-theme="dark"] .catalog-tools select,html[data-theme="dark"] .tracking-form input{background:#0f1b2d!important;border-color:#354b68!important;color:#edf4fc!important}
+html[data-theme="dark"] .clear-filters,html[data-theme="dark"] .section-link{background:#20334f!important;border-color:#3c5679!important;color:#e3edf9!important}
+html[data-theme="dark"] #list .product-card,html[data-theme="dark"] .announcement-item{background:#17243a!important;border-color:#31445e!important;color:#eff5fb!important}
+html[data-theme="dark"] #list .info h3,html[data-theme="dark"] .favorite-product-name{color:#edf4fb!important}
+html[data-theme="dark"] #list .info p,html[data-theme="dark"] .favorite-item p{color:#aab9cc!important}
+html[data-theme="dark"] #list .info button:not(.main){background:#20334f!important;border-color:#3a5273!important;color:#e0eafa!important}
+html[data-theme="dark"] .tracking-result{background:#101c30;border-color:#354c69;color:#b6c5d9}
+html[data-theme="dark"] .account-dialog,html[data-theme="dark"] .notifications-dialog,html[data-theme="dark"] .announcements-dialog,html[data-theme="dark"] #announcementPopup,html[data-theme="dark"] #cart,html[data-theme="dark"] #productDetail{background:#17243a!important;border-color:#354b68!important;color:#eaf1fb!important}
+html[data-theme="dark"] .account-form input,html[data-theme="dark"] .account-form textarea,html[data-theme="dark"] .account-form select,html[data-theme="dark"] .checkout input,html[data-theme="dark"] .checkout textarea{background:#0f1b2d!important;border-color:#354b68!important;color:#eff4fb!important}
+html[data-theme="dark"] .account-form label,html[data-theme="dark"] .checkout label{color:#b7c5d7!important}
+html[data-theme="dark"] .account-order,html[data-theme="dark"] .notification-item{background:#1b2b44!important;border-color:#354b68!important;color:#edf4fb!important}
+html[data-theme="dark"] .notification-copy strong,html[data-theme="dark"] .notifications-heading h2{color:#f0f5fc!important}
+html[data-theme="dark"] .notification-preview,html[data-theme="dark"] .notification-copy small,html[data-theme="dark"] .notifications-heading p{color:#aebdd1!important}
+html[data-theme="dark"] footer{background:#0d1727!important;border-color:#263c5b!important;color:#aab9cd!important}
+html[data-theme="dark"] #toast{background:#182943!important;border-color:#3c5a82!important;color:#ecf4ff!important}
