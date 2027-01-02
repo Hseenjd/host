@@ -1112,7 +1112,48 @@ footer{background:#0b0b0e!important;border-top:1px solid #ff465833!important;col
 <style id="nabd-real-stock-gallery">
 .hero-art:before{content:"";position:absolute;z-index:3;top:16px;left:16px;width:clamp(92px,22%,138px);aspect-ratio:1.28;background:linear-gradient(135deg,#08090b12,#08090b44),url('https://images.pexels.com/photos/16168353/pexels-photo-16168353.jpeg?auto=compress&cs=tinysrgb&w=700') center/cover;border:1px solid #ff526b99;border-radius:15px;box-shadow:0 12px 30px #000a,0 0 18px #ff263644;transform:rotate(-5deg)}
 @media(max-width:600px){.hero-art:before{top:10px;left:10px;width:86px;border-radius:11px}}
-</style></head><body>
+</style>
+<style id="nabd-animated-visuals-and-buttons">
+/* Animated gaming visuals and a unified button system */
+@keyframes nabdHeroFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-9px) rotate(.35deg)}}
+@keyframes nabdRedPulse{0%,100%{box-shadow:0 0 0 1px #ff344a55,0 12px 34px #0008,0 0 16px #ff263622}50%{box-shadow:0 0 0 1px #ff596b99,0 18px 45px #0009,0 0 32px #ff263655}}
+@keyframes nabdShimmer{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+@keyframes nabdGlowLine{0%,100%{opacity:.4;transform:scaleX(.75)}50%{opacity:1;transform:scaleX(1)}}
+.hero-art{animation:nabdHeroFloat 5s ease-in-out infinite!important;transform-origin:center}
+.hero-photo{animation:nabdRedPulse 4.5s ease-in-out infinite!important;will-change:transform,box-shadow}
+.hero-photo:after{animation:nabdGlowLine 4s ease-in-out infinite!important}
+.product-card,.feature,.team-card,.creator-card{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease!important}
+.product-card:hover,.feature:hover,.team-card:hover,.creator-card:hover{transform:translateY(-5px)!important;border-color:#ff526b!important;box-shadow:0 18px 38px #0008,0 0 20px #ff263622!important}
+button,a.btn,.btn,.primary,.main,.cart-btn,[role="button"]{
+ position:relative;overflow:hidden;isolation:isolate;
+ border-radius:13px!important;
+ transition:transform .18s ease,filter .18s ease,box-shadow .18s ease,border-color .18s ease!important;
+}
+button:not(:disabled),a.btn,.btn,.primary,.main,.cart-btn,[role="button"]{cursor:pointer}
+button:not(:disabled):hover,a.btn:hover,.btn:hover,.primary:hover,.main:hover,.cart-btn:hover,[role="button"]:hover{
+ transform:translateY(-2px);filter:brightness(1.12);border-color:#ff8b98!important;
+ box-shadow:0 8px 22px #f0203b44!important
+}
+button:not(:disabled):active,a.btn:active,.btn:active,.primary:active,.main:active,.cart-btn:active,[role="button"]:active{transform:translateY(0) scale(.98)}
+button:focus-visible,a.btn:focus-visible,.btn:focus-visible,.primary:focus-visible,.main:focus-visible,.cart-btn:focus-visible{outline:2px solid #ff8794!important;outline-offset:3px}
+button:disabled{opacity:.55;cursor:not-allowed}
+.primary,.main,.btn.main,.hero-actions .btn:first-child,.info button{
+ background:linear-gradient(110deg,#ff6a79,#ed203d 48%,#a90024)!important;
+ background-size:200% 100%!important;color:#fff!important;border:1px solid #ff7b89!important;
+ box-shadow:0 5px 18px #ef173b44!important
+}
+.primary:hover,.main:hover,.btn.main:hover,.hero-actions .btn:first-child:hover,.info button:hover{background-position:100% 50%!important}
+.btn.secondary,.hero-actions .btn:not(:first-child),.btn:not(.main):not(.primary){
+ background:linear-gradient(145deg,#29232a,#17151b)!important;color:#fff!important;border:1px solid #68404a!important
+}
+.cart-btn{background:linear-gradient(135deg,#251820,#111116)!important;border:1px solid #f0445b!important;color:#fff!important}
+@media(prefers-reduced-motion:reduce){
+ .hero-art,.hero-photo,.hero-photo:after{animation:none!important}
+ button,a.btn,.btn,.primary,.main,.cart-btn,[role="button"],.product-card,.feature,.team-card,.creator-card{transition:none!important}
+}
+@media(max-width:600px){button,a.btn,.btn,.primary,.main,.cart-btn,[role="button"]{border-radius:11px!important}.hero-art{animation-duration:6s!important}}
+</style>
+</head><body>
 <header><div class="wrap"><a class="logo" href="#" aria-label="نبض - الصفحة الرئيسية">نبض <span>متجر الألعاب الرقمية</span></a><nav class="nav-links" id="mainNav"><a href="#store">المتجر</a><a href="#favorites">المفضلة ♥</a><a href="#how">طريقة الشراء</a><a href="#faq">الأسئلة الشائعة</a><a href="#team">فريق العمل</a></nav><div class="header-actions"><button id="menuToggle" class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button><button id="notificationsButton" class="notifications-button" type="button" aria-label="فتح الإشعارات" aria-haspopup="dialog" aria-controls="announcementsDialog"><span class="notification-bell">🔔</span><span class="notification-label">الإشعارات</span><span id="notificationCount" class="notification-count" hidden>0</span></button><button id="themeToggle" class="theme-toggle" type="button" aria-label="تفعيل الوضع الفاتح"><span class="theme-icon">☀</span><span class="theme-label">الوضع الفاتح</span></button><button id="accountButton" class="account-button" type="button">حسابي</button><button id="install">تنزيل التطبيق</button><button id="open" class="cart-btn">السلة (0)</button></div></div></header>
 <div class="announcement-board" id="announcementBoard" aria-live="polite"></div>
 <section class="hero hero-cinema"><div class="hero-index">NABD <span>—</span> متجر الألعاب</div><div class="wrap"><div class="hero-copy"><span class="eyebrow"><i></i> عالم الألعاب</span><h1>مو مجرد لعبة،<br><em>هذا عالمك.</em></h1><p>ألعابك وأكوادك الرقمية المفضلة، بمكان واحد.</p><div class="hero-actions"><a class="btn main" href="#store">اكتشف المجموعة <span>↙</span></a><a class="btn" id="ask" target="_blank" rel="noopener">تواصل مع نبض <span>↗</span></a></div><div class="hero-badges"><span>PC & STEAM</span><span>PLAYSTATION</span><span>XBOX</span></div><div class="hero-edition"><span>01</span><i></i><small>ابدأ اللعب</small></div></div><div class="hero-art hero-art-stage" role="img" aria-label="مشهد ألعاب سينمائي"><div class="hero-photo"></div><div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div><div class="hero-art-label">THE PLAY<br><b>UNIVERSE</b></div><div class="hero-glass"><span>HSEENJD / NABD STORE</span><strong>LEVEL<br>UP.</strong><small>اختَر عالمك القادم</small></div><div class="hero-chip chip-one">اختيارات نبض</div><div class="hero-chip chip-two">NABD STORE</div><div class="hero-side-note">اكتشف · اختر · العب</div></div></div><div class="hero-bottomline"><span>نبض للاعبين</span><span>اكتشف المتجر ↓</span><span>NABD</span></div></section>
