@@ -1,4 +1,4 @@
-const CACHE_NAME='nabd-shell-v3-premium';
+const CACHE_NAME='nabd-shell-v4-premium-store';
 const APP_SHELL=['./','./index.html','./nabd-store.css','./manifest.json','./icon.svg'];
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
