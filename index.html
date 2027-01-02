@@ -1175,8 +1175,12 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <div class="hero-actions"><a class="btn main" href="#catalog">تسوّق المنتجات <span>←</span></a><a class="btn" id="ask" target="_blank" rel="noopener">اسأل نبض على واتساب <span>↗</span></a></div>
 <div class="hero-badges"><span>بحث حسب المنتج والمنصة</span><span>حفظ المفضلة</span><span>متابعة الطلب</span></div>
 </div>
-<div class="hero-art hero-art-stage" role="img" aria-label="تصوير حقيقي لأجهزة وأدوات الألعاب">
-<div class="hero-photo"></div>
+<div class="hero-art hero-art-stage" role="img" aria-label="صور فوتوغرافية حقيقية لأجهزة وأدوات الألعاب">
+<div class="hero-photo">
+<img class="hero-slide is-active" src="https://images.pexels.com/photos/3945673/pexels-photo-3945673.jpeg?cs=srgb&amp;dl=pexels-cottonbro-3945673.jpg&amp;fm=jpg" alt="أجهزة تحكم وواقع افتراضي للألعاب" fetchpriority="high">
+<img class="hero-slide" src="https://images.pexels.com/photos/4225229/pexels-photo-4225229.jpeg?cs=srgb&amp;dl=pexels-huy-phan-316220-4225229.jpg&amp;fm=jpg" alt="أدوات ألعاب ولوحة مفاتيح وسماعات" loading="lazy">
+<img class="hero-slide" src="https://images.pexels.com/photos/32755770/pexels-photo-32755770.jpeg?cs=srgb&amp;dl=pexels-bertellifotografia-32755770.jpg&amp;fm=jpg" alt="يد تحكم ألعاب مع لوحة مفاتيح" loading="lazy">
+</div>
 <div class="hero-art-caption"><span>اختيارات نبض</span><strong>اكتشف ما يناسبك</strong><small>ألعاب · منصّات · أكواد رقمية</small></div>
 </div>
 </div>
@@ -1670,4 +1674,9 @@ $('#install').onclick=async()=>{if(prompt_){prompt_.prompt();await prompt_.userC
 })();
 
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
-</script></body></html>
+</script>
+<script>
+/* Real-photo hero carousel. It pauses in hidden tabs and respects reduced motion. */
+(()=>{const slides=[...document.querySelectorAll('.hero-slide')];if(slides.length<2||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let active=0;setInterval(()=>{if(document.hidden)return;slides[active].classList.remove('is-active');active=(active+1)%slides.length;slides[active].classList.add('is-active')},4800)})();
+</script>
+</body></html>
