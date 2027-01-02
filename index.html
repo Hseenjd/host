@@ -1652,8 +1652,8 @@ $('#install').onclick=async()=>{if(prompt_){prompt_.prompt();await prompt_.userC
 (()=>{
  const root=document.documentElement,button=document.querySelector('#themeToggle');
  if(!button)return;
- let mode='dark';
- try{mode=localStorage.getItem('hseenjd-theme')||'dark'}catch(_){}
+ let mode='light';
+ try{mode=localStorage.getItem('nabd-theme-v2')||'light'}catch(_){}
  const apply=()=>{
   root.dataset.theme=mode;
   const light=mode==='light';
@@ -1663,7 +1663,7 @@ $('#install').onclick=async()=>{if(prompt_){prompt_.prompt();await prompt_.userC
  };
  button.addEventListener('click',()=>{
   mode=mode==='dark'?'light':'dark';
-  try{localStorage.setItem('hseenjd-theme',mode)}catch(_){}
+  try{localStorage.setItem('nabd-theme-v2',mode)}catch(_){}
   apply();
  });
  apply();
