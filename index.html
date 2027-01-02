@@ -1153,7 +1153,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 }
 @media(max-width:600px){button,a.btn,.btn,.primary,.main,.cart-btn,[role="button"]{border-radius:11px!important}.hero-art{animation-duration:6s!important}}
 </style>
-<link rel="stylesheet" href="nabd-store.css?v=20270102">
+<link rel="stylesheet" href="nabd-store.css">
 </head><body>
 <div class="store-ribbon"><div class="wrap"><span>تسوّق ألعابك وأكوادك الرقمية بسهولة</span><span>متجر نبض <bdi>NABD</bdi> · تجربة واضحة من الاختيار إلى متابعة الطلب</span></div></div>
 <header><div class="wrap">
@@ -1337,6 +1337,12 @@ document.querySelector('#closeAnnouncementPopup').onclick=()=>document.querySele
 const PHONE='9647712750497';
 // المنتجات في ملف products.js، وتضاف من صفحة admin.html
 const CATS={'ألعاب PC':'#3769b8','ألعاب Steam':'#597dc7','ألعاب PlayStation':'#244f9a','ألعاب Xbox':'#6387b8'};
+const CATEGORY_PHOTOS={
+ 'ألعاب PC':'https://images.pexels.com/photos/19931378/pexels-photo-19931378.jpeg?cs=srgb&dl=pexels-mintworkspace-19931378.jpg&fm=jpg',
+ 'ألعاب Steam':'https://images.pexels.com/photos/32755770/pexels-photo-32755770.jpeg?cs=srgb&dl=pexels-bertellifotografia-32755770.jpg&fm=jpg',
+ 'ألعاب PlayStation':'https://images.pexels.com/photos/3945673/pexels-photo-3945673.jpeg?cs=srgb&dl=pexels-cottonbro-3945673.jpg&fm=jpg',
+ 'ألعاب Xbox':'https://images.pexels.com/photos/4225229/pexels-photo-4225229.jpeg?cs=srgb&dl=pexels-huy-phan-316220-4225229.jpg&fm=jpg'
+};
 const $=s=>document.querySelector(s),money=n=>n.toLocaleString('en')+' د.ع';
 document.querySelector('#menuToggle').addEventListener('click',()=>{const nav=document.querySelector('#mainNav');const open=nav.classList.toggle('open');document.querySelector('#menuToggle').setAttribute('aria-expanded',String(open));document.querySelector('#menuToggle').textContent=open?'✕':'☰'});
 document.querySelectorAll('#mainNav a').forEach(a=>a.addEventListener('click',()=>{document.querySelector('#mainNav').classList.remove('open');document.querySelector('#menuToggle').setAttribute('aria-expanded','false');document.querySelector('#menuToggle').textContent='☰'}));
@@ -1366,7 +1372,7 @@ function list(reset=true){
  const minValue=Number($('#minPrice')?.value||0),maxValue=Number($('#maxPrice')?.value||0);
  const sort=$('#sortProducts')?.value||'newest';
  if($('#catalogCount'))$('#catalogCount').textContent='جارٍ تحديث النتائج…';
- if(window.__productsError){const d=el('div',box,'','empty');el('h3',d,'تعذر تحميل المنتجات من قاعدة البيانات');el('p',d,window.__productsError);el('p',d,'تأكد من صلاحية قراءة جدول products في Supabase.');return}
+ if(window.__productsError){if($('#catalogCount'))$('#catalogCount').textContent='تعذر تحميل المنتجات';const d=el('div',box,'','empty');el('h3',d,'تعذر تحميل المنتجات من قاعدة البيانات');el('p',d,window.__productsError);el('p',d,'تأكد من صلاحية قراءة جدول products في Supabase.');return}
  let found=window.PRODUCTS.filter(p=>{
   const text=[p.name,p.category,p.region,p.description].join(' ').toLocaleLowerCase();
   return text.includes(q)&&(!cat||p.category===cat)&&(!minValue||p.price>=minValue)&&(!maxValue||p.price<=maxValue);
@@ -1376,7 +1382,7 @@ else if(sort==='price-high')found.sort((a,b)=>b.price-a.price);
 else if(sort==='name')found.sort((a,b)=>a.name.localeCompare(b.name,'ar'));
 if($('#catalogCount'))$('#catalogCount').textContent=found.length+' منتج';
  if(!found.length){const d=el('div',box,'','empty');el('h3',d,'لا توجد منتجات معروضة هنا حالياً');el('p',d,'أرسل لنا ما تبحث عنه ونخبرك بتوفره.');link(d,'اسأل على واتساب','مرحباً، أبحث عن '+(cat||q||'منتج'),'btn main')}
- for(const p of found.slice(0,visibleProductCount)){const a=el('article',box);a.classList.add('product-card');a.tabIndex=0;a.setAttribute('role','button');a.setAttribute('aria-label','عرض تفاصيل '+p.name);a.onclick=()=>showProduct(p);a.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showProduct(p)}};const c=el(p.image?'img':'div',a,p.image?'':p.name,'cover');if(p.image){c.src=p.image;c.alt=p.name;c.loading='lazy';c.decoding='async'}c.style.setProperty('--a',CATS[p.category]||'#333a80');
+ for(const p of found.slice(0,visibleProductCount)){const a=el('article',box);a.classList.add('product-card');a.tabIndex=0;a.setAttribute('role','button');a.setAttribute('aria-label','عرض تفاصيل '+p.name);a.onclick=()=>showProduct(p);a.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showProduct(p)}};const c=el(p.image?'img':'div',a,p.image?'':'صورة توضيحية','cover'+(p.image?'':' cover-placeholder'));if(p.image){c.src=p.image;c.alt=p.name;c.loading='lazy';c.decoding='async'}else{c.style.backgroundImage='linear-gradient(0deg,#173b66a8,#173b6620),url('+JSON.stringify(CATEGORY_PHOTOS[p.category]||CATEGORY_PHOTOS['ألعاب PC'])+')';c.setAttribute('aria-label','صورة توضيحية لفئة '+p.category)}c.style.setProperty('--a',CATS[p.category]||'#5476aa');
   const i=el('div',a,'','info');el('h3',i,p.name);el('p',i,p.category+'، '+p.region);if(p.stock_quantity!==null&&p.stock_quantity!==undefined)el('p',i,p.stock_quantity>0?'المتوفر: '+money(p.stock_quantity):'نفد المخزون');el('b',i,money(p.price));const fav=el('button',i,isFavorite(p.id)?'♥ محفوظ بالمفضلة':'♡ أضف للمفضلة','favorite-toggle'+(isFavorite(p.id)?' is-favorite':''));fav.type='button';fav.setAttribute('aria-pressed',String(isFavorite(p.id)));fav.onclick=e=>{e.stopPropagation();toggleFavorite(p.id)};const detail=el('button',i,'عرض التفاصيل');detail.type='button';detail.onclick=e=>{e.stopPropagation();showProduct(p)};const add=el('button',i,'أضف إلى السلة','main');add.type='button';if(p.stock_quantity!==null&&p.stock_quantity!==undefined&&Number(p.stock_quantity)<=0){add.disabled=true;add.textContent='نفد المخزون'}add.setAttribute('aria-label','أضف '+p.name+' إلى السلة');add.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const next=(cart.get(p)||0)+1;if(p.stock_quantity!==null&&p.stock_quantity!==undefined&&next>Number(p.stock_quantity)){showToast('الكمية المتاحة غير كافية');return}cart.set(p,next);saveCart();draw();showToast(p.name);add.textContent='تمت الإضافة ✓';add.disabled=true;setTimeout(()=>{add.textContent='أضف إلى السلة';add.disabled=false},900)})}
  if(found.length>visibleProductCount){const more=el('button',box,'عرض المزيد من المنتجات ('+(found.length-visibleProductCount)+')','btn main');more.type='button';more.style.gridColumn='1/-1';more.onclick=()=>{visibleProductCount+=24;list(false)}}
 }
